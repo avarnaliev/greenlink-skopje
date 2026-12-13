@@ -1,0 +1,51 @@
+# Default model settings (package D1, 16.11.2026). Override any of them under [model] in config.local.toml; an unknown
+# key or a wrong type is an error. The name, digest and version of the model and of its server stay empty here: they
+# are pinned in config.local.toml (outside git), and the model guard refuses to run while one is empty.
+[model]
+# The local model server. Loopback only (127.0.0.1, localhost, [::1]): nothing leaves the machine.
+endpoint = "http://127.0.0.1:11434"
+name = ""
+# The digest the server lists for the model, and the server's version: a run on anything else is refused.
+digest = ""
+runtime_version = ""
+# Challenge rule: one generative model of at most 3 billion parameters; this cannot be raised above that.
+max_parameters = 3000000000
+# Full or 8-bit weights only (decision of 16.11.2026).
+allowed_quantizations = ["F16", "Q8_0"]
+# The context of every call, set explicitly: the server's own default is far smaller and cuts the prompt silently.
+num_ctx = 16384
+# The most tokens one call may generate; a call gets less when the question has less left.
+per_call_max_tokens = 1024
+# A call that could generate fewer tokens than this is not sent.
+min_call_tokens = 128
+# Deterministic answers: greedy decoding, a fixed seed, no thinking.
+temperature = 0.0
+seed = 42
+think = false
+# How long the server keeps the model loaded between calls: the whole run.
+keep_alive = "6h"
+request_timeout_seconds = 300
+# A call that failed in transport (no answer, a 5xx, a timeout) is sent again this many times, after this wait; each
+# attempt counts against the question's budget.
+transport_retries = 1
+retry_wait_seconds = 10
+# Tokens kept free in the context next to the prompt and the generated tokens, for the chat template.
+context_margin_tokens = 256
+# The model must run fully on the GPU.
+require_full_gpu = true
+# Challenge rules per question: at most 15 calls and 12,000 generated tokens, retries and self-checks included.
+max_calls = 15
+max_tokens = 12000
+# The prompt estimate before a call is multiplied by this; over the context, the call is not sent.
+estimate_scale = 1.0
+# The most tokens of the instructions and of the question in a prompt; with the packing budgets, they must fit the
+# context next to the generated tokens and the margin.
+instructions_max_tokens = 1200
+question_max_tokens = 1000
+# Chat and thinking template used when continuing a truncated thinking call via raw generation (experiment 014) and
+# `/api/show` uses a built-in renderer rather than exposing a Go chat template. Placeholders: {role}, {content}.
+chat_role_template = "<|im_start|>{role}\n{content}<|im_end|>\n"
+chat_assistant_prefix = "<|im_start|>assistant\n"
+think_start_tag = "<think>\n"
+think_end_tag = "\n</think>\n"
+chat_stop_tokens = ["<|im_end|>"]

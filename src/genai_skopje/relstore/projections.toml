@@ -1,0 +1,172 @@
+# Standard projected Transverse Mercator / Gauss-Kruger CRS definitions for relstore.
+# Parameters follow official EPSG registry definitions (GRS80 ellipsoid, metres).
+# Used alongside genai_skopje.sql.geometry.VERIFIED_CRS_TABLE without modifying sql/epsg_crs.toml.
+
+[crs."EPSG:3873"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 19.0
+scale_factor = 1.0
+false_easting = 19500000.0
+false_northing = 0.0
+name = "ETRS89 / GK19FIN"
+
+[crs."EPSG:3874"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 20.0
+scale_factor = 1.0
+false_easting = 20500000.0
+false_northing = 0.0
+name = "ETRS89 / GK20FIN"
+
+[crs."EPSG:3875"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 21.0
+scale_factor = 1.0
+false_easting = 21500000.0
+false_northing = 0.0
+name = "ETRS89 / GK21FIN"
+
+[crs."EPSG:3876"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 22.0
+scale_factor = 1.0
+false_easting = 22500000.0
+false_northing = 0.0
+name = "ETRS89 / GK22FIN"
+
+[crs."EPSG:3877"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 23.0
+scale_factor = 1.0
+false_easting = 23500000.0
+false_northing = 0.0
+name = "ETRS89 / GK23FIN"
+
+[crs."EPSG:3878"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 24.0
+scale_factor = 1.0
+false_easting = 24500000.0
+false_northing = 0.0
+name = "ETRS89 / GK24FIN"
+
+[crs."EPSG:3879"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 25.0
+scale_factor = 1.0
+false_easting = 25500000.0
+false_northing = 0.0
+name = "ETRS89 / GK25FIN"
+
+[crs."EPSG:3880"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 26.0
+scale_factor = 1.0
+false_easting = 26500000.0
+false_northing = 0.0
+name = "ETRS89 / GK26FIN"
+
+[crs."EPSG:3881"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 27.0
+scale_factor = 1.0
+false_easting = 27500000.0
+false_northing = 0.0
+name = "ETRS89 / GK27FIN"
+
+[crs."EPSG:3882"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 28.0
+scale_factor = 1.0
+false_easting = 28500000.0
+false_northing = 0.0
+name = "ETRS89 / GK28FIN"
+
+[crs."EPSG:3883"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 29.0
+scale_factor = 1.0
+false_easting = 29500000.0
+false_northing = 0.0
+name = "ETRS89 / GK29FIN"
+
+[crs."EPSG:3884"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 30.0
+scale_factor = 1.0
+false_easting = 30500000.0
+false_northing = 0.0
+name = "ETRS89 / GK30FIN"
+
+[crs."EPSG:3885"]
+kind = "projected"
+unit = "metre"
+method = "transverse_mercator"
+a = 6378137.0
+inverse_flattening = 298.257222101
+lat_origin = 0.0
+lon_origin = 31.0
+scale_factor = 1.0
+false_easting = 31500000.0
+false_northing = 0.0
+name = "ETRS89 / GK31FIN"

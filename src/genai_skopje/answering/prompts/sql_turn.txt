@@ -1,0 +1,17 @@
+Question and instructions:
+{{question}}
+
+All sources of this question:
+{{sources}}
+
+Guides:
+{{guides}}
+
+SQL schema and sample rows:
+{{schema}}
+
+Previous SQL turns:
+{{history}}
+
+Next step:
+{{next_step}}

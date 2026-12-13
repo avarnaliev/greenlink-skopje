@@ -1,0 +1,22 @@
+Question and Context:
+{{question}}
+
+Reading guide of the data:
+{{guide}}
+
+Tables (name: columns; number of rows):
+{{tables}}
+
+Ways to link two tables:
+{{ways}}
+
+Labels the question mentions (table.column: code = label):
+{{terms}}
+
+Kinds of item you may use now:
+{{kinds}}
+
+Why the last request was rejected:
+{{previous}}
+
+Give back the JSON object of the instructions.

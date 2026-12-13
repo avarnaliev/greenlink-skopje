@@ -1,0 +1,139 @@
+# The cue words and limits of the designs family. Single words are matched on base words (a plural "s" cut); phrases
+# (comparators, pair words) are matched as written, in any case. Nothing here is a value of any data: only the language.
+
+# Limits. A file over max_file_bytes, a table over max_rows rows or max_columns columns, or a workbook over max_cells
+# cells with a value is not recognised (a file cap); the others cut what a fact lists or skip a fact.
+max_file_bytes = 30000000
+max_rows = 100000
+max_columns = 200
+max_cells = 2000000
+max_variables = 500
+catalogue_depth = 3
+list_limit = 40
+max_groups = 5000
+# Pareto work is quadratic in the rows: over this many rows there is no fact of it.
+max_pair_rows = 2000
+max_row_refs = 40
+max_listed_variables = 6
+max_pairs = 6
+refs_per_fact = 6
+description_max_words = 6
+guide_text_min_chars = 80
+guide_sentences = 4
+# A part with fewer rare words than this is ranked by the words of the whole Question too.
+guide_own_words = 3
+# A sentence with at least this share (percent) of words that are variable names or words of their descriptions is a listing
+# of the catalogue and is not given as a note.
+guide_listing_percent = 60
+guide_sentence_chars = 320
+
+# Derived figures are rounded to the decimals of the Context; this many when it asks none.
+default_decimals = 4
+# The most decimals a derived figure is written with (more asked is cut to this).
+max_decimals = 10
+# A fact lists at most this many rows of a set (the extremes, the Pareto set, ties).
+max_listed_rows = 10
+
+# Numbers as words, in order: the first is 1.
+number_words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+decimal_words = ["decimals", "decimal", "decimal places", "decimal place", "places", "place"]
+tolerance_words = ["tolerance", "by more than", "differ by more than", "differs by more than", "deviate by more than",
+                   "deviates by more than", "beyond"]
+
+# Comparators as phrases, by the operator they mean.
+op_gt = ["more than", "greater than", "over", "above", "larger than", "bigger than", "exceeding", "exceeds"]
+op_ge = ["at least", "no fewer than", "no less than", "no smaller than", "minimum of"]
+op_lt = ["less than", "fewer than", "smaller than", "under", "below", "lower than"]
+op_le = ["at most", "no more than", "up to", "capped at", "not exceeding", "maximum of", "not more than"]
+op_eq = ["equals", "equal to", "set to", "fixed at", "held at", "at", "is"]
+
+# One variable at two values: what may stand before the first number and between the two.
+pair_lead_words = ["from", "between", "goes from", "going from", "changes from", "changing from", "moves from",
+                   "moving from", "at", "is", "set to", "changed from", "increased from", "raised from",
+                   "decreased from", "reduced from"]
+pair_join_words = ["to", "and", "vs", "vs.", "versus", "against", "or", "->", "compared to", "compared with"]
+
+row_words = ["row", "rows"]
+sheet_words = ["sheet", "worksheet", "tab"]
+span_words = ["to", "through", "thru", "until", "-", ".."]
+except_words = ["except", "other than", "excluding", "apart from", "but not", "without", "besides"]
+all_words = ["every", "all", "each", "both"]
+role_feature_words = ["feature", "features", "input", "inputs", "setting", "settings", "factor", "factors",
+                      "predictor", "predictors", "parameter", "parameters"]
+role_target_words = ["target", "targets", "response", "responses", "output", "outputs"]
+
+# Words of the part by kind (the sure kinds): general words of the quantity asked, not a phrase of one question.
+count_words = ["many", "number", "count", "total"]
+layout_words = ["sheet", "worksheet", "tab", "dimension", "dimensions", "extent", "blank", "empty",
+                "formatted", "formatting", "styled", "populated", "layout", "used range", "cell range", "unused", "stray"]
+data_words = ["sample", "samples", "which sheet",
+              "holds the data", "hold the data", "where are the data"]
+range_extent_words = ["below", "beyond", "formatted", "column", "columns", "rows", "extent", "elsewhere", "other"]
+blank_words = ["blank", "empty", "unfilled", "unused"]
+extent_words = ["formatted", "formatting", "extent", "dimension", "dimensions", "styled", "below", "beyond", "declared"]
+file_words = ["csv", "copy", "copies", "delimited", "both files", "two files", "versions", "text file", "workbook and"]
+diff_words = ["differ", "differs", "different", "difference", "differences", "disagree", "disagrees", "mismatch",
+              "mismatches", "match", "matches", "agree", "agrees", "same", "identical", "discrepancy",
+              "discrepancies", "consistent", "inconsistent", "duplicate", "duplicates"]
+catalogue_words = ["description", "describe", "describes", "role", "type", "unit", "units", "missing", "stand",
+                   "stands", "represent", "represents", "measured", "denote", "denotes", "meaning", "catalogue",
+                   "codebook", "dictionary", "variable name", "data type", "datatype"]
+dataset_words = ["instances", "number of features", "number of variables", "how many features",
+                 "how many variables", "how many instances", "missing values", "has missing"]
+field_units_words = ["unit", "units"]
+field_role_words = ["role", "roles"]
+field_type_words = ["type", "types", "datatype", "data type"]
+field_missing_words = ["missing"]
+field_description_words = ["description", "describe", "describes", "stand", "stands", "represent", "represents", "denote",
+                           "denotes", "meaning"]
+dataset_field_stops = ["data", "set", "number", "of", "count", "has", "is", "the", "num", "n", "total"]
+structure_words = ["distinct", "unique", "combination", "combinations", "group", "groups", "grouping", "grouped",
+                   "occur", "occurs", "occurring", "appear", "appears", "level", "levels", "coverage",
+                   "covers", "possible", "vary", "varies", "varied", "varying", "take", "takes", "taken", "which values",
+                   "what values", "how many values", "for each value", "per value", "pair", "pairs", "present", "different",
+                   "represented"]
+compare_words = ["compare", "compared", "comparison", "versus", "vs", "change", "changes", "changed", "increase",
+                 "increases", "decrease", "decreases", "difference", "percent", "percentage", "relative", "effect",
+                 "impact"]
+extreme_words = ["smallest", "largest", "lowest", "highest", "minimum", "maximum", "minimal", "maximal", "best",
+                 "worst", "spread", "range", "extreme", "peak", "min", "max", "minimi*", "maximi*"]
+arithmetic_words = ["percentage", "percent", "total", "sum", "larger than", "greater than", "exceeds", "violate",
+                    "violates", "violation", "identity", "how far", "ratio", "product", "times",
+                    "all rows", "every row", "across rows", "deviation", "bigger than"]
+ranking_words = ["satisfy", "satisfies", "satisfying", "meet", "meets", "meeting", "constraint", "constraints",
+                 "feasible", "pareto", "dominated", "nondominated", "non-dominated", "trade-off", "tradeoff", "tie",
+                 "ties", "weight", "weighted", "subject to", "frontier"]
+guide_stop_words = ["a", "an", "the", "of", "in", "on", "at", "to", "for", "from", "by", "with", "and", "or", "is",
+                    "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those", "what",
+                    "which", "who", "how", "when", "where", "why", "do", "does", "did", "there", "than", "as", "per",
+                    "each", "any", "all", "can", "could", "would", "should", "will", "has", "have", "had", "not", "if",
+                    "then", "so", "into", "about", "me", "give", "tell"]
+struct_combo_words = ["combination", "combinations", "possible", "product", "pair", "pairs"]
+struct_pair_words = ["only", "per", "for each", "each", "exactly", "more than one", "with each"]
+struct_fixed_words = ["fixed", "keeping", "kept", "held", "hold", "holding", "constant", "stays", "stay", "remains"]
+struct_group_words = ["group", "groups", "grouping", "grouped", "fixing", "held fixed", "unchanged"]
+struct_cover_words = ["cover", "covers", "coverage", "complete", "completely", "every value", "all values", "vary",
+                      "varies", "varying", "varied"]
+
+# Operations of the analysis kinds, general words of quantity and comparison.
+percent_of_words = ["percentage of", "percent of", "as a percentage", "as a percent", "as a share", "share of"]
+below_words = ["below", "short of", "lower than", "less than", "shortfall", "smaller than"]
+above_words = ["above", "exceeds", "exceed", "higher than", "larger than", "greater than", "bigger than"]
+sum_words = ["sum", "total", "add up", "adds up", "summed", "combined"]
+min_words = ["smallest", "minimum", "lowest", "minimal", "min", "minimi*", "fewest"]
+max_words = ["largest", "maximum", "highest", "maximal", "max", "peak", "maximi*", "greatest", "biggest"]
+spread_words = ["spread", "range", "gap between", "swing"]
+pareto_words = ["pareto", "dominated", "nondominated", "non-dominated", "dominance", "dominates", "dominating",
+                "frontier", "trade-off", "tradeoff"]
+# A deviation counts as a violation when it is over this tolerance when none is given: 10 to the minus this number.
+default_tolerance_digits = 9
+
+# Words that ask how many rows or samples a group has (the keys of a comparison then carry the counts).
+group_count_words = ["how many", "count", "counts", "number of rows", "number of samples", "sample", "samples", "weighting",
+                     "weightings"]
+
+# A word ending in "*" in a cue list stands for every word that starts with the rest ("minimi*": minimise, minimizing, ...).
+# The verb "to mean" asks what a variable stands for, unless a mean word governs a variable.
+meaning_verb_words = ["mean", "means", "meant"]
+ratio_words = ["ratio of", "proportion of", "quotient of"]
+mean_words = ["mean", "average", "averaged", "avg"]

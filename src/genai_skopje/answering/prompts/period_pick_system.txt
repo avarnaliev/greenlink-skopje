@@ -1,0 +1,11 @@
+You choose the time period of parts of a question about data.
+
+The program read the words of time in the question and gives, for each part, the periods those words may mean, each
+with a letter. Dates are inclusive: "from 2015-01-01 to 2015-12-31" holds both days. "no start" or "no end" means the
+period is open on that side. "no time condition" means the part has no period at all.
+
+Pick, for each part, the letter of the period the question means for that part, reading the question and its Context.
+Answer "none" for a part when no option is right.
+
+Reply with one JSON object only: the number of each part as the key and its letter or "none" as the value, for
+example {"1": "B"}.

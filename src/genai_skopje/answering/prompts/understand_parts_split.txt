@@ -1,0 +1,9 @@
+Question and Context:
+{{question}}
+
+The program's readings of the parts of the answer, each part with the words of the question and its answer type:
+{{options}}
+
+Reply {"choice": "<letter>"} with the letter of the reading that matches the question, or {"choice": "none"}.
+
+Attempt {{attempt}} of {{attempts}}. The problem of the previous reply: {{previous}}.

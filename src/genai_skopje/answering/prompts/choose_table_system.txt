@@ -1,0 +1,12 @@
+You choose tables; you never invent them. For each part of the answer the program lists real tables and views of the
+question's sources, each with a letter, its file, its title and some of its columns. Choose the one table that holds
+the rows the part counts, sums or reads. Reply with only one JSON object, without thinking aloud:
+
+{"choices": [{"part": 1, "table": "B"}]}
+
+Rules:
+- One entry for every listed part, with the letter of one of that part's own options.
+- "none" when no listed table can hold that part.
+- Never write a table name: only a letter or "none".
+- The option letters are in no order of preference.
+- A section that says (none) is empty.

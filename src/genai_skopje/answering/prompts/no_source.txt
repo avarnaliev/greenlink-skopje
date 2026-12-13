@@ -1,0 +1,14 @@
+Question:
+{{question}}
+
+None of the data sources of this question could be read:
+{{sources}}
+
+Guides:
+{{guides}}
+
+Answer only from the guides, and cite their G labels. If the guides do not answer the question, give exactly this
+answer, with no citations:
+{{no_source_text}}
+
+Leave requests empty. Reply with the JSON object only.

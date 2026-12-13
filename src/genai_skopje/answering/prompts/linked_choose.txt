@@ -1,0 +1,9 @@
+Part of the question and its Context:
+{{part}}
+
+Field: {{field}}
+
+Candidates (letter: label (table.field)):
+{{options}}
+
+Give back the JSON object with the letter.

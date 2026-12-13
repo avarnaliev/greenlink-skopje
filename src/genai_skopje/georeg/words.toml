@@ -1,0 +1,102 @@
+# The cue words and small parameters of the georeg family. Single words are matched on base words (a plural "s" cut);
+# phrases (comparators, per-words) are matched as written. Nothing here is a value of any data: only the language.
+
+# Small numbers.
+default_decimals = 2
+default_hectare_decimals = 5
+default_link_threshold = 1
+list_limit = 40
+guide_sentences = 4
+guide_prefix_letters = 5
+max_address_rows = 6
+max_buildings = 4
+max_file_bytes = 30000000
+# Two shapes get a gap and an overlap only when each has at most this many vertices divided by two (the work grows
+# with the product of the vertex counts).
+max_pair_vertices = 4000
+max_selection_rows = 5
+max_combinations = 3000000
+
+# Number words, in order: the first is 1.
+number_words = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+
+# Comparators as phrases, by the operator they mean.
+op_gt = ["more than", "greater than", "over", "above", "larger than", "bigger than", "exceeding", "exceeds"]
+op_ge = ["at least", "no fewer than", "no less than", "no smaller than", "minimum"]
+op_lt = ["less than", "fewer than", "smaller than", "under", "below"]
+op_le = ["at most", "no more than", "up to", "not exceeding", "maximum", "not more than", "cap", "limit", "ceiling"]
+op_eq = ["exactly", "precisely"]
+
+# Money.
+currency_signs = ["€", "$", "£"]
+currency_codes = ["eur", "usd", "gbp", "chf"]
+currency_words = ["euro", "euros", "dollar", "dollars", "pound", "pounds"]
+per_words = ["per", "for each", "for every", "each"]
+noun_stops = ["and", "plus", "for", "with", "of", "in", "on", "if", "when", "or", "to", "then", "that", "which", "at"]
+noun_building = ["building"]
+noun_link = ["link", "address"]
+distinct_words = ["distinct", "different"]
+row_words = ["row", "line", "record"]
+
+# House numbers.
+rep_words = []
+clause_stops = [".", ";", ":", "?", "!"]
+number_separators = [",", "and", "&", "or", "/"]
+
+# Words of the part by kind (the sure kinds): general words of the quantity asked, units, comparators, schema field
+# names. Nothing here steers a kind for one phrasing.
+count_words = ["many", "number", "count", "distinct"]
+pv_words = ["kwp", "kwh"]
+plot_words = ["parcel", "plot", "cadastral", "cover", "covers"]
+gap_words = ["gap", "overlap", "geometries"]
+distance_words = ["distance", "closest", "nearest", "apart", "far", "within", "radius"]
+ext_words = ["external", "reference", "version", "created_at"]
+address_words = ["address", "ban_id", "street", "street_number", "city_zipcode", "city_insee_code", "city_name"]
+record_words = ["longitude", "latitude", "coordinates", "coordinate"]
+field_words = ["field"]
+outline_words = ["outline", "shape", "geometry"]
+footprint_words = ["footprint", "area", "hole", "square", "hectare", "outline", "polygon", "point", "shape"]
+
+# Plain-word cues of the list fields of a building.
+list_addresses = ["address", "addresses"]
+list_ext_ids = ["ext_ids", "ext_id", "reference", "references", "external"]
+list_plots = ["plots", "plot", "parcel", "parcels"]
+
+# Negation between two sources, words of the extract as a whole, anaphora, and field-name words of the collection record.
+extract_wide_words = ["across", "extract", "whole", "entire", "overall", "every"]
+anaphora_words = ["its", "it", "that", "this", "their", "them", "those", "these", "same", "such"]
+negation_words = ["but", "without", "not", "no", "lacking", "except"]
+same_words = ["same", "both", "share", "shared"]
+guide_stop_words = ["the", "a", "an", "of", "and", "or", "to", "in", "is", "are", "be", "it", "its", "that", "this",
+                    "for", "on", "as", "by", "with", "what", "which", "does", "do", "can", "was", "were", "from",
+                    "how", "many", "not", "at", "if", "than", "then", "there", "their", "them", "each", "per"]
+
+# Decimals and projection.
+decimal_words = ["decimal", "decimals", "decimal places"]
+hectare_words = ["hectare", "hectares", "ha"]
+
+# Geometric kinds (measures.py).
+hole_words = ["hole"]
+mean_agg_words = ["average"]
+mean_guarded_words = ["mean"]
+mean_follow_words = ["footprint", "area", "size"]
+coverage_agg_words = ["outline", "outlines", "point", "percentage", "percent", "share", "many", "number", "count"]
+total_agg_words = ["total", "sum", "add", "hectare"]
+largest_agg_words = ["largest", "biggest", "maximum", "greatest"]
+smallest_agg_words = ["smallest", "minimum"]
+within_words = ["within", "radius"]
+nearest_words = ["closest", "nearest", "near"]
+overlap_words = ["overlap", "intersect"]
+gap_cue_words = ["gap", "shortest", "geometries"]
+pair_words = ["pair"]
+pair_noun_words = ["building", "footprint", "polygon", "record"]
+pv_capacity_units = ["kwp"]
+pv_energy_units = ["kwh"]
+pv_area_units = ["square metres", "square metre", "square meters", "square meter", "m²", "m2", "sqm"]
+pv_per_words = ["per", "/", "for each", "for every"]
+pv_usable_words = ["usable"]
+outside_words = ["outside", "remaining", "rest", "uncovered", "area", "sum", "total", "add"]
+
+# A distance written with its unit and "between".
+distance_unit_words = ["metre", "meter", "m", "kilometre", "kilometer", "km"]
+between_words = ["between"]

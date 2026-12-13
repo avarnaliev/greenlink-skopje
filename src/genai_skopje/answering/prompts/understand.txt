@@ -1,0 +1,11 @@
+Question and Context:
+{{question}}
+
+What the program read from the question and its Context:
+{{notes}}
+
+Operations and the words of the question that signal them:
+{{ops}}
+
+Attempt {{attempt}} of {{attempts}}. The problem of the previous reply: {{previous}}. "length" means it was cut at its
+token limit: write shorter values. Any other code means it was not the JSON object asked for.

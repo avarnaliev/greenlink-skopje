@@ -1,0 +1,17 @@
+Question:
+{{question}}
+
+Catalogues of the sources:
+{{catalogues}}
+
+Your previous plan:
+{{plan}}
+
+Code could not run it. The errors, each with the step and the part of the plan it is about:
+{{errors}}
+
+Write the plan again and fix what each error names. Keep the steps that had no error. Use only the labels of the
+catalogues, written exactly as they are there; when an error lists closest labels, choose the one the question means.
+Never write any number except "q:" and a number the question writes, such as "q:4,000".
+
+Reply with the whole corrected plan as one JSON object only.

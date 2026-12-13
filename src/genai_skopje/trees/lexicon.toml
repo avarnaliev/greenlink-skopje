@@ -1,0 +1,194 @@
+# The words of the tree-register family (K02, 1.12.2026). General dictionary words in several languages; no value, name
+# or id of any particular register (some words coincide with field names of a register, as plain words do).
+
+[match]
+# A word of this many letters or more also matches inside a longer word (a compound); a shorter one only as a whole word.
+contains_min_letters = 4
+
+# The notions behind the roles of a field, found in its documentation (XSD annotation), else in its name. Lower case;
+# umlauts, accents and "ß" are compared in every spelling. A role of two notions needs both (planting and year, crown and
+# diameter, trunk and circumference, tree and number). A word written "=word" matches whole words only ("street" has
+# a "tree" in it).
+[roles]
+key = ["schlüssel", "key", "identifier", "identifiant", "clé"]
+genus = ["genus", "genera", "gattung", "genre"]
+species = ["species", "spezies", "espèce", "baumart", "art"]
+local = ["deutsch", "german", "common", "vernacular", "français", "english", "local"]
+planting = ["pflanz", "plant"]
+year = ["year", "jahr", "année"]
+age = ["age", "ages", "alter", "âge"]
+crown = ["krone", "crown", "couronne"]
+diameter = ["durchmesser", "diameter", "diamètre"]
+trunk = ["stamm", "trunk", "tronc"]
+circumference = ["umfang", "circumference", "girth", "circonférence"]
+height = ["höhe", "height", "hauteur", "=tall"]
+owner = ["eigentümer", "owner", "propriétaire"]
+district = ["bezirk", "district", "borough"]
+street = ["straße", "street", "rue"]
+number = ["nummer", "number", "numéro", "nr", "no"]
+tree = ["baum", "=tree", "arbre"]
+
+# The kind of a layer, by these words in its type name, else in its title (a word of four letters or more may be inside
+# a longer word).
+[layers]
+street = ["street", "straße", "rue"]
+park = ["park", "anlage", "garden", "jardin"]
+
+# Plain English for the roles, written next to a native field name.
+[gloss]
+key = "record key"
+genus_latin = "Latin genus"
+genus_local = "local-language genus label"
+species_latin = "botanical species label"
+species_local = "local-language species label"
+plant_year = "planting year"
+age = "recorded age"
+crown_diameter = "crown diameter"
+trunk_circumference = "trunk circumference"
+height = "tree height"
+owner = "owner label"
+district = "district"
+street_name = "street name"
+tree_number = "number in the local tree scheme"
+
+# Words that mark a field of removal or status, and a field that holds a date (found in its name or documentation).
+[words]
+status = ["status", "removed", "removal", "felled", "felling", "condition", "zustand", "abgang", "gefällt", "fällung"]
+dates = ["date", "datum", "survey", "measured", "inspection", "kontrolle", "aufnahme", "erfass"]
+# Nouns for the records a count is about, words that open a radius, stems of the word "licence", words of a shape, units
+# of a clock time.
+records = ["records", "trees", "points", "rows", "entries"]
+radius = ["within", "radius", "around", "range"]
+licence = ["licen", "lizenz"]
+shapes = ["outline", "polygon", "shade", "shadow"]
+time_units = ["hour", "hours", "minute", "minutes"]
+
+# How a limit is worded: strictly below, strictly above, at least, at most. A phrase that begins with "or" follows the
+# number ("40 or more"); the others come before it.
+[comparison]
+# "no" or "not" before a phrase turns it over (not above = at most), so only the plain phrases are listed.
+lt = ["below", "under", "less than", "fewer than", "lower than", "<"]
+gt = ["above", "over", "more than", "greater than", "higher than", "exceeding", ">"]
+ge = ["at least", "≥", ">=", "or more", "or higher", "or above"]
+le = ["at most", "up to", "≤", "<=", "=<", "⩽", "or less", "or fewer", "or lower", "or below"]
+
+# A role named in a question by any one of these notions (keys of [roles]); every other role needs, in a question as in
+# a document, all the notions it needs there. A notion written again here is read this way in a question only ("common"
+# means frequent there).
+[question_roles]
+plant_year = ["planting"]
+crown_diameter = ["crown"]
+trunk_circumference = ["trunk", "circumference"]
+
+[question_notions]
+local = ["deutsch", "german", "vernacular", "français", "english", "local"]
+latin = ["latin", "botanical", "scientific", "lateinisch"]
+
+# Number words of a question.
+[numbers]
+zero = 0
+one = 1
+two = 2
+three = 3
+four = 4
+five = 5
+six = 6
+seven = 7
+eight = 8
+nine = 9
+ten = 10
+eleven = 11
+twelve = 12
+fifteen = 15
+twenty = 20
+
+# The fields a question names (by the roles of [roles], see [question_roles]) also call for these calculations, in
+# place of words: one hit each, like a word.
+[quantity_roles]
+genus_top = ["genus_latin", "genus_local"]
+street_top = ["street_name"]
+street_genus = ["street_name"]
+label_counts = ["species_latin", "species_local"]
+owner = ["owner"]
+key_doc = ["key"]
+
+# General single words for the quantity a part asks for, lower case, whole words, never a phrase and never the wording
+# of one question. A table per kind of facts; each entry is one calculation of that kind (its parameters come from the
+# entities of the question: ids, genus, box, radius, years, times, quoted values, fields).
+[quantities.counts]
+genus_top = ["most", "common", "commonest", "frequent", "dominant", "numerous"]
+street_top = ["most"]
+label_counts = ["distinct", "labels", "label", "unique", "different", "variety"]
+owner = []
+value_count = ["exact", "exactly", "quoted", "equal", "equals", "literal"]
+
+[quantities.share]
+genus_share = ["share", "shares", "percentage", "percent", "proportion", "averaged", "average", "weighting",
+               "weighted", "rate", "fraction", "ratio"]
+street_genus = ["eligible", "rule"]
+year_share = ["planted", "planting"]
+
+[quantities.quality]
+nulls = ["null", "nulls", "missing", "blank", "empty", "unknown", "absent", "unset", "without"]
+zero_measure = ["zero", "zeros", "zeroes", "removed", "removal"]
+age_check = ["minus", "disagree", "disagreement", "disagreements", "agree", "agreement", "compare", "consistent",
+             "consistency", "differ"]
+no_date = ["date", "dates", "dated", "when", "measured", "measurement", "surveyed"]
+
+[quantities.circle]
+circles = ["circles", "overlap", "overlaps", "gap", "intersection", "union", "shared", "edges", "double"]
+disc = ["disc", "area", "crown", "circle", "estimate"]
+trunk = ["trunk", "circumference", "girth", "diameter", "circular"]
+
+[quantities.distance]
+radius_count = ["within", "radius", "exactly", "around", "points"]
+nearest_pair = ["smallest", "closest", "nearest", "shortest", "apart", "distance", "minimum", "centre", "center"]
+box = ["box", "easting", "northing", "outside", "boundary", "edge", "inside", "bounding", "rectangle"]
+
+[quantities.record]
+tree_record = ["record", "label", "field", "fields", "identify"]
+field_meaning = ["mean", "meaning", "means", "documented", "unit", "units", "metre", "metres", "meter", "meters",
+                 "centimetre", "centimetres", "converted", "conversion"]
+lonlat = ["longitude", "latitude", "wgs84", "wgs", "lonlat"]
+crs = ["crs", "projection", "epsg", "coordinate", "coordinates", "reference"]
+
+[quantities.identity]
+distinct_trees = ["duplicate", "duplicates", "formats", "distinct", "double"]
+fid_join = ["join", "joined", "joining"]
+key_doc = ["identify", "unique", "identifies", "primary"]
+
+[quantities.source]
+licence = ["licence", "license", "licences", "licenses", "lizenz", "licensing", "terms", "copyright", "reuse"]
+coverage = ["coverage", "complete", "citywide", "wide", "representative", "window", "matched", "entire",
+            "comprehensive"]
+geometry_kind = ["geometries", "geometry", "represent", "polygon", "polygons", "shade", "canopy", "shapes"]
+timestamps = ["timestamp", "timestamps", "apart", "separation", "seconds", "zone", "offset", "offsets", "utc", "hour",
+              "hours", "clock"]
+
+# General words that choose a calculation inside a kind or the order of its facts (single words, lower case).
+[modes]
+pooled = ["overall", "average", "averaged", "averaging", "weighted", "weighting", "combined", "combining"]
+contrast = ["still", "but", "yet", "while", "although", "whereas", "despite"]
+union = ["union", "either", "once", "double", "altogether"]
+intersection = ["intersection", "shared", "common", "both", "overlapping", "lens"]
+gap = ["gap", "nearest", "edge", "edges", "touch", "touching", "separate", "overlap", "overlaps"]
+lowest = ["lowest", "smallest", "minimum", "fewest"]
+outside = ["outside", "edge", "edges", "beyond", "past", "excluded", "crossed"]
+positive = ["positive", "above", "exceeds", "exceeding", "nonzero"]
+key = ["key", "identifier"]
+species = ["species"]
+# "either" or "at least one" of several things asks for their union (the phrase "at least one" is read from [comparison]
+# and [numbers]).
+quantifier = ["either"]
+# "at least one" is no quantifier when a figure or a unit of length follows it ("at least one metre"); a figure itself
+# (digits, a decimal, a number word of [numbers]) is read by the program.
+length_units = ["m", "metre", "metres", "meter", "meters", "cm", "centimetre", "centimetres", "km", "kilometre",
+                "kilometres", "foot", "feet", "mm", "millimetre", "millimetres"]
+# A word that asks what a field means: only with one of these does a named field call for the field's documentation.
+meaning = ["mean", "meaning", "means", "documented", "documentation", "definition", "stands", "unit", "units"]
+
+# The files a question names, by their format.
+[formats]
+geojson = ["geojson", "json"]
+gml = ["gml"]
+gpkg = ["geopackage", "gpkg"]

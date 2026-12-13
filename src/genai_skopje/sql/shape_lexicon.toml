@@ -1,0 +1,228 @@
+# Lexical cues and unit mappings for deterministic data-shape inspection (Package D3, 27.11.2026).
+
+aux_original_names = ["notes", "markers"]
+geom_skip_cols = ["_row", "geom", "geom_wkt", "wkt", "geometry", "geom_type", "geometry_type", "geometry_note"]
+geom_name_cols = ["geom", "geom_wkt", "wkt", "geometry"]
+key_extra_exact = ["reference", "code", "ref", "feature_id", "gml_id"]
+year_col_names = ["year", "an", "annee"]
+parent_id_skip_exact = ["_row", "_block", "year", "an", "annee"]
+parent_id_skip_suffixes = ["_sec", "_iso", "_date", "_time", "date", "time"]
+parent_id_suffixes = [
+    "_order", "_group", "_zone", "_site", "_route", "_station", "_line",
+    "_permit", "_parcel", "_plan", "_project", "_case", "_owner", "_operator",
+    "_agency", "_authority",
+]
+enum_code_names = [
+    "direction_id", "exception_type", "route_type", "location_type",
+    "pickup_type", "drop_off_type", "wheelchair_accessible", "bikes_allowed",
+]
+explicit_code_exact = ["code", "route_short_name", "status", "type", "category"]
+explicit_code_suffixes = ["_code", "_type", "_kind", "_class", "_status", "_id", "_short_name"]
+code_stem_suffixes = ["_code", "_id", "_key", "_short_name"]
+int_code_suffixes = ["_type", "_code", "_kind", "_class", "_status", "_mode"]
+label_col_exact = ["name", "label", "title", "description"]
+label_col_suffixes = ["_name", "_label", "_title", "_desc", "_description"]
+
+non_additive_tokens = [
+    "avg", "average", "mean", "median", "min", "max", "ratio", "rate",
+    "pct", "percent", "percentage", "osuus", "share", "proportion", "index",
+]
+additive_skip_exact = [
+    "_row", "_block", "year", "month", "day", "an", "mois", "jour", "stop_sequence",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+]
+total_col_tokens = [
+    "total", "tot", "all", "sum", "overall", "yhteensa", "yhteensä",
+    "insgesamt", "gesamt", "ensemble", "totale", "totaal", "totalt", "ukupno", "вкупно",
+]
+lexical_total_exact = [
+    "total", "all", "overall", "grand total", "subtotal", "sub-total", "sum",
+    "yhteensä", "yhteensa", "kaikki", "insgesamt", "gesamt", "ensemble", "tous",
+    "toutes", "totale", "totaal", "totalt", "alle", "ukupno", "вкупно", "свега",
+]
+lexical_total_affix_parts = [
+    '\(\s*(?:total|subtotal|sub-total|sum|all|yhteens[aä]|insgesamt|ukupno|вкупно)\s*\)\s*$',
+    '^(?:total|subtotal|sub-total)\s*[:\-]',
+    '[:\-]\s*(?:total|subtotal|sub-total)\s*$',
+]
+text_missing_markers = [
+    "?", "??", ":", ": c", ": u", ": z", "c", "u", "x", "z", "p", "e", "s",
+    "*", "**", "***", "n.a.", "n.a", "nd", "n.d.", "np", "n.p.", "nil",
+    "missing", "suppressed", "confidential", "tbc", "tbd", "~", "..", "...", "-", "--",
+]
+unit_suffix_tokens = [
+    "µg/m2", "µg/m3", "µg/m²", "µg/m³", "μg/m2", "μg/m3", "μg/m²", "μg/m³",
+    "mg/l", "g/l", "km/h", "m/s", "kwh", "mwh", "gwh", "tj", "gj", "mj", "kj",
+    "km2", "km²", "m2", "m3", "m²", "m³", "ha", "km", "kg", "kt", "mt", "t",
+    "mw", "kw", "gw",
+]
+start_date_names = [
+    "start_date", "entry_date", "valid_from", "open_date", "opened_date",
+    "date_from", "effective_from", "created_date",
+]
+start_date_suffixes = ["_start_date", "_valid_from"]
+end_date_names = [
+    "end_date", "valid_to", "valid_until", "closed_date", "close_date",
+    "expiry_date", "expiration_date", "date_to", "terminated_date", "revoked_date",
+]
+end_date_suffixes = ["_end_date", "_valid_to"]
+split_date_triples = [
+    ["year", "month", "day"],
+    ["an", "mois", "jour"],
+    ["annee", "mois", "jour"],
+]
+explicit_pct_tokens = [
+    "pct", "percent", "percentage", "prosentti", "prosenttia",
+    "pourcent", "prozent", "процент", "проценти",
+]
+proportion_col_tokens = ["proportion", "share", "osuus", "fraction", "удел"]
+year_annotation_tokens = [
+    "prov", "provisional", "rev", "revised", "est", "estimated",
+    "prelim", "preliminary", "forecast", "ennakko", "p", "r", "e", "f", "b",
+]
+wide_year_skip_prefixes = ["id", "code", "codes", "key", "num", "no", "ref", "cod"]
+gtfs_view_suffixes = ["gtfs_active_services", "gtfs_trips", "gtfs_trip_stops"]
+gtfs_active_date_cols = ["iso_date", "service_date", "date"]
+
+q_count_parts = ['\b(?:count|how\s+many|number\s+of|distinct)\b', 'колку', 'број']
+q_share_parts = ['\b(?:share|percent|percentage|proportion|osuus)\b', '%', 'удел', 'процент']
+q_agg_parts = ['\b(?:total|sum|average|mean|avg|change|difference)\b', 'вкупно', 'просек']
+q_date_parts = [
+    '\b(?:date|day|month|year|between|before|after|since|until|during|departure|arrival|schedule)\b',
+    '\b(?:19|20)\d{2}\b',
+    '\d{1,2}[/.]\d{1,2}[/.]\d{4}',
+]
+q_active_parts = [
+    '\b(?:active|current|currently|open|unended|ongoing|valid|in\s+force|still)\b',
+    'активн',
+    'важеч',
+]
+
+verified_exact_units = [
+    "Wh", "kWh", "MWh", "GWh", "TWh", "J", "kJ", "MJ", "GJ", "TJ", "toe", "ktoe", "Mtoe",
+    "W", "kW", "MW", "GW", "g", "mg", "µg", "μg", "kg", "t", "kt", "Mt",
+    "L", "mL", "ML", "hl", "m3", "m³", "mm", "cm", "m", "km", "mi",
+    "m2", "m²", "ha", "km2", "km²", "%", "‰",
+    "EUR", "GBP", "USD", "MKD", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK",
+    "HUF", "RON", "BGN", "RSD", "JPY", "CNY", "CAD", "AUD", "£", "€", "$",
+    "кВтч", "МВтч", "ГВтч", "м", "км", "м2", "м²", "м3", "м³", "ха", "т", "кг", "МКД", "ден.",
+    "dB", "dBA", "dB(A)", "°C", "s", "min", "h",
+    "µg/m2", "µg/m3", "µg/m²", "µg/m³", "μg/m2", "μg/m3", "μg/m²", "μg/m³",
+    "mg/l", "mg/m3", "mg/m³", "g/l", "km/h", "m/s", "ppm", "ppb",
+]
+verified_unit_words = [
+    "percent", "percentage", "percentages", "percentage point", "percentage points",
+    "pence", "cent", "cents", "euro", "euros", "dollar", "dollars", "pound", "pounds",
+    "denar", "denars", "denari", "hectare", "hectares", "acre", "acres",
+    "metre", "metres", "meter", "meters", "kilometre", "kilometres", "kilometer", "kilometers",
+    "mile", "miles", "gram", "grams", "kilogram", "kilograms", "tonne", "tonnes", "ton", "tons",
+    "litre", "litres", "liter", "liters", "second", "seconds", "minute", "minutes",
+    "hour", "hours", "hr", "hrs", "day", "days", "month", "months", "year", "years",
+    "kwh", "mwh", "gwh", "twh", "kj", "mj", "gj", "tj", "toe", "ktoe", "mtoe",
+    "kw", "mw", "gw", "km2", "km²", "m2", "m²", "m3", "m³", "ha", "km", "mm", "cm",
+    "kg", "mg", "kt", "ml", "hl", "km/h", "m/s", "mg/l", "g/l", "ppm", "ppb",
+    "eur", "gbp", "usd", "mkd",
+]
+verified_scale_words = ["thousand", "thousands", "million", "millions", "billion", "billions"]
+verified_currency_tokens = [
+    "£", "€", "$", "EUR", "GBP", "USD", "MKD", "CHF", "SEK", "NOK", "DKK",
+    "PLN", "CZK", "HUF", "RON", "BGN", "RSD", "JPY", "CNY", "CAD", "AUD", "МКД", "ден.",
+]
+
+[spatial_metric_units]
+geom_area_m2 = ["m2", "`geom_area_m2` [m2] (1 ha = 10000 m2, 1 km2 = 1e6 m2)"]
+geom_length_m = ["m", "`geom_length_m` [m] (1 km = 1000 m)"]
+[gtfs]
+route_role_words = ["route", "line"]
+route_target_cols = ["route_short_name", "route_long_name", "route_id"]
+core_count_tables = ["trips", "routes", "calendar", "calendar_dates"]
+trips_stem = "trips"
+routes_stem = "routes"
+trips_table_suffix = "_trips"
+trips_original_name = "trips.txt"
+trips_pk = "trip_id"
+routes_pk = "route_id"
+
+[wide_years]
+indicator_col_words = ["metric", "indicator", "measure", "parameter", "variable", "item", "row_label"]
+period_col_words = ["period", "yr", "an", "annee"]
+
+[unit_columns]
+exact_names = [
+    "unit", "units", "uom", "unit_of_measure", "units_of_measure",
+    "measurement_unit", "measurement_units", "measure_unit", "measure_units",
+    "value_unit", "indicator_unit", "metric_unit", "series_unit", "data_unit",
+    "unit_code", "unit_name", "unit_symbol",
+]
+exclude_names = [
+    "business_unit", "organizational_unit", "org_unit", "administrative_unit", "admin_unit",
+    "housing_unit", "dwelling_unit", "family_unit", "local_unit", "group_unit",
+]
+suffixes = ["_unit", "_uom"]
+known_unit_tokens = [
+    "eur", "usd", "gbp", "chf", "sek", "nok", "dkk", "jpy", "cny", "cad",
+    "aud", "pln", "czk", "huf", "ron", "bgn", "rsd", "mkd",
+    "€", "$", "£", "¥",
+    "tonne", "tonnes", "ton", "tons", "t", "kg", "g", "mg", "lb", "lbs", "oz",
+    "l", "ml", "hl", "m3", "m³", "cm3",
+    "ft", "in", "yd", "mi", "m", "km", "cm", "mm",
+    "m2", "m²", "km2", "km²", "ha", "acre", "acres",
+    "wh", "kwh", "mwh", "gwh", "twh", "j", "kj", "mj", "gj", "tj",
+    "w", "kw", "mw", "gw",
+    "percent", "percentage", "pct", "%", "pp", "bps", "‰",
+    "g/l", "mg/l", "km/h", "m/s", "µg/m2", "µg/m3", "µg/m²", "µg/m³",
+    "μg/m2", "μg/m3", "μg/m²", "μg/m³",
+]
+pct_tokens = [
+    "%", "pct", "percent", "percentage", "prosentti", "prosenttia",
+    "pourcent", "prozent", "процент", "проценти",
+]
+unambiguous_symbols = ["%", "€", "$", "£", "¥", "‰"]
+scale_words = ["thousand", "million", "billion", "mio", "bn"]
+
+[unit_columns.unit_aliases]
+tonne = "t"
+tonnes = "t"
+ton = "t"
+tons = "t"
+gram = "g"
+grams = "g"
+kilogram = "kg"
+kilograms = "kg"
+metre = "m"
+metres = "m"
+meter = "m"
+meters = "m"
+kilometre = "km"
+kilometres = "km"
+kilometer = "km"
+kilometers = "km"
+kilowatt = "kW"
+kilowatts = "kW"
+megawatt = "MW"
+megawatts = "MW"
+gigawatt = "GW"
+gigawatts = "GW"
+watt = "W"
+watts = "W"
+milliwatt = "mW"
+milliwatts = "mW"
+joule = "J"
+joules = "J"
+litre = "L"
+litres = "L"
+liter = "L"
+liters = "L"
+millilitre = "mL"
+millilitres = "mL"
+milliliter = "mL"
+milliliters = "mL"
+megalitre = "ML"
+megalitres = "ML"
+megaliter = "ML"
+megaliters = "ML"
+percent = "%"
+percentage = "%"
+pct = "%"
+acre = "acres"
+twh = "TWh"

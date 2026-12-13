@@ -1,0 +1,333 @@
+# Verified coordinate reference systems across store, TIFF, GML, tools, and SQL (decision of 27.11.2026).
+# Explicit WKT (PROJCS/GEOGCS/UNIT) and PROJ definitions on a geometry always take precedence over this table.
+# Bare codes not listed here resolve to unit `unknown` (NULL for metric, planar on matching canon).
+
+[crs]
+# Macedonia and Balkans
+# EPSG:3906 — MGI 1901 (degree)
+"EPSG:3906" = { kind = "geographic", unit = "degree", name = "MGI 1901" }
+# EPSG:3907 — MGI 1901 / Balkans zone 5 (metre)
+"EPSG:3907" = { kind = "projected", unit = "metre", name = "MGI 1901 / Balkans zone 5" }
+# EPSG:3908 — MGI 1901 / Balkans zone 6 (metre)
+"EPSG:3908" = { kind = "projected", unit = "metre", name = "MGI 1901 / Balkans zone 6" }
+# EPSG:3909 — MGI 1901 / Balkans zone 7 (metre)
+"EPSG:3909" = { kind = "projected", unit = "metre", name = "MGI 1901 / Balkans zone 7" }
+# EPSG:3910 — MGI 1901 / Balkans zone 8 (metre)
+"EPSG:3910" = { kind = "projected", unit = "metre", name = "MGI 1901 / Balkans zone 8" }
+# EPSG:6316 — MGI 1901 / Balkans zone 7 (metre)
+"EPSG:6316" = { kind = "projected", unit = "metre", name = "MGI 1901 / Balkans zone 7" }
+# EPSG:6204 — Macedonia State Coordinate System (metre)
+"EPSG:6204" = { kind = "projected", unit = "metre", name = "Macedonia State Coordinate System" }
+# EPSG:31277 — MGI / Balkans zone 7 (metre)
+"EPSG:31277" = { kind = "projected", unit = "metre", name = "MGI / Balkans zone 7" }
+
+# Geographic (Greenwich, degree)
+# OGC:CRS84 — WGS 84 longitude-latitude (degree)
+"OGC:CRS84" = { kind = "geographic", unit = "degree", canon = "EPSG:4326", name = "WGS 84 longitude-latitude" }
+# EPSG:4326 — WGS 84 (degree)
+"EPSG:4326" = { kind = "geographic", unit = "degree", name = "WGS 84" }
+# EPSG:4258 — ETRS89 (degree)
+"EPSG:4258" = { kind = "geographic", unit = "degree", name = "ETRS89" }
+# EPSG:4269 — NAD83 (degree)
+"EPSG:4269" = { kind = "geographic", unit = "degree", name = "NAD83" }
+# EPSG:4277 — OSGB36 (degree)
+"EPSG:4277" = { kind = "geographic", unit = "degree", geodesic_ok = false, name = "OSGB36" }
+# EPSG:4979 — WGS 84 (geographic 3D, degree)
+"EPSG:4979" = { kind = "geographic", unit = "degree", name = "WGS 84 (geographic 3D)" }
+# EPSG:4999 — RGPF (geographic 3D, degree)
+"EPSG:4999" = { kind = "geographic", unit = "degree", name = "RGPF (geographic 3D)" }
+
+# Web Mercator (metre)
+# EPSG:3857 — WGS 84 / Pseudo-Mercator (metre)
+"EPSG:3857" = { kind = "web_mercator", unit = "metre", name = "WGS 84 / Pseudo-Mercator" }
+# EPSG:900913 — Google Maps Global Mercator (metre; de facto Web Mercator code, not an official EPSG registry code)
+"EPSG:900913" = { kind = "web_mercator", unit = "metre", canon = "EPSG:3857", name = "Google Maps Global Mercator" }
+
+# World Mercator (metre)
+# EPSG:3395 — WGS 84 / World Mercator (metre)
+"EPSG:3395" = { kind = "world_mercator", unit = "metre", name = "WGS 84 / World Mercator" }
+
+# Verified European and National Projected Grids (metre)
+# EPSG:2154 — RGF93 v1 / Lambert-93 (metre)
+"EPSG:2154" = { kind = "projected", unit = "metre", name = "RGF93 v1 / Lambert-93" }
+# EPSG:3035 — ETRS89-extended / LAEA Europe (metre)
+"EPSG:3035" = { kind = "projected", unit = "metre", name = "ETRS89-extended / LAEA Europe" }
+# EPSG:3067 — ETRS89 / TM35FIN(E,N) (metre)
+"EPSG:3067" = { kind = "projected", unit = "metre", utm_zone = 35, name = "ETRS89 / TM35FIN(E,N)" }
+# EPSG:27700 — OSGB36 / British National Grid (metre)
+"EPSG:27700" = { kind = "projected", unit = "metre", name = "OSGB36 / British National Grid" }
+
+# ETRS89 / UTM zones 28N..38N (metre)
+# EPSG:25828 — ETRS89 / UTM zone 28N (metre)
+"EPSG:25828" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 28N" }
+# EPSG:25829 — ETRS89 / UTM zone 29N (metre)
+"EPSG:25829" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 29N" }
+# EPSG:25830 — ETRS89 / UTM zone 30N (metre)
+"EPSG:25830" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 30N" }
+# EPSG:25831 — ETRS89 / UTM zone 31N (metre)
+"EPSG:25831" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 31N" }
+# EPSG:25832 — ETRS89 / UTM zone 32N (metre)
+"EPSG:25832" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 32N" }
+# EPSG:25833 — ETRS89 / UTM zone 33N (metre)
+"EPSG:25833" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 33N" }
+# EPSG:25834 — ETRS89 / UTM zone 34N (metre)
+"EPSG:25834" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 34N" }
+# EPSG:25835 — ETRS89 / UTM zone 35N (metre)
+"EPSG:25835" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 35N" }
+# EPSG:25836 — ETRS89 / UTM zone 36N (metre)
+"EPSG:25836" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 36N" }
+# EPSG:25837 — ETRS89 / UTM zone 37N (metre)
+"EPSG:25837" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 37N" }
+# EPSG:25838 — ETRS89 / UTM zone 38N (metre)
+"EPSG:25838" = { kind = "projected", unit = "metre", name = "ETRS89 / UTM zone 38N" }
+
+# WGS 84 / UTM zones 1N..60N (metre)
+# EPSG:32601 — WGS 84 / UTM zone 1N (metre)
+"EPSG:32601" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 1N" }
+# EPSG:32602 — WGS 84 / UTM zone 2N (metre)
+"EPSG:32602" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 2N" }
+# EPSG:32603 — WGS 84 / UTM zone 3N (metre)
+"EPSG:32603" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 3N" }
+# EPSG:32604 — WGS 84 / UTM zone 4N (metre)
+"EPSG:32604" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 4N" }
+# EPSG:32605 — WGS 84 / UTM zone 5N (metre)
+"EPSG:32605" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 5N" }
+# EPSG:32606 — WGS 84 / UTM zone 6N (metre)
+"EPSG:32606" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 6N" }
+# EPSG:32607 — WGS 84 / UTM zone 7N (metre)
+"EPSG:32607" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 7N" }
+# EPSG:32608 — WGS 84 / UTM zone 8N (metre)
+"EPSG:32608" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 8N" }
+# EPSG:32609 — WGS 84 / UTM zone 9N (metre)
+"EPSG:32609" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 9N" }
+# EPSG:32610 — WGS 84 / UTM zone 10N (metre)
+"EPSG:32610" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 10N" }
+# EPSG:32611 — WGS 84 / UTM zone 11N (metre)
+"EPSG:32611" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 11N" }
+# EPSG:32612 — WGS 84 / UTM zone 12N (metre)
+"EPSG:32612" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 12N" }
+# EPSG:32613 — WGS 84 / UTM zone 13N (metre)
+"EPSG:32613" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 13N" }
+# EPSG:32614 — WGS 84 / UTM zone 14N (metre)
+"EPSG:32614" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 14N" }
+# EPSG:32615 — WGS 84 / UTM zone 15N (metre)
+"EPSG:32615" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 15N" }
+# EPSG:32616 — WGS 84 / UTM zone 16N (metre)
+"EPSG:32616" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 16N" }
+# EPSG:32617 — WGS 84 / UTM zone 17N (metre)
+"EPSG:32617" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 17N" }
+# EPSG:32618 — WGS 84 / UTM zone 18N (metre)
+"EPSG:32618" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 18N" }
+# EPSG:32619 — WGS 84 / UTM zone 19N (metre)
+"EPSG:32619" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 19N" }
+# EPSG:32620 — WGS 84 / UTM zone 20N (metre)
+"EPSG:32620" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 20N" }
+# EPSG:32621 — WGS 84 / UTM zone 21N (metre)
+"EPSG:32621" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 21N" }
+# EPSG:32622 — WGS 84 / UTM zone 22N (metre)
+"EPSG:32622" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 22N" }
+# EPSG:32623 — WGS 84 / UTM zone 23N (metre)
+"EPSG:32623" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 23N" }
+# EPSG:32624 — WGS 84 / UTM zone 24N (metre)
+"EPSG:32624" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 24N" }
+# EPSG:32625 — WGS 84 / UTM zone 25N (metre)
+"EPSG:32625" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 25N" }
+# EPSG:32626 — WGS 84 / UTM zone 26N (metre)
+"EPSG:32626" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 26N" }
+# EPSG:32627 — WGS 84 / UTM zone 27N (metre)
+"EPSG:32627" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 27N" }
+# EPSG:32628 — WGS 84 / UTM zone 28N (metre)
+"EPSG:32628" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 28N" }
+# EPSG:32629 — WGS 84 / UTM zone 29N (metre)
+"EPSG:32629" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 29N" }
+# EPSG:32630 — WGS 84 / UTM zone 30N (metre)
+"EPSG:32630" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 30N" }
+# EPSG:32631 — WGS 84 / UTM zone 31N (metre)
+"EPSG:32631" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 31N" }
+# EPSG:32632 — WGS 84 / UTM zone 32N (metre)
+"EPSG:32632" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 32N" }
+# EPSG:32633 — WGS 84 / UTM zone 33N (metre)
+"EPSG:32633" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 33N" }
+# EPSG:32634 — WGS 84 / UTM zone 34N (metre)
+"EPSG:32634" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 34N" }
+# EPSG:32635 — WGS 84 / UTM zone 35N (metre)
+"EPSG:32635" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 35N" }
+# EPSG:32636 — WGS 84 / UTM zone 36N (metre)
+"EPSG:32636" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 36N" }
+# EPSG:32637 — WGS 84 / UTM zone 37N (metre)
+"EPSG:32637" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 37N" }
+# EPSG:32638 — WGS 84 / UTM zone 38N (metre)
+"EPSG:32638" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 38N" }
+# EPSG:32639 — WGS 84 / UTM zone 39N (metre)
+"EPSG:32639" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 39N" }
+# EPSG:32640 — WGS 84 / UTM zone 40N (metre)
+"EPSG:32640" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 40N" }
+# EPSG:32641 — WGS 84 / UTM zone 41N (metre)
+"EPSG:32641" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 41N" }
+# EPSG:32642 — WGS 84 / UTM zone 42N (metre)
+"EPSG:32642" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 42N" }
+# EPSG:32643 — WGS 84 / UTM zone 43N (metre)
+"EPSG:32643" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 43N" }
+# EPSG:32644 — WGS 84 / UTM zone 44N (metre)
+"EPSG:32644" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 44N" }
+# EPSG:32645 — WGS 84 / UTM zone 45N (metre)
+"EPSG:32645" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 45N" }
+# EPSG:32646 — WGS 84 / UTM zone 46N (metre)
+"EPSG:32646" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 46N" }
+# EPSG:32647 — WGS 84 / UTM zone 47N (metre)
+"EPSG:32647" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 47N" }
+# EPSG:32648 — WGS 84 / UTM zone 48N (metre)
+"EPSG:32648" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 48N" }
+# EPSG:32649 — WGS 84 / UTM zone 49N (metre)
+"EPSG:32649" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 49N" }
+# EPSG:32650 — WGS 84 / UTM zone 50N (metre)
+"EPSG:32650" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 50N" }
+# EPSG:32651 — WGS 84 / UTM zone 51N (metre)
+"EPSG:32651" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 51N" }
+# EPSG:32652 — WGS 84 / UTM zone 52N (metre)
+"EPSG:32652" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 52N" }
+# EPSG:32653 — WGS 84 / UTM zone 53N (metre)
+"EPSG:32653" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 53N" }
+# EPSG:32654 — WGS 84 / UTM zone 54N (metre)
+"EPSG:32654" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 54N" }
+# EPSG:32655 — WGS 84 / UTM zone 55N (metre)
+"EPSG:32655" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 55N" }
+# EPSG:32656 — WGS 84 / UTM zone 56N (metre)
+"EPSG:32656" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 56N" }
+# EPSG:32657 — WGS 84 / UTM zone 57N (metre)
+"EPSG:32657" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 57N" }
+# EPSG:32658 — WGS 84 / UTM zone 58N (metre)
+"EPSG:32658" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 58N" }
+# EPSG:32659 — WGS 84 / UTM zone 59N (metre)
+"EPSG:32659" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 59N" }
+# EPSG:32660 — WGS 84 / UTM zone 60N (metre)
+"EPSG:32660" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 60N" }
+
+# WGS 84 / UTM zones 1S..60S (metre)
+# EPSG:32701 — WGS 84 / UTM zone 1S (metre)
+"EPSG:32701" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 1S" }
+# EPSG:32702 — WGS 84 / UTM zone 2S (metre)
+"EPSG:32702" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 2S" }
+# EPSG:32703 — WGS 84 / UTM zone 3S (metre)
+"EPSG:32703" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 3S" }
+# EPSG:32704 — WGS 84 / UTM zone 4S (metre)
+"EPSG:32704" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 4S" }
+# EPSG:32705 — WGS 84 / UTM zone 5S (metre)
+"EPSG:32705" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 5S" }
+# EPSG:32706 — WGS 84 / UTM zone 6S (metre)
+"EPSG:32706" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 6S" }
+# EPSG:32707 — WGS 84 / UTM zone 7S (metre)
+"EPSG:32707" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 7S" }
+# EPSG:32708 — WGS 84 / UTM zone 8S (metre)
+"EPSG:32708" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 8S" }
+# EPSG:32709 — WGS 84 / UTM zone 9S (metre)
+"EPSG:32709" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 9S" }
+# EPSG:32710 — WGS 84 / UTM zone 10S (metre)
+"EPSG:32710" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 10S" }
+# EPSG:32711 — WGS 84 / UTM zone 11S (metre)
+"EPSG:32711" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 11S" }
+# EPSG:32712 — WGS 84 / UTM zone 12S (metre)
+"EPSG:32712" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 12S" }
+# EPSG:32713 — WGS 84 / UTM zone 13S (metre)
+"EPSG:32713" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 13S" }
+# EPSG:32714 — WGS 84 / UTM zone 14S (metre)
+"EPSG:32714" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 14S" }
+# EPSG:32715 — WGS 84 / UTM zone 15S (metre)
+"EPSG:32715" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 15S" }
+# EPSG:32716 — WGS 84 / UTM zone 16S (metre)
+"EPSG:32716" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 16S" }
+# EPSG:32717 — WGS 84 / UTM zone 17S (metre)
+"EPSG:32717" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 17S" }
+# EPSG:32718 — WGS 84 / UTM zone 18S (metre)
+"EPSG:32718" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 18S" }
+# EPSG:32719 — WGS 84 / UTM zone 19S (metre)
+"EPSG:32719" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 19S" }
+# EPSG:32720 — WGS 84 / UTM zone 20S (metre)
+"EPSG:32720" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 20S" }
+# EPSG:32721 — WGS 84 / UTM zone 21S (metre)
+"EPSG:32721" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 21S" }
+# EPSG:32722 — WGS 84 / UTM zone 22S (metre)
+"EPSG:32722" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 22S" }
+# EPSG:32723 — WGS 84 / UTM zone 23S (metre)
+"EPSG:32723" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 23S" }
+# EPSG:32724 — WGS 84 / UTM zone 24S (metre)
+"EPSG:32724" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 24S" }
+# EPSG:32725 — WGS 84 / UTM zone 25S (metre)
+"EPSG:32725" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 25S" }
+# EPSG:32726 — WGS 84 / UTM zone 26S (metre)
+"EPSG:32726" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 26S" }
+# EPSG:32727 — WGS 84 / UTM zone 27S (metre)
+"EPSG:32727" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 27S" }
+# EPSG:32728 — WGS 84 / UTM zone 28S (metre)
+"EPSG:32728" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 28S" }
+# EPSG:32729 — WGS 84 / UTM zone 29S (metre)
+"EPSG:32729" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 29S" }
+# EPSG:32730 — WGS 84 / UTM zone 30S (metre)
+"EPSG:32730" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 30S" }
+# EPSG:32731 — WGS 84 / UTM zone 31S (metre)
+"EPSG:32731" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 31S" }
+# EPSG:32732 — WGS 84 / UTM zone 32S (metre)
+"EPSG:32732" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 32S" }
+# EPSG:32733 — WGS 84 / UTM zone 33S (metre)
+"EPSG:32733" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 33S" }
+# EPSG:32734 — WGS 84 / UTM zone 34S (metre)
+"EPSG:32734" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 34S" }
+# EPSG:32735 — WGS 84 / UTM zone 35S (metre)
+"EPSG:32735" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 35S" }
+# EPSG:32736 — WGS 84 / UTM zone 36S (metre)
+"EPSG:32736" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 36S" }
+# EPSG:32737 — WGS 84 / UTM zone 37S (metre)
+"EPSG:32737" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 37S" }
+# EPSG:32738 — WGS 84 / UTM zone 38S (metre)
+"EPSG:32738" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 38S" }
+# EPSG:32739 — WGS 84 / UTM zone 39S (metre)
+"EPSG:32739" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 39S" }
+# EPSG:32740 — WGS 84 / UTM zone 40S (metre)
+"EPSG:32740" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 40S" }
+# EPSG:32741 — WGS 84 / UTM zone 41S (metre)
+"EPSG:32741" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 41S" }
+# EPSG:32742 — WGS 84 / UTM zone 42S (metre)
+"EPSG:32742" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 42S" }
+# EPSG:32743 — WGS 84 / UTM zone 43S (metre)
+"EPSG:32743" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 43S" }
+# EPSG:32744 — WGS 84 / UTM zone 44S (metre)
+"EPSG:32744" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 44S" }
+# EPSG:32745 — WGS 84 / UTM zone 45S (metre)
+"EPSG:32745" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 45S" }
+# EPSG:32746 — WGS 84 / UTM zone 46S (metre)
+"EPSG:32746" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 46S" }
+# EPSG:32747 — WGS 84 / UTM zone 47S (metre)
+"EPSG:32747" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 47S" }
+# EPSG:32748 — WGS 84 / UTM zone 48S (metre)
+"EPSG:32748" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 48S" }
+# EPSG:32749 — WGS 84 / UTM zone 49S (metre)
+"EPSG:32749" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 49S" }
+# EPSG:32750 — WGS 84 / UTM zone 50S (metre)
+"EPSG:32750" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 50S" }
+# EPSG:32751 — WGS 84 / UTM zone 51S (metre)
+"EPSG:32751" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 51S" }
+# EPSG:32752 — WGS 84 / UTM zone 52S (metre)
+"EPSG:32752" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 52S" }
+# EPSG:32753 — WGS 84 / UTM zone 53S (metre)
+"EPSG:32753" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 53S" }
+# EPSG:32754 — WGS 84 / UTM zone 54S (metre)
+"EPSG:32754" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 54S" }
+# EPSG:32755 — WGS 84 / UTM zone 55S (metre)
+"EPSG:32755" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 55S" }
+# EPSG:32756 — WGS 84 / UTM zone 56S (metre)
+"EPSG:32756" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 56S" }
+# EPSG:32757 — WGS 84 / UTM zone 57S (metre)
+"EPSG:32757" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 57S" }
+# EPSG:32758 — WGS 84 / UTM zone 58S (metre)
+"EPSG:32758" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 58S" }
+# EPSG:32759 — WGS 84 / UTM zone 59S (metre)
+"EPSG:32759" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 59S" }
+# EPSG:32760 — WGS 84 / UTM zone 60S (metre)
+"EPSG:32760" = { kind = "projected", unit = "metre", name = "WGS 84 / UTM zone 60S" }
+
+# EPSG:3785 — Popular Visualisation CRS / Mercator (metre)
+[crs."EPSG:3785"]
+kind = "web_mercator"
+unit = "metre"
+canon = "EPSG:3857"
+name = "Popular Visualisation CRS / Mercator"

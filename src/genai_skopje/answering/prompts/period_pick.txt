@@ -1,0 +1,8 @@
+Question and Context:
+{{question}}
+
+The parts and their options:
+{{parts}}
+
+Attempt {{attempt}} of {{attempts}}. The problem of the previous reply: {{previous}}. "length" means it was cut at its
+token limit: write only the JSON object. Any other code means it was not the JSON object asked for.

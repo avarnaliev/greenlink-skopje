@@ -1,0 +1,13 @@
+Question and Context:
+{{question}}
+
+Reading guide of the files:
+{{guide}}
+
+Notes on these facts:
+{{notes}}
+
+Facts computed by the program from the files:
+{{sheet}}
+
+Answer the question from the facts. Reply with the JSON object {"answer": "...", "facts": [labels used]}.

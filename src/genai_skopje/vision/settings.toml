@@ -1,0 +1,40 @@
+# Default settings of the image descriptions (round 013, 23.11.2026). Override any of them under [vision] in
+# config.local.toml; an unknown key or a wrong type is an error. The description prompt is prompt.txt of this
+# package: its SHA256 goes into the run hash and into the key of the description cache.
+[vision]
+# The run's own model describes what is not text in a JPEG or PNG source, or in a scanned page of a PDF document.
+# It is the same generative model, through the same client: every description is a call of the question's budget.
+enabled = true
+# Descriptions of one question (0 to 15); each one is a call on top of the answering calls.
+max_calls_per_question = 1
+# The most tokens one description may generate.
+max_tokens_per_call = 512
+# An image or a scanned page whose OCR text has fewer characters than this is described.
+min_ocr_chars = 40
+# A question with one of these words (whole words, any case) has its images described whatever their OCR text.
+describe_words = ["describe", "depict", "shown", "show", "picture", "photo", "image", "map", "diagram", "chart",
+                  "опиши", "прикажан", "прикажува", "слика", "фотографија", "мапа", "карта"]
+# When downscale_to_quota is true (decision of 25.11.2026), larger images are scaled down proportionally to fit
+# max_image_pixels, max_image_bytes and the context token quota, unless a side would fall below min_image_side.
+# When downscale_to_quota is false, an image of more bytes or more pixels (width times height) is not described.
+max_image_bytes = 20971520
+max_image_pixels = 4000000
+downscale_to_quota = true
+min_image_side = 16
+# RAM safety guard only (not an upper bound on source image dimensions): the maximum uncompressed pixels decoded
+# into memory at once. For JPEG, image.draft("RGB", ...) reduces the decoded buffer size before image.load(), so
+# this memory guard applies to the decoded pixels in RAM.
+max_decode_pixels = 250000000
+# A PNG, or any image without a draft, decodes whole: more pixels than this is too large, refused before it decodes
+# (round 019b, 25.11.2026).
+max_full_decode_pixels = 40000000
+# The most bytes of an image source read to describe it while downscale_to_quota is true; a larger one is too large
+# and is not read (round 019b, 25.11.2026). When it is false, max_image_bytes is the limit.
+max_source_bytes = 67108864
+# The prompt estimate counts ceil(width / image_token_pixels) * ceil(height / image_token_pixels) tokens per image.
+image_token_pixels = 32
+# A scanned PDF page is rendered at render_dpi, scaled down to at most max_image_pixels.
+render_dpi = 150
+# A description is sent only when the question keeps at least reserve_tokens generated tokens after it; with
+# max_tokens_per_call it is at most 12,000 (a challenge rule).
+reserve_tokens = 8000

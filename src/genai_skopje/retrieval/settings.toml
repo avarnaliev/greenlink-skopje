@@ -1,0 +1,54 @@
+# Default limits of retrieval (package V1, 15.11.2026). Override any of them under [retrieval] in config.local.toml;
+# an unknown key or a wrong type is an error. Whole numbers are above 0, weights 0 or more (0 turns a list off),
+# shares above 0 and at most 1.
+[retrieval]
+# A source of up to this many pieces gets a full index (words, IDs, every value); a larger one only its key-like and
+# categorical values.
+full_index_max_pieces = 50000
+# Hits returned per question, over all its sources.
+top_k = 20
+# Candidates of each list of one source: BM25 over the words, exact values.
+bm25_candidates = 50
+# A value that matches more pieces than this says nothing about which one is meant; it is dropped.
+exact_max_candidates = 50
+# A longer field value is not looked up exactly.
+value_max_chars = 200
+# Values are also looked up as runs of up to this many words of the question.
+value_ngram_max = 3
+max_query_terms = 32
+# Shorter words are not query terms.
+min_word_chars = 2
+stop_words = ["a", "about", "above", "after", "again", "all", "also", "am", "an", "and", "any", "are", "as", "at",
+              "be", "been", "before", "being", "below", "between", "both", "but", "by", "can", "could", "did", "do",
+              "does", "doing", "down", "during", "each", "few", "for", "from", "further", "had", "has", "have",
+              "having", "he", "her", "here", "hers", "him", "his", "how", "i", "if", "in", "into", "is", "it", "its",
+              "itself", "just", "me", "more", "most", "my", "no", "nor", "not", "now", "of", "off", "on", "once",
+              "only", "or", "other", "our", "ours", "out", "over", "own", "same", "she", "should", "so", "some",
+              "such", "than", "that", "the", "their", "theirs", "them", "then", "there", "these", "they", "this",
+              "those", "through", "to", "too", "under", "until", "up", "very", "was", "we", "were", "what", "when",
+              "where", "which", "while", "who", "whom", "why", "will", "with", "would", "you", "your", "yours"]
+# A file named in the question without its extension counts only from this many characters of its stem.
+file_stem_min_chars = 5
+# Reciprocal rank fusion: each list adds weight / (rrf_k + rank); a hit in a file the question names adds
+# weight_file / (rrf_k + 1).
+rrf_k = 60
+weight_exact = 3.0
+weight_id = 2.0
+weight_bm25 = 1.0
+weight_file = 1.0
+# A column is key-like when at least this share of its non-empty values are distinct and at most
+# key_max_decimal_share of them are decimal numbers; categorical when it has at most categorical_max_distinct values.
+key_min_distinct_share = 0.95
+key_max_decimal_share = 0.5
+categorical_max_distinct = 50
+# A guide is a source whose name, without punctuation, holds one of these and ends in one of the suffixes: a general
+# rule, not the names of any set's sources (owner's decision of 15.11.2026). It goes whole up to
+# guide_whole_max_chars, else its best sections, in document order.
+guide_name_patterns = ["guide", "readme"]
+guide_suffixes = [".md", ".txt"]
+guide_whole_max_chars = 8000
+guide_max_sections = 5
+# A large source may be scanned for an ID that matched no value; off by default (decision of 15.11.2026).
+scan_on_miss = false
+scan_max_seconds = 20.0
+scan_max_hits = 20

@@ -1,0 +1,3 @@
+# Text files keep LF line endings on every checkout, whatever core.autocrlf is on the machine: dev/*.csv are
+# compared byte by byte by `devset.py check`, and Submission.md must be LF.
+* text=auto eol=lf

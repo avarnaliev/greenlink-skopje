@@ -1,0 +1,19 @@
+The whole question, for context only:
+{{question}}
+
+The current part, the only one to answer:
+{{part}}
+
+Context of the question:
+{{context}}
+
+Reading guide of the files:
+{{guide}}
+
+Notes on these facts:
+{{notes}}
+
+Facts computed by the program from the files:
+{{sheet}}
+
+Answer the current part from the facts. Reply with the JSON object {"answer": "...", "facts": [labels used]}.

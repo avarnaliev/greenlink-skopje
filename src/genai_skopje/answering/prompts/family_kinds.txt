@@ -1,0 +1,10 @@
+Parts of the question:
+{{parts}}
+
+Context of the question:
+{{context}}
+
+Menu of kinds of facts (id: what its facts answer):
+{{menu}}
+
+For each part choose at most {{most}} ids from the menu. Reply with the JSON object {"parts": [{"part": 1, "kinds": [ids]}]}.

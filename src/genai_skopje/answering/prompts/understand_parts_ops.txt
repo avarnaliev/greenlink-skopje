@@ -1,0 +1,16 @@
+Question and Context:
+{{question}}
+
+The parts of the answer:
+{{parts}}
+
+Operations and the words of the question that signal them:
+{{ops}}
+
+For each part below, the operations the program found possible, by letter:
+{{options}}
+
+Reply {"choices": {"<part number>": "<letter>"}} with one letter for each part below, or "none" for a part when no
+operation offered fits it.
+
+Attempt {{attempt}} of {{attempts}}. The problem of the previous reply: {{previous}}.

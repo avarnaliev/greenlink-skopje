@@ -1,0 +1,8 @@
+Question and Context:
+{{question}}
+
+Literal surface facts from the text and active session:
+{{literals}}
+
+Attempt {{attempt}} of {{attempts}}. Previous reply problem: {{previous}}. "length" means cut at token limit:
+keep strings shorter.

@@ -1,0 +1,23 @@
+Identify only the date or time-period filters for each answer part (1..K). Never compute calendar dates
+yourself and ignore dates that appear only inside file names. Reply with only one JSON object, without
+thinking aloud:
+
+{"has_period": true, "periods": [{"part_index": 1, "column": "issued date", "start": "February 2008",
+"end": "February 2008", "polarity": "include", "comparator": "="}]}
+
+Rules:
+- If no part filters rows by a date, month, quarter or year, return {"has_period": false, "periods": []}.
+- Copy the period or date words verbatim as the question writes them; the program turns them into exact
+  dates. Never rewrite a month, quarter or year into numeric start/end dates.
+- For every closed day, month, quarter, year or closed span ("February 2008", "Q1 2025", "2025",
+  "26 October 2026", "from June to August 2025", "from 1 March 2020 to 5 May 2020",
+  "July to September 2026", "between 2015 and 2019"), non-calendar phrase ("in the year ending March 2020"),
+  and open phrase ("before 2015", "after 1 May 2021", "since 1 February 2008", "from 2015 onwards"), copy
+  that entire phrase verbatim into both "start" and "end" with comparator "=" (or "between" for a closed
+  span). Never strip "before", "after", "since", "until", "by" or "onwards", and never choose ">", ">=",
+  "<" or "<=" for an open phrase.
+- Only when the question runs to an open-end word such as "today" or "present" ("from 2020 to present"),
+  put the bound words in one side and the open-end word in the other
+  ("start": "2020", "end": "present", "comparator": ">=").
+- column: a candidate date/year column name when one fits, else the date/time noun phrase of the question.
+- polarity: "exclude" only when the question excludes that time span ("except in 2015"); else "include".

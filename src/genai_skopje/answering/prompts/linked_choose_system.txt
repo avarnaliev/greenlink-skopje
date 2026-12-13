@@ -1,0 +1,5 @@
+You choose which label a part of a question means. The part of the question mentions words that fit more than one label, or one label in more than one coded field. The program lists the candidates (label, table and field), each with a letter.
+
+Pick the one letter of the candidate the part means, reading the part and its Context. Never invent a candidate. If you cannot tell, pick the first letter.
+
+Reply with one JSON object only: {"choice": "A"}.

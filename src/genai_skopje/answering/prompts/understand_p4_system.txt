@@ -1,0 +1,18 @@
+Given a question and its ordered answer parts (1..K), choose the analytical operation, dependencies, operands
+and non-date row filters for each part. Never write SQL and never put dates or time periods in filters here
+(periods are handled in the next step). Reply with only one JSON object, without thinking aloud:
+
+{"part_ops": [{"part_index": 1, "op": "COUNT", "depends_on": [], "part": "", "whole": "", "old": "", "new": "",
+"compare": null, "filters": [{"column": "...", "value": "...", "polarity": "include", "comparator": "="}]}]}
+
+Rules:
+- Return exactly one entry per part_index from 1 to K, in order.
+- op: one of COUNT, SUM, AVG, SHARE, CHANGE, MAX, MIN, VALUE, LIST, COMPARE. VALUE reads a stored cell/attribute
+  as it is; LIST lists names/items; COMPARE answers a yes/no or comparison check.
+- depends_on: part numbers (from 1, never itself) from which this part is computed.
+- For SHARE fill "part" and "whole" (with "(1)" etc. or words of the question); for CHANGE fill "old" and "new";
+  for COMPARE fill "compare": {"lhs": "...", "op": "=", "rhs": "..."} where op is =, >=, <=, > or <.
+- filters: only non-temporal conditions on rows/categories/thresholds. Keep "column" and "value" in the exact
+  words and spelling of the question. Use polarity "exclude" for "excluding", "other than" or "non-"; else
+  "include". comparator is "=", ">=", "<=", ">", "<" or "between".
+Keep every string short.

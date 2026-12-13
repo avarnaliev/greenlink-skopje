@@ -1,0 +1,833 @@
+# The labels of each gold workbook cell of Train and dev, read from the raw sheet by
+# `python dev/tools/lookup_eval.py gold-build` (#679, 19.11.2026); reviewed once by eye, never edited
+# by hand: gold-check builds them again and compares.
+
+[[cell]]
+source = "SRC_04ef0398ed5b"
+sheet = "BUS02a_mi"
+cell = "M92"
+table = ""
+block = ""
+row = "2025"
+row_alt = ["Total"]
+column = "England outside London"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "F23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2015"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "G23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2016"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "H23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2017"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "I23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2018"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "J23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2019"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "K23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2020"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "L23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2021"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "M23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2022"
+
+[[cell]]
+source = "SRC_097c5e7c4039"
+sheet = "BUS08c"
+cell = "N23"
+table = ""
+block = ""
+row = "E06000063"
+row_alt = ["North West", "Cumberland Council", "Active", "Older and disabled concessionary bus journeys (Number)"]
+column = "2023"
+
+[[cell]]
+source = "SRC_275feba90619"
+sheet = "BUS03a_km"
+cell = "E29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_275feba90619"
+sheet = "BUS03a_mi"
+cell = "I29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England outside London"
+
+[[cell]]
+source = "SRC_8512b6d57ce4"
+sheet = "BUS04aii"
+cell = "C26"
+table = ""
+block = ""
+row = "2022"
+row_alt = []
+column = "English metropolitan areas [note 3]"
+
+[[cell]]
+source = "SRC_8512b6d57ce4"
+sheet = "BUS04aii"
+cell = "D26"
+table = ""
+block = ""
+row = "2022"
+row_alt = []
+column = "English non-metropolitan areas"
+
+[[cell]]
+source = "SRC_8512b6d57ce4"
+sheet = "BUS04aii"
+cell = "E23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_8512b6d57ce4"
+sheet = "BUS04aii"
+cell = "E29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_86c284e57780"
+sheet = "BUS04di"
+cell = "C32"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "All items Consumer Prices Index (CPI)"
+
+[[cell]]
+source = "SRC_86c284e57780"
+sheet = "BUS04di"
+cell = "C38"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "All items Consumer Prices Index (CPI)"
+
+[[cell]]
+source = "SRC_86c284e57780"
+sheet = "BUS04di"
+cell = "G32"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_86c284e57780"
+sheet = "BUS04di"
+cell = "G38"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_86c284e57780"
+sheet = "BUS04ei"
+cell = "B30"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "London [note 8]"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "C29"
+table = ""
+block = ""
+row = "2025"
+row_alt = ["Commercial"]
+column = "London [note 2]"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "C50"
+table = ""
+block = ""
+row = "2025"
+row_alt = ["Local authority support"]
+column = "London [note 2]"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "I23"
+table = ""
+block = ""
+row = "2019"
+row_alt = ["Commercial"]
+column = "England"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "I29"
+table = ""
+block = ""
+row = "2025"
+row_alt = ["Commercial"]
+column = "England"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "I86"
+table = ""
+block = ""
+row = "2019"
+row_alt = ["Total"]
+column = "England"
+
+[[cell]]
+source = "SRC_a40a7b1f7c87"
+sheet = "BUS02a_km"
+cell = "I92"
+table = ""
+block = ""
+row = "2025"
+row_alt = ["Total"]
+column = "England"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA11"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Asuminen"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA13"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Teollisuus"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA14"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA20"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Liikenne"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA22"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA24"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Asuminen"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA27"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA3"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Kaukolämpö"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA32"
+table = "Energiankulutus (GWh)"
+block = "Espoo"
+row = "Kulutussähkö"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA35"
+table = "Energiankulutus (GWh)"
+block = "Espoo"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA37"
+table = "Energiankulutus (GWh)"
+block = "Espoo"
+row = "Asuminen"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA4"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Öljylämmitys"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA42"
+table = "Energiankulutus (GWh)"
+block = "Vantaa"
+row = "Kaukolämpö"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA48"
+table = "Energiankulutus (GWh)"
+block = "Vantaa"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA5"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Sähkölämmitys"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA6"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Kulutussähkö"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA61"
+table = "Energiankulutus (GWh)"
+block = "Kauniainen"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA63"
+table = "Energiankulutus (GWh)"
+block = "Kauniainen"
+row = "Asuminen"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA66"
+table = "Energiankulutus (GWh)"
+block = "Kauniainen"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA7"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Liikenne"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA8"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Teollisuus ja työkoneet"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "AA9"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "B3"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Kaukolämpö"
+row_alt = []
+column = "1990"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "B61"
+table = "Energiankulutus (GWh)"
+block = "Kauniainen"
+row = "Yhteensä"
+row_alt = []
+column = "1990"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "B9"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Yhteensä"
+row_alt = []
+column = "1990"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "BE27"
+table = "Asukasta kohti (kWh)"
+block = "Helsinki"
+row = "Yhteensä"
+row_alt = []
+column = "2024"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V20"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Liikenne"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V3"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Kaukolämpö"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V4"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Öljylämmitys"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V5"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Sähkölämmitys"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V6"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Kulutussähkö"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V7"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Liikenne"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V8"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Teollisuus ja työkoneet"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "V9"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Yhteensä"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z11"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Asuminen"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z22"
+table = "Energiankulutus (GWh)"
+block = "Helsinki"
+row = "Yhteensä"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z32"
+table = "Energiankulutus (GWh)"
+block = "Espoo"
+row = "Kulutussähkö"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z35"
+table = "Energiankulutus (GWh)"
+block = "Espoo"
+row = "Yhteensä"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z42"
+table = "Energiankulutus (GWh)"
+block = "Vantaa"
+row = "Kaukolämpö"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z48"
+table = "Energiankulutus (GWh)"
+block = "Vantaa"
+row = "Yhteensä"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_d0ba40e73d2c"
+sheet = "Tulokset"
+cell = "Z9"
+table = "Energiankulutus (GWh)"
+block = "PKS"
+row = "Yhteensä"
+row_alt = []
+column = "2023"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "B23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "North East"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "B29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "North East"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "C23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "North West"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "C29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "North West"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "D23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "Yorkshire and the Humber"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "D29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "Yorkshire and the Humber"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "H23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "London"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "H29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "London"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "P29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "R23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "Wales"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "R29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "Wales"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "T23"
+table = ""
+block = ""
+row = "2019"
+row_alt = []
+column = "England outside London"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01a"
+cell = "T29"
+table = ""
+block = ""
+row = "2025"
+row_alt = []
+column = "England outside London"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01g"
+cell = "L110"
+table = ""
+block = ""
+row = "England"
+row_alt = []
+column = "2019"
+
+[[cell]]
+source = "SRC_f9068c4ee468"
+sheet = "BUS01g"
+cell = "R110"
+table = ""
+block = ""
+row = "England"
+row_alt = []
+column = "2025"

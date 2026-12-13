@@ -1,0 +1,16 @@
+# Test tools only. Licences checked on PyPI on 2026-11-15: all MIT, BSD or Apache-2.0.
+colorama==0.4.6
+coverage==7.17.3
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0
+# The runtime dependencies without hashes: requirements.txt pins them with their hashes (#670, 19.11.2026; OCR,
+# round 013, 23.11.2026).
+pypdf==7.1.1
+numpy==2.5.5
+pypdfium2==5.15.2
+pillow==13.0.0
+tzdata==2026.6

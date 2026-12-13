@@ -1,0 +1,4 @@
+The program read the question as {{count}} part(s), in the order the answer states them:
+{{parts}}
+Return exactly these parts in this order, each with the op given ("choose": choose it), and fill the measure, entity,
+source, table and filters of each from the question.

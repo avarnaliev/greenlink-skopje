@@ -1,0 +1,6 @@
+# Family-local verified coordinate reference systems of the geocat family, same format as sql/epsg_crs.toml.
+# Merged with the shared table only by genai_skopje.geocat.geometry; the shared table is not changed.
+
+[crs]
+# Source: EPSG registry entry "CH1903+ / LV95", projected CRS, unit metre.
+"EPSG:2056" = { kind = "projected", unit = "metre", name = "CH1903+ / LV95" }

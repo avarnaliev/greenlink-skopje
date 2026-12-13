@@ -1,0 +1,12 @@
+Question and Context:
+{{question}}
+
+Reading guide of the feed:
+{{guide}}
+
+The feed's calendar covers {{period}}.
+
+Values of pathway_mode (the GTFS reference):
+{{modes}}
+
+Give back what is asked in the instructions, as the JSON object.

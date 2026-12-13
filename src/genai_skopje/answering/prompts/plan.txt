@@ -1,0 +1,30 @@
+Question:
+{{question}}
+
+Catalogues of the sources:
+{{catalogues}}
+
+Write a plan: steps that code runs in order, each with an id ("a", "b", ...) and "do".
+Lookups name places by the labels of the catalogue:
+- "cell": source, sheet, row (a row label), column (a column label, such as a year); "block" names the block of a
+  sheet that has several.
+- "row" or "column": every cell of one row or one column of a sheet.
+- "note": source, sheet (the notes sheet), note (the number of the note).
+- "record": one field of the record of a table whose field has a value: source, where ("field=value"), column.
+- "field": a whole column of a table: source, column; "where" keeps only the records that match.
+Operations take earlier steps in "args": difference (new, old), percent_change (new, old), pp_difference (new,
+old), share (part, whole), ratio, ratio_to_base (value, base), per_unit, sum, mean, largest, smallest, greater
+(a, b), count, blank, distinct, duplicates, only_in_first, in_both, days_between (start, end), years_between (start,
+end), area and length (with "unit": m2, ha, km2, m or km).
+An argument is the id of an earlier step, or "q:" and a number the question writes, such as "q:4,000". Never write
+any other number.
+"values": "stored" for the full-precision numbers of the cells, "shown" when the question wants the numbers as the
+sheet displays them.
+"answer": its format (number, yes_no, text or list), the steps whose results answer the question, and for a number
+the decimals the question asks for.
+
+Example: {"values": "stored", "steps": [{"id": "a", "do": "cell", "source": "S1", "sheet": "Budget", "row": "Parks",
+"column": "2031"}, {"id": "b", "do": "cell", "source": "S1", "sheet": "Budget", "row": "Parks", "column": "2030"},
+{"id": "c", "do": "difference", "args": ["a", "b"]}], "answer": {"format": "number", "steps": ["c"], "decimals": 1}}
+
+Reply with the JSON object only.

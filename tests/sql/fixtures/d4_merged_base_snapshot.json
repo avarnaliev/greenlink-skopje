@@ -1,0 +1,2291 @@
+{
+  "default_multi_csv": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nWhat is the area_ha of Meadow park?\n\nAll so",
+                "urces of this question:\nS1: parks.csv — SQL table(s): parks (2 rows) —",
+                " named in the question\nS2: trees.csv — SQL table(s): trees (2 rows)\n\nG",
+                "uides:\n(none)\n\nSQL schema and sample rows:\nTable parks [S1: parks.csv]",
+                " (2 rows)\n  Columns: _row (INTEGER), park_id (TEXT), park_name (TEXT),",
+                " area_ha (REAL)\n  Values of park_name: Meadow, Grove\n  Values of park_",
+                "id: P1, P2\n  Candidate filter values: park_name = 'Meadow'\n  Sample: _",
+                "row=1 | park_id=P1 | park_name=Meadow | area_ha=12.5\n  Sample: _row=2 ",
+                "| park_id=P2 | park_name=Grove | area_ha=7.0\n\nTable trees [S2: trees.c",
+                "sv] (2 rows)\n  Columns: _row (INTEGER), tree_id (TEXT), park_id (TEXT)",
+                ", height_m (REAL)\n  Values of tree_id: T1, T2\n  Values of park_id: P1,",
+                " P2\n  Sample: _row=1 | tree_id=T1 | park_id=P1 | height_m=14.2\n  Sampl",
+                "e: _row=2 | tree_id=T2 | park_id=P2 | height_m=11.0\n\nPrevious SQL turn",
+                "s:\n(none)\n\nNext step:\nWrite a single read-only SQLite SELECT query to ",
+                "compute or retrieve the values needed for the question."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nWhat is the area_ha of Meadow park?\n\nAll so",
+                "urces of this question:\nS1: parks.csv — SQL table(s): parks (2 rows) —",
+                " named in the question\nS2: trees.csv — SQL table(s): trees (2 rows)\n\nG",
+                "uides:\n(none)\n\nSQL schema and sample rows:\nTable parks [S1: parks.csv]",
+                " (2 rows)\n  Columns: _row (INTEGER), park_id (TEXT), park_name (TEXT),",
+                " area_ha (REAL)\n  Values of park_name: Meadow, Grove\n  Values of park_",
+                "id: P1, P2\n  Candidate filter values: park_name = 'Meadow'\n  Sample: _",
+                "row=1 | park_id=P1 | park_name=Meadow | area_ha=12.5\n  Sample: _row=2 ",
+                "| park_id=P2 | park_name=Grove | area_ha=7.0\n\nTable trees [S2: trees.c",
+                "sv] (2 rows)\n  Columns: _row (INTEGER), tree_id (TEXT), park_id (TEXT)",
+                ", height_m (REAL)\n  Values of tree_id: T1, T2\n  Values of park_id: P1,",
+                " P2\n  Sample: _row=1 | tree_id=T1 | park_id=P1 | height_m=14.2\n  Sampl",
+                "e: _row=2 | tree_id=T2 | park_id=P2 | height_m=11.0\n\nPrevious SQL turn",
+                "s:\nTurn 1 SQL: SELECT _row, area_ha FROM parks WHERE park_name = 'Mead",
+                "ow'\nResult:\n_row | area_ha\n1 | 12.5\n\nNext step:\nReview the SQL result ",
+                "above against the question. If any calculation (difference, percentage",
+                ", share, ranking, date difference, or another table) is still missing,",
+                " run a NEW SQL query; otherwise reply with {\"action\": \"answer\", \"text\"",
+                ": \"...\"} using the exact SQL values."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_csv": {
+        "answer": "The area_ha of Meadow park is 12.5.",
+        "evidence": [
+          "SRC_P | parks.csv, row 1 | area_ha=12.5"
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_csv",
+      "status": "ok",
+      "calls": 2,
+      "tokens": 40,
+      "counters": {
+        "included": 6,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 155,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 1,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 2,
+        "agent_tokens": 40,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 2,
+        "sql_tables_shown": 2,
+        "sql_docs": 0,
+        "sql_schema_tokens": 236,
+        "sql_schema_cut": 0,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0
+      },
+      "hashes": {
+        "pack": "70eb3f0fc00f9b8c",
+        "schema": "d88670f5228685f0"
+      }
+    }
+  },
+  "default_workbook_doc": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many trips were recorded in North accor",
+                "ding to Ops and the audit note?\nExpected answer: integer count\n\nAll so",
+                "urces of this question:\nS1: ops.xlsx — SQL table(s): ops (2 rows)\nS2: ",
+                "notes.txt — Document (text, not in SQL; use action \"use_documents\" if ",
+                "the answer is in this document)\n\nGuides:\n(none)\n\nSQL schema and sample",
+                " rows:\nTable ops [S1: ops.xlsx, Ops] (2 rows)\n  Columns: _row (INTEGER",
+                "), region (TEXT), trips (INTEGER)\n  Values of region: North, South\n  C",
+                "andidate filter values: region = 'North'\n  Sample: _row=2 | region=Nor",
+                "th | trips=120\n  Sample: _row=3 | region=South | trips=80\n\nCompanion d",
+                "ocument excerpts / Document passages (cite via doc_citations D1..Dk):\n",
+                "[D1] S2: notes.txt, line 1\nAudit note: North and South trips were veri",
+                "fied in June 2026.\n\nPrevious SQL turns:\n(none)\n\nNext step:\nWrite a sin",
+                "gle read-only SQLite SELECT query against the SQL tables to compute or",
+                " retrieve the answer. ONLY answer directly from a Document passage [D1",
+                "..Dk] (with \"doc_citations\": [{\"label\": \"D1\", \"claim\": \"...\"}]) if the",
+                " answer is stated verbatim in [D1..Dk] and NOT in the SQL tables."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer",
+                "use_documents"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "doc_citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "claim": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ]
+              }
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many trips were recorded in North accor",
+                "ding to Ops and the audit note?\nExpected answer: integer count\n\nAll so",
+                "urces of this question:\nS1: ops.xlsx — SQL table(s): ops (2 rows)\nS2: ",
+                "notes.txt — Document (text, not in SQL; use action \"use_documents\" if ",
+                "the answer is in this document)\n\nGuides:\n(none)\n\nSQL schema and sample",
+                " rows:\nTable ops [S1: ops.xlsx, Ops] (2 rows)\n  Columns: _row (INTEGER",
+                "), region (TEXT), trips (INTEGER)\n  Values of region: North, South\n  C",
+                "andidate filter values: region = 'North'\n  Sample: _row=2 | region=Nor",
+                "th | trips=120\n  Sample: _row=3 | region=South | trips=80\n\nCompanion d",
+                "ocument excerpts / Document passages (cite via doc_citations D1..Dk):\n",
+                "[D1] S2: notes.txt, line 1\nAudit note: North and South trips were veri",
+                "fied in June 2026.\n\nPrevious SQL turns:\nTurn 1 SQL: SELECT _row, trips",
+                " FROM ops WHERE region = 'North'\nResult:\n_row | trips\n2 | 120\n\nNext st",
+                "ep:\nReview the SQL result above against the question. If any calculati",
+                "on (difference, percentage, share, ranking, date difference, or anothe",
+                "r table) is still missing, run a NEW SQL query; otherwise reply with {",
+                "\"action\": \"answer\", \"text\": \"...\"} using the exact SQL values."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer",
+                "use_documents"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "doc_citations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "claim": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "label"
+                ]
+              }
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_wb": {
+        "answer": "North recorded 120 trips.",
+        "evidence": [
+          "SRC_WB | ops.xlsx, Ops row 2 | trips=120"
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_wb",
+      "status": "ok",
+      "calls": 2,
+      "tokens": 40,
+      "counters": {
+        "included": 4,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 129,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 1,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 2,
+        "agent_tokens": 40,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 1,
+        "sql_tables_shown": 1,
+        "sql_docs": 1,
+        "sql_schema_tokens": 93,
+        "sql_schema_cut": 0,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0
+      },
+      "hashes": {
+        "pack": "e6c47b397d4a7295",
+        "schema": "3d4a2a22b994601a"
+      }
+    }
+  },
+  "default_geojson": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many zones are in zones.geojson?\nExpect",
+                "ed answer: integer count\n\nAll sources of this question:\nS1: zones.geoj",
+                "son — SQL table(s): zones (2 rows) — named in the question\n\nGuides:\n(n",
+                "one)\n\nSQL schema and sample rows:\nTable zones [S1: zones.geojson] (2 r",
+                "ows)\n  Columns: _row (INTEGER), geometry_type (TEXT), geom_area_m2 (RE",
+                "AL, m2), zone_id (TEXT), geom (TEXT), bbox_min_x (REAL), bbox_min_y (R",
+                "EAL), bbox_max_x (REAL), bbox_max_y (REAL)\n  Values of geometry_type: ",
+                "Polygon\n  Values of zone_id: Z1, Z2\n  Sample: _row=1 | geometry_type=P",
+                "olygon | geom_area_m2=920321.8452 | zone_id=Z1\n  Sample: _row=2 | geom",
+                "etry_type=Polygon | geom_area_m2=920321.8452 | zone_id=Z2\n\nSpatial SQL",
+                "ite functions (deterministic, metres / m²; EWKT serializes geometries ",
+                "as SRID=<code>;WKT or CRS=<encoded>;WKT; SRID=0 and CRS argument 0 mea",
+                "n no SRID (bare geometry); unknown SRID/CRS values are preserved and c",
+                "ompared planarly when both sides share the same canonical CRS (code an",
+                "d unit), returning NULL on unsupported projection or unknown metric un",
+                "it; coordinate args use x = lon/easting, y = lat/northing; bare lon/la",
+                "t default to EPSG:4326 unless a geographic context CRS overrides, so p",
+                "ass crs/pt_crs for projected or non-WGS84 coordinates without context ",
+                "CRS): ST_Distance(g1, g2[, crs]) / ST_Distance(x1, y1, x2, y2[, crs]) ",
+                "-> m, ST_DWithin(g1, g2, dist_m[, crs]) -> 0/1, ST_Contains(outer_geom",
+                ", inner_geom) / ST_Within(inner_geom, outer_geom) -> 0/1, ST_PointInPo",
+                "lygon(x, y, poly_geom[, pt_crs]) -> 0/1, ST_Intersects(g1, g2) -> 0/1,",
+                " ST_Area(geom[, crs]) -> m², ST_Length(geom[, crs]) -> m, ST_Perimeter",
+                "(geom[, crs]) -> m, ST_Point(x, y[, crs]), ST_Centroid(geom), ST_X(pt)",
+                ", ST_Y(pt), ST_GeometryType(geom), ST_GeomFromText(wkt[, crs]), ST_Geo",
+                "mFromGeoJSON(json), ST_SetSRID(geom, crs).\n\nPrevious SQL turns:\n(none)",
+                "\n\nNext step:\nWrite a single read-only SQLite SELECT query to compute o",
+                "r retrieve the values needed for the question."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many zones are in zones.geojson?\nExpect",
+                "ed answer: integer count\n\nAll sources of this question:\nS1: zones.geoj",
+                "son — SQL table(s): zones (2 rows) — named in the question\n\nGuides:\n(n",
+                "one)\n\nSQL schema and sample rows:\nTable zones [S1: zones.geojson] (2 r",
+                "ows)\n  Columns: _row (INTEGER), geometry_type (TEXT), geom_area_m2 (RE",
+                "AL, m2), zone_id (TEXT), geom (TEXT), bbox_min_x (REAL), bbox_min_y (R",
+                "EAL), bbox_max_x (REAL), bbox_max_y (REAL)\n  Values of geometry_type: ",
+                "Polygon\n  Values of zone_id: Z1, Z2\n  Sample: _row=1 | geometry_type=P",
+                "olygon | geom_area_m2=920321.8452 | zone_id=Z1\n  Sample: _row=2 | geom",
+                "etry_type=Polygon | geom_area_m2=920321.8452 | zone_id=Z2\n\nSpatial SQL",
+                "ite functions (deterministic, metres / m²; EWKT serializes geometries ",
+                "as SRID=<code>;WKT or CRS=<encoded>;WKT; SRID=0 and CRS argument 0 mea",
+                "n no SRID (bare geometry); unknown SRID/CRS values are preserved and c",
+                "ompared planarly when both sides share the same canonical CRS (code an",
+                "d unit), returning NULL on unsupported projection or unknown metric un",
+                "it; coordinate args use x = lon/easting, y = lat/northing; bare lon/la",
+                "t default to EPSG:4326 unless a geographic context CRS overrides, so p",
+                "ass crs/pt_crs for projected or non-WGS84 coordinates without context ",
+                "CRS): ST_Distance(g1, g2[, crs]) / ST_Distance(x1, y1, x2, y2[, crs]) ",
+                "-> m, ST_DWithin(g1, g2, dist_m[, crs]) -> 0/1, ST_Contains(outer_geom",
+                ", inner_geom) / ST_Within(inner_geom, outer_geom) -> 0/1, ST_PointInPo",
+                "lygon(x, y, poly_geom[, pt_crs]) -> 0/1, ST_Intersects(g1, g2) -> 0/1,",
+                " ST_Area(geom[, crs]) -> m², ST_Length(geom[, crs]) -> m, ST_Perimeter",
+                "(geom[, crs]) -> m, ST_Point(x, y[, crs]), ST_Centroid(geom), ST_X(pt)",
+                ", ST_Y(pt), ST_GeometryType(geom), ST_GeomFromText(wkt[, crs]), ST_Geo",
+                "mFromGeoJSON(json), ST_SetSRID(geom, crs).\n\nPrevious SQL turns:\nTurn 1",
+                " SQL: SELECT MIN(_row) AS r, COUNT(*) AS n FROM zones\nResult:\nr | n\n1 ",
+                "| 2\n\nNext step:\nReview the SQL result above against the question. If a",
+                "ny calculation (difference, percentage, share, ranking, date differenc",
+                "e, or another table) is still missing, run a NEW SQL query; otherwise ",
+                "reply with {\"action\": \"answer\", \"text\": \"...\"} using the exact SQL val",
+                "ues."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_gj": {
+        "answer": "There are 2 zones.",
+        "evidence": [
+          "SRC_GJ | zones.geojson, feature 1 | r=1, n=2 (zones.geojson)"
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_gj",
+      "status": "ok",
+      "calls": 2,
+      "tokens": 40,
+      "counters": {
+        "included": 0,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 11,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 1,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 2,
+        "agent_tokens": 40,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 1,
+        "sql_tables_shown": 1,
+        "sql_docs": 0,
+        "sql_schema_tokens": 557,
+        "sql_schema_cut": 0,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0
+      },
+      "hashes": {
+        "pack": "f8df5fbfba42f10c",
+        "schema": "f31cddfffe365e73"
+      }
+    }
+  },
+  "default_gtfs": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many scheduled trips run on 2026-03-10?",
+                "\nExpected answer: integer count\nDates in exact form:\n- 2026-03-10 = 20",
+                "260310, Tuesday\n\nAll sources of this question:\nS1: transit.zip — SQL t",
+                "able(s): routes (1 rows), trips (2 rows), stop_times (2 rows), calenda",
+                "r (1 rows), calendar_dates (1 rows)\n\nGuides:\n(none)\n\nSQL schema and sa",
+                "mple rows:\nHelper views:\n- gtfs_trips(trip_id, service_id, route_id, r",
+                "oute_short_name, route_type, direction_id, trip_headsign, first_stop_i",
+                "d, first_stop_name, last_stop_id, last_stop_name, first_departure_time",
+                ", first_departure_sec, last_arrival_time, last_arrival_sec, stop_count",
+                ") — one row per trip: route, headsign, first/last stop, departure/arri",
+                "val (+ *_sec), stop_count\n    Sample: trip_id=T1 | service_id=S1 | rou",
+                "te_id=R1 | route_short_name=5A | route_type=3 | direction_id=0 | first",
+                "_stop_id=ST1 | last_stop_id=ST1 | first_departure_time=08:00:00 | firs",
+                "t_departure_sec=28800 | last_arrival_time=08:00:00 | last_arrival_sec=",
+                "28800 | stop_count=1\n    Sample: trip_id=T2 | service_id=S1 | route_id",
+                "=R1 | route_short_name=5A | route_type=3 | direction_id=1 | first_stop",
+                "_id=ST1 | last_stop_id=ST1 | first_departure_time=09:00:00 | first_dep",
+                "arture_sec=32400 | last_arrival_time=09:00:00 | last_arrival_sec=32400",
+                " | stop_count=1\n- gtfs_active_services(service_id, service_date, iso_d",
+                "ate) — active GTFS services per date (calendar weekday schedule + cale",
+                "ndar_dates +/- exceptions)\n    Sample: service_id=S1 | service_date=20",
+                "260302 | iso_date=2026-03-02\n    Sample: service_id=S1 | service_date=",
+                "20260303 | iso_date=2026-03-03\n- gtfs_trip_stops(trip_id, service_id, ",
+                "route_id, route_short_name, route_type, direction_id, stop_sequence, s",
+                "top_id, arrival_time, arrival_time_sec, departure_time, departure_time",
+                "_sec) — pre-joined GTFS stop_times + trips (+ routes/stops) with *_sec",
+                " integer seconds\n    Sample: trip_id=T1 | service_id=S1 | route_id=R1 ",
+                "| route_short_name=5A | route_type=3 | direction_id=0 | stop_sequence=",
+                "1 | stop_id=ST1 | arrival_time=08:00:00 | arrival_time_sec=28800 | dep",
+                "arture_time=08:00:00 | departure_time_sec=28800\n    Sample: trip_id=T2",
+                " | service_id=S1 | route_id=R1 | route_short_name=5A | route_type=3 | ",
+                "direction_id=1 | stop_sequence=1 | stop_id=ST1 | arrival_time=09:00:00",
+                " | arrival_time_sec=32400 | departure_time=09:00:00 | departure_time_s",
+                "ec=32400\n  Rule: trips on a date = gtfs_trips JOIN gtfs_active_service",
+                "s USING (service_id) WHERE iso_date = 'YYYY-MM-DD' (or service_date = ",
+                "YYYYMMDD).\n\nTable routes [S1: transit.zip, routes.txt] (1 rows)\n  Colu",
+                "mns: _row (INTEGER), route_id (TEXT), route_short_name (TEXT), route_t",
+                "ype (INTEGER)\n  Values of route_id: R1\n  Values of route_short_name: 5",
+                "A\n  Sample: _row=1 | route_id=R1 | route_short_name=5A | route_type=3\n",
+                "\nOther tables:\n- trips (2 rows) [route_id, service_id, trip_id, direct",
+                "ion_id]\n- stop_times (2 rows) [trip_id, arrival_time, departure_time, ",
+                "stop_id, stop_sequence, arrival_time_sec, departure_time_sec]\n- calend",
+                "ar (1 rows) [service_id, monday, tuesday, wednesday, thursday, friday,",
+                " saturday, sunday, start_date, end_date]\n- calendar_dates (1 rows) [se",
+                "rvice_id, date, exception_type]\n\nPrevious SQL turns:\n(none)\n\nNext step",
+                ":\nWrite a single read-only SQLite SELECT query to compute or retrieve ",
+                "the values needed for the question."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nHow many scheduled trips run on 2026-03-10?",
+                "\nExpected answer: integer count\nDates in exact form:\n- 2026-03-10 = 20",
+                "260310, Tuesday\n\nAll sources of this question:\nS1: transit.zip — SQL t",
+                "able(s): routes (1 rows), trips (2 rows), stop_times (2 rows), calenda",
+                "r (1 rows), calendar_dates (1 rows)\n\nGuides:\n(none)\n\nSQL schema and sa",
+                "mple rows:\nHelper views:\n- gtfs_trips(trip_id, service_id, route_id, r",
+                "oute_short_name, route_type, direction_id, trip_headsign, first_stop_i",
+                "d, first_stop_name, last_stop_id, last_stop_name, first_departure_time",
+                ", first_departure_sec, last_arrival_time, last_arrival_sec, stop_count",
+                ") — one row per trip: route, headsign, first/last stop, departure/arri",
+                "val (+ *_sec), stop_count\n    Sample: trip_id=T1 | service_id=S1 | rou",
+                "te_id=R1 | route_short_name=5A | route_type=3 | direction_id=0 | first",
+                "_stop_id=ST1 | last_stop_id=ST1 | first_departure_time=08:00:00 | firs",
+                "t_departure_sec=28800 | last_arrival_time=08:00:00 | last_arrival_sec=",
+                "28800 | stop_count=1\n    Sample: trip_id=T2 | service_id=S1 | route_id",
+                "=R1 | route_short_name=5A | route_type=3 | direction_id=1 | first_stop",
+                "_id=ST1 | last_stop_id=ST1 | first_departure_time=09:00:00 | first_dep",
+                "arture_sec=32400 | last_arrival_time=09:00:00 | last_arrival_sec=32400",
+                " | stop_count=1\n- gtfs_active_services(service_id, service_date, iso_d",
+                "ate) — active GTFS services per date (calendar weekday schedule + cale",
+                "ndar_dates +/- exceptions)\n    Sample: service_id=S1 | service_date=20",
+                "260302 | iso_date=2026-03-02\n    Sample: service_id=S1 | service_date=",
+                "20260303 | iso_date=2026-03-03\n- gtfs_trip_stops(trip_id, service_id, ",
+                "route_id, route_short_name, route_type, direction_id, stop_sequence, s",
+                "top_id, arrival_time, arrival_time_sec, departure_time, departure_time",
+                "_sec) — pre-joined GTFS stop_times + trips (+ routes/stops) with *_sec",
+                " integer seconds\n    Sample: trip_id=T1 | service_id=S1 | route_id=R1 ",
+                "| route_short_name=5A | route_type=3 | direction_id=0 | stop_sequence=",
+                "1 | stop_id=ST1 | arrival_time=08:00:00 | arrival_time_sec=28800 | dep",
+                "arture_time=08:00:00 | departure_time_sec=28800\n    Sample: trip_id=T2",
+                " | service_id=S1 | route_id=R1 | route_short_name=5A | route_type=3 | ",
+                "direction_id=1 | stop_sequence=1 | stop_id=ST1 | arrival_time=09:00:00",
+                " | arrival_time_sec=32400 | departure_time=09:00:00 | departure_time_s",
+                "ec=32400\n  Rule: trips on a date = gtfs_trips JOIN gtfs_active_service",
+                "s USING (service_id) WHERE iso_date = 'YYYY-MM-DD' (or service_date = ",
+                "YYYYMMDD).\n\nTable routes [S1: transit.zip, routes.txt] (1 rows)\n  Colu",
+                "mns: _row (INTEGER), route_id (TEXT), route_short_name (TEXT), route_t",
+                "ype (INTEGER)\n  Values of route_id: R1\n  Values of route_short_name: 5",
+                "A\n  Sample: _row=1 | route_id=R1 | route_short_name=5A | route_type=3\n",
+                "\nOther tables:\n- trips (2 rows) [route_id, service_id, trip_id, direct",
+                "ion_id]\n- stop_times (2 rows) [trip_id, arrival_time, departure_time, ",
+                "stop_id, stop_sequence, arrival_time_sec, departure_time_sec]\n- calend",
+                "ar (1 rows) [service_id, monday, tuesday, wednesday, thursday, friday,",
+                " saturday, sunday, start_date, end_date]\n- calendar_dates (1 rows) [se",
+                "rvice_id, date, exception_type]\n\nPrevious SQL turns:\nTurn 1 SQL: SELEC",
+                "T MIN(t._row) AS r, COUNT(*) AS n FROM trips AS t WHERE t.service_id I",
+                "N (SELECT service_id FROM gtfs_active_services WHERE iso_date = '2026-",
+                "03-10')\nResult:\nr | n\n1 | 2\n\nNext step:\nReview the SQL result above ag",
+                "ainst the question. If any calculation (difference, percentage, share,",
+                " ranking, date difference, or another table) is still missing, run a N",
+                "EW SQL query; otherwise reply with {\"action\": \"answer\", \"text\": \"...\"}",
+                " using the exact SQL values."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_gtfs": {
+        "answer": "There are 2 scheduled trips on 2026-03-10.",
+        "evidence": [
+          {
+            "_chunks": [
+              "SRC_GTFS | transit.zip, member \"calendar.txt\", header | r=1, n=2 (cale",
+              "ndar.txt)"
+            ]
+          },
+          {
+            "_chunks": [
+              "SRC_GTFS | transit.zip, member \"calendar_dates.txt\", header | r=1, n=2",
+              " (calendar_dates.txt)"
+            ]
+          },
+          {
+            "_chunks": [
+              "SRC_GTFS | transit.zip, member \"trips.txt\", header | r=1, n=2 (trips.t",
+              "xt)"
+            ]
+          }
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_gtfs",
+      "status": "ok",
+      "calls": 2,
+      "tokens": 40,
+      "counters": {
+        "included": 0,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 9,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 3,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 2,
+        "agent_tokens": 40,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 5,
+        "sql_tables_shown": 1,
+        "sql_docs": 0,
+        "sql_schema_tokens": 1042,
+        "sql_schema_cut": 0,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0
+      },
+      "hashes": {
+        "pack": "70830728df442544",
+        "schema": "228ce370ce513d7d"
+      }
+    }
+  },
+  "d1_d3_csv_sum": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You read one question about municipal data into analytical roles, as o",
+                "ne JSON object, before any SQL is written. You\nnever answer the questi",
+                "on and never write SQL. Reply with only the JSON object, without think",
+                "ing aloud:\n\n{\"parts\": [{\"op\": \"COUNT\", \"measure\": \"...\", \"entity\": \"..",
+                ".\", \"filters\": [{\"column\": \"...\", \"value\": \"...\",\n\"polarity\": \"include",
+                "\", \"comparator\": \"=\"}], \"depends_on\": []}], \"answer_type\": \"count\", \"d",
+                "ecimals\": null}\n\n- parts: one part for each value the answer must give",
+                ", in the order the answer gives them.\n- op: one of the operations list",
+                "ed with the question; VALUE reads a value as it is, LIST lists items, ",
+                "COMPARE answers\n  yes or no.\n- measure: what is counted, summed, avera",
+                "ged or read, as the question writes it. entity: what the rows are.\n- s",
+                "ource and table: only when the question names a file, dataset, sheet o",
+                "r table, as it writes them.\n- filters: each condition on the rows. col",
+                "umn: the column phrase as the question writes it. value: the value exa",
+                "ctly\n  as the question writes it; never change its spelling. A period ",
+                "goes in \"period\": {\"start\": \"...\", \"end\": \"...\"}\n  with the words of t",
+                "he question, such as \"February 2008\"; the program turns them into exac",
+                "t dates. polarity:\n  \"exclude\" for \"excluding\", \"other than\" or \"non-\"",
+                ". comparator: \"=\", \">=\", \"<=\", \">\", \"<\" or \"between\".\n- A share names ",
+                "its \"part\" and \"whole\", a change its \"old\" and \"new\", a yes/no part it",
+                "s \"compare\": {\"lhs\": \"...\",\n  \"op\": \">\", \"rhs\": \"...\"}. When a part is",
+                " computed from other parts, name them by number (from 1) in \"depends_o",
+                "n\".\n- answer_type: count, percentage, decimal, date, yes_no, text or l",
+                "ist. decimals: the decimals the question or its\n  Context asks for, el",
+                "se null.\nKeep every value short."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and Context:\nWhat is the total area_ha of parks in North dist",
+                "rict?\n\nWhat the program read from the question and its Context:\n(none)",
+                "\n\nOperations and the words of the question that signal them:\nCOUNT: ho",
+                "w many, number of, count\nSUM: total, sum, combined\nAVG: average, mean\n",
+                "SHARE: share, proportion, percentage of\nCHANGE: change, increase, decr",
+                "ease, difference\nMAX: highest, most, largest, top\nMIN: lowest, least, ",
+                "smallest\nVALUE: (no phrase)\nLIST: (no phrase)\nCOMPARE: (no phrase)\n\nAt",
+                "tempt 1 of 3. The problem of the previous reply: (none). \"length\" mean",
+                "s it was cut at its\ntoken limit: write shorter values. Any other code ",
+                "means it was not the JSON object asked for."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "enum": [
+                      "COUNT",
+                      "SUM",
+                      "AVG",
+                      "SHARE",
+                      "CHANGE",
+                      "MAX",
+                      "MIN",
+                      "VALUE",
+                      "LIST",
+                      "COMPARE"
+                    ]
+                  },
+                  "measure": {
+                    "type": "string"
+                  },
+                  "entity": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "table": {
+                    "type": "string"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "column": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        },
+                        "period": {
+                          "type": "object",
+                          "properties": {
+                            "start": {
+                              "type": [
+                                "string",
+                                "number"
+                              ]
+                            },
+                            "end": {
+                              "type": [
+                                "string",
+                                "number"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "start",
+                            "end"
+                          ]
+                        },
+                        "polarity": {
+                          "type": "string",
+                          "enum": [
+                            "include",
+                            "exclude"
+                          ]
+                        },
+                        "comparator": {
+                          "type": "string",
+                          "enum": [
+                            "=",
+                            ">=",
+                            "<=",
+                            ">",
+                            "<",
+                            "between"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "column"
+                      ]
+                    }
+                  },
+                  "part": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "whole": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "old": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "new": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "compare": {
+                    "type": "object",
+                    "properties": {
+                      "lhs": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      },
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "=",
+                          ">=",
+                          "<=",
+                          ">",
+                          "<"
+                        ]
+                      },
+                      "rhs": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "lhs",
+                      "op",
+                      "rhs"
+                    ]
+                  },
+                  "depends_on": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "measure",
+                  "entity"
+                ]
+              },
+              "minItems": 1
+            },
+            "answer_type": {
+              "type": "string",
+              "enum": [
+                "count",
+                "percentage",
+                "decimal",
+                "date",
+                "yes_no",
+                "text",
+                "list"
+              ]
+            },
+            "decimals": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "parts",
+            "answer_type"
+          ]
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 600
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nWhat is the total area_ha of parks in North",
+                " district?\nUnderstanding of the question (read by the model, checked b",
+                "y the program; use the exact columns and values):\n(1) SUM of area_ha (",
+                "park)\n    - parks_d.district = 'North'\nOrder of the answer: (1)\nAnswer",
+                " type: decimal with 1 decimal\n\nAll sources of this question:\nS1: parks",
+                "_d.csv — SQL table(s): parks_d (3 rows) — named in the question\n\nGuide",
+                "s:\n(none)\n\nSQL schema and sample rows:\nTable parks_d [S1: parks_d.csv]",
+                " (3 rows)\n  Columns: _row (INTEGER), park_id (TEXT), district (TEXT), ",
+                "area_ha (REAL)\n  Values of district: North, South\n  Values of park_id:",
+                " P1, P2, P3\n  Candidate filter values: district = 'North'\n  Sample: _r",
+                "ow=1 | park_id=P1 | district=North | area_ha=12.5\n  Sample: _row=2 | p",
+                "ark_id=P2 | district=North | area_ha=7.5\n  Sample: _row=3 | park_id=P3",
+                " | district=South | area_ha=5.0\n\nData shape:\n- parks_d codes: `distric",
+                "t` in {'North', 'South'}.\n- parks_d (3 rows): 1 row per park_id.\n\nPrev",
+                "ious SQL turns:\n(none)\n\nNext step:\nWrite a single read-only SQLite SEL",
+                "ECT query to compute or retrieve the values needed for the question."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nWhat is the total area_ha of parks in North",
+                " district?\nUnderstanding of the question (read by the model, checked b",
+                "y the program; use the exact columns and values):\n(1) SUM of area_ha (",
+                "park)\n    - parks_d.district = 'North'\nOrder of the answer: (1)\nAnswer",
+                " type: decimal with 1 decimal\n\nAll sources of this question:\nS1: parks",
+                "_d.csv — SQL table(s): parks_d (3 rows) — named in the question\n\nGuide",
+                "s:\n(none)\n\nSQL schema and sample rows:\nTable parks_d [S1: parks_d.csv]",
+                " (3 rows)\n  Columns: _row (INTEGER), park_id (TEXT), district (TEXT), ",
+                "area_ha (REAL)\n  Values of district: North, South\n  Values of park_id:",
+                " P1, P2, P3\n  Candidate filter values: district = 'North'\n  Sample: _r",
+                "ow=1 | park_id=P1 | district=North | area_ha=12.5\n  Sample: _row=2 | p",
+                "ark_id=P2 | district=North | area_ha=7.5\n  Sample: _row=3 | park_id=P3",
+                " | district=South | area_ha=5.0\n\nData shape:\n- parks_d codes: `distric",
+                "t` in {'North', 'South'}.\n- parks_d (3 rows): 1 row per park_id.\n\nPrev",
+                "ious SQL turns:\nTurn 1 SQL: SELECT SUM(area_ha) AS total_ha FROM parks",
+                "_d WHERE district = 'North'\nResult:\ntotal_ha\n20.0\n\nNext step:\nReview t",
+                "he SQL result above against the question. If any calculation (differen",
+                "ce, percentage, share, ranking, date difference, or another table) is ",
+                "still missing, run a NEW SQL query; otherwise reply with {\"action\": \"a",
+                "nswer\", \"text\": \"...\"} using the exact SQL values."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_d13_csv": {
+        "answer": "The total area_ha of parks in North district is 20.0.",
+        "evidence": [
+          "SRC_PD | parks_d.csv, header | total_ha=20.0 (parks_d.csv)"
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_d13_csv",
+      "status": "ok",
+      "calls": 3,
+      "tokens": 60,
+      "counters": {
+        "included": 4,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 93,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 1,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 3,
+        "agent_tokens": 60,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 1,
+        "sql_tables_shown": 1,
+        "sql_docs": 0,
+        "sql_schema_tokens": 151,
+        "sql_schema_cut": 0,
+        "shape_notes_enabled": 1,
+        "shape_notes_tokens": 35,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0,
+        "understand_calls": 1,
+        "understand_tokens": 20,
+        "understand_ok": 1,
+        "understand_failures": [],
+        "understand_marks": [],
+        "understand_bindings": [
+          "column_bound",
+          "value_bound"
+        ]
+      },
+      "hashes": {
+        "pack": "23f43ac1a929c922",
+        "schema": "33c8e28aa1ad0c96"
+      }
+    }
+  },
+  "d1_d3_xlsx_block": {
+    "bodies": [
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You read one question about municipal data into analytical roles, as o",
+                "ne JSON object, before any SQL is written. You\nnever answer the questi",
+                "on and never write SQL. Reply with only the JSON object, without think",
+                "ing aloud:\n\n{\"parts\": [{\"op\": \"COUNT\", \"measure\": \"...\", \"entity\": \"..",
+                ".\", \"filters\": [{\"column\": \"...\", \"value\": \"...\",\n\"polarity\": \"include",
+                "\", \"comparator\": \"=\"}], \"depends_on\": []}], \"answer_type\": \"count\", \"d",
+                "ecimals\": null}\n\n- parts: one part for each value the answer must give",
+                ", in the order the answer gives them.\n- op: one of the operations list",
+                "ed with the question; VALUE reads a value as it is, LIST lists items, ",
+                "COMPARE answers\n  yes or no.\n- measure: what is counted, summed, avera",
+                "ged or read, as the question writes it. entity: what the rows are.\n- s",
+                "ource and table: only when the question names a file, dataset, sheet o",
+                "r table, as it writes them.\n- filters: each condition on the rows. col",
+                "umn: the column phrase as the question writes it. value: the value exa",
+                "ctly\n  as the question writes it; never change its spelling. A period ",
+                "goes in \"period\": {\"start\": \"...\", \"end\": \"...\"}\n  with the words of t",
+                "he question, such as \"February 2008\"; the program turns them into exac",
+                "t dates. polarity:\n  \"exclude\" for \"excluding\", \"other than\" or \"non-\"",
+                ". comparator: \"=\", \">=\", \"<=\", \">\", \"<\" or \"between\".\n- A share names ",
+                "its \"part\" and \"whole\", a change its \"old\" and \"new\", a yes/no part it",
+                "s \"compare\": {\"lhs\": \"...\",\n  \"op\": \">\", \"rhs\": \"...\"}. When a part is",
+                " computed from other parts, name them by number (from 1) in \"depends_o",
+                "n\".\n- answer_type: count, percentage, decimal, date, yes_no, text or l",
+                "ist. decimals: the decimals the question or its\n  Context asks for, el",
+                "se null.\nKeep every value short."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and Context:\nBy how much did total energy consumption in Vant",
+                "aa change between 2019 and 2024 in GWh?\n\nWhat the program read from th",
+                "e question and its Context:\n(none)\n\nOperations and the words of the qu",
+                "estion that signal them:\nCOUNT: how many, number of, count\nSUM: total,",
+                " sum, combined\nAVG: average, mean\nSHARE: share, proportion, percentage",
+                " of\nCHANGE: change, increase, decrease, difference\nMAX: highest, most,",
+                " largest, top\nMIN: lowest, least, smallest\nVALUE: (no phrase)\nLIST: (n",
+                "o phrase)\nCOMPARE: (no phrase)\n\nAttempt 1 of 3. The problem of the pre",
+                "vious reply: (none). \"length\" means it was cut at its\ntoken limit: wri",
+                "te shorter values. Any other code means it was not the JSON object ask",
+                "ed for."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "enum": [
+                      "COUNT",
+                      "SUM",
+                      "AVG",
+                      "SHARE",
+                      "CHANGE",
+                      "MAX",
+                      "MIN",
+                      "VALUE",
+                      "LIST",
+                      "COMPARE"
+                    ]
+                  },
+                  "measure": {
+                    "type": "string"
+                  },
+                  "entity": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "table": {
+                    "type": "string"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "column": {
+                          "type": "string"
+                        },
+                        "value": {
+                          "type": [
+                            "string",
+                            "number"
+                          ]
+                        },
+                        "period": {
+                          "type": "object",
+                          "properties": {
+                            "start": {
+                              "type": [
+                                "string",
+                                "number"
+                              ]
+                            },
+                            "end": {
+                              "type": [
+                                "string",
+                                "number"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "start",
+                            "end"
+                          ]
+                        },
+                        "polarity": {
+                          "type": "string",
+                          "enum": [
+                            "include",
+                            "exclude"
+                          ]
+                        },
+                        "comparator": {
+                          "type": "string",
+                          "enum": [
+                            "=",
+                            ">=",
+                            "<=",
+                            ">",
+                            "<",
+                            "between"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "column"
+                      ]
+                    }
+                  },
+                  "part": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "whole": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "old": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "new": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  },
+                  "compare": {
+                    "type": "object",
+                    "properties": {
+                      "lhs": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      },
+                      "op": {
+                        "type": "string",
+                        "enum": [
+                          "=",
+                          ">=",
+                          "<=",
+                          ">",
+                          "<"
+                        ]
+                      },
+                      "rhs": {
+                        "type": [
+                          "string",
+                          "number"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "lhs",
+                      "op",
+                      "rhs"
+                    ]
+                  },
+                  "depends_on": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                },
+                "required": [
+                  "op",
+                  "measure",
+                  "entity"
+                ]
+              },
+              "minItems": 1
+            },
+            "answer_type": {
+              "type": "string",
+              "enum": [
+                "count",
+                "percentage",
+                "decimal",
+                "date",
+                "yes_no",
+                "text",
+                "list"
+              ]
+            },
+            "decimals": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "parts",
+            "answer_type"
+          ]
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 600
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nBy how much did total energy consumption in",
+                " Vantaa change between 2019 and 2024 in GWh?\nUnderstanding of the ques",
+                "tion (read by the model, checked by the program; use the exact columns",
+                " and values):\n(1) CHANGE of total energy consumption (city): old 2019,",
+                " new 2024\n    - energy_blocks._block = 'Vantaa'\nOrder of the answer: (",
+                "1)\nAnswer type: decimal with 1 decimal\n\nAll sources of this question:\n",
+                "S1: energy_blocks.xlsx — SQL table(s): energy_blocks (8 rows) — named ",
+                "in the question\n\nGuides:\n(none)\n\nSQL schema and sample rows:\nTable ene",
+                "rgy_blocks [S1: energy_blocks.xlsx, energy_blocks] (8 rows)\n  Columns:",
+                " _row (INTEGER), _block (TEXT), row_label (TEXT), gwh_2019 (INTEGER), ",
+                "gwh_2024 (INTEGER)\n  Values of _block: Vantaa, Espoo\n  Values of row_l",
+                "abel: Heating, Electricity, Transport, Yhteensä\n  Candidate filter val",
+                "ues: _block = 'Vantaa'\n  Sample: _row=2 | _block=Vantaa | row_label=He",
+                "ating | gwh_2019=100 | gwh_2024=90\n  Sample: _row=3 | _block=Vantaa | ",
+                "row_label=Electricity | gwh_2019=50 | gwh_2024=45\n  Sample: _row=4 | _",
+                "block=Vantaa | row_label=Transport | gwh_2019=30 | gwh_2024=27\n\nData s",
+                "hape:\n- energy_blocks: `row_label` = 'Yhteensä' equals the sum of the ",
+                "other rows per `_block`.\n- energy_blocks (8 rows): 2 sub-tables in `_b",
+                "lock` ('Vantaa', 'Espoo').\n- energy_blocks (8 rows): 1 row per (row_la",
+                "bel, gwh_2019).\n\nPrevious SQL turns:\n(none)\n\nNext step:\nWrite a single",
+                " read-only SQLite SELECT query to compute or retrieve the values neede",
+                "d for the question."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": true,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 3072
+        }
+      },
+      {
+        "model": "m:3b",
+        "messages": [
+          {
+            "role": "system",
+            "content": {
+              "_chunks": [
+                "You are a precise data analyst answering questions over open-data sour",
+                "ces using read-only SQLite SQL.\n\nReply with a single JSON object match",
+                "ing the schema:\n- {\"action\": \"sql\", \"query\": \"SELECT ...\"} to run one ",
+                "read-only SQLite SELECT query against the tables shown.\n- {\"action\": \"",
+                "answer\", \"text\": \"...\"} to give the final answer once you have the ver",
+                "ified result.\n- {\"action\": \"use_documents\"} ONLY when the answer is in",
+                " one of the listed Document sources (not in SQL tables).\n\nRules:\n1. Ne",
+                "ver invent or guess numbers, and never do multi-digit arithmetic in yo",
+                "ur head. Compute every count, sum, average, difference, percentage cha",
+                "nge ((new - old) * 100.0 / old), share, ranking, and date difference (",
+                "ROUND(julianday(end_col) - julianday(start_col)) on ISO YYYY-MM-DD dat",
+                "es; if dates are DD/MM/YYYY, select them first and pass 'YYYY-MM-DD' t",
+                "o julianday) directly in SQL.\n2. When spatial geometry metric columns ",
+                "are present (`geom_area_m2` in square metres, `geom_length_m` in metre",
+                "s), compute area or length directly in SQL (use `geom_area_m2 / 10000.",
+                "0 AS area_ha` for hectares). If a table title notes `CRS from context:",
+                " ...`, state that CRS explicitly in your final answer; if geometry has",
+                " no CRS and no `geom_area_m2`/`geom_length_m`, never assume m².\n3. Use",
+                " exact table and column names from the schema (without undeclared tabl",
+                "e aliases). Treat any `Candidate filter values` as optional hints — ve",
+                "rify against column meanings, `_block` vs `row_label`, and summary row",
+                "s before filtering or summing. For GTFS transit schedules, use `gtfs_a",
+                "ctive_services` and `gtfs_trip_stops` when listed under `Helper views`",
+                ", and `*_sec` columns or `time_to_sec(col)` for times (including >= 24",
+                ":00:00).\n4. If a query returns 0 rows or NULL, do NOT repeat it: run `",
+                "SELECT DISTINCT` on filter columns or query `_manifest` to inspect sto",
+                "red names and tables.\n5. Include `_row` in SELECT when inspecting indi",
+                "vidual base-table records so provenance cites the exact row.\n6. When a",
+                " query returns an error, fix the SQL using ONLY the exact table and co",
+                "lumn names listed in the error message and schema.\n7. For the final an",
+                "swer (`action: \"answer\"`), write one clear, complete natural sentence ",
+                "stating the exact SQL values and units clearly, following any rounding",
+                " or format instruction in the question."
+              ]
+            }
+          },
+          {
+            "role": "user",
+            "content": {
+              "_chunks": [
+                "Question and instructions:\nBy how much did total energy consumption in",
+                " Vantaa change between 2019 and 2024 in GWh?\nUnderstanding of the ques",
+                "tion (read by the model, checked by the program; use the exact columns",
+                " and values):\n(1) CHANGE of total energy consumption (city): old 2019,",
+                " new 2024\n    - energy_blocks._block = 'Vantaa'\nOrder of the answer: (",
+                "1)\nAnswer type: decimal with 1 decimal\n\nAll sources of this question:\n",
+                "S1: energy_blocks.xlsx — SQL table(s): energy_blocks (8 rows) — named ",
+                "in the question\n\nGuides:\n(none)\n\nSQL schema and sample rows:\nTable ene",
+                "rgy_blocks [S1: energy_blocks.xlsx, energy_blocks] (8 rows)\n  Columns:",
+                " _row (INTEGER), _block (TEXT), row_label (TEXT), gwh_2019 (INTEGER), ",
+                "gwh_2024 (INTEGER)\n  Values of _block: Vantaa, Espoo\n  Values of row_l",
+                "abel: Heating, Electricity, Transport, Yhteensä\n  Candidate filter val",
+                "ues: _block = 'Vantaa'\n  Sample: _row=2 | _block=Vantaa | row_label=He",
+                "ating | gwh_2019=100 | gwh_2024=90\n  Sample: _row=3 | _block=Vantaa | ",
+                "row_label=Electricity | gwh_2019=50 | gwh_2024=45\n  Sample: _row=4 | _",
+                "block=Vantaa | row_label=Transport | gwh_2019=30 | gwh_2024=27\n\nData s",
+                "hape:\n- energy_blocks: `row_label` = 'Yhteensä' equals the sum of the ",
+                "other rows per `_block`.\n- energy_blocks (8 rows): 2 sub-tables in `_b",
+                "lock` ('Vantaa', 'Espoo').\n- energy_blocks (8 rows): 1 row per (row_la",
+                "bel, gwh_2019).\n\nPrevious SQL turns:\nTurn 1 SQL: SELECT _row, (gwh_202",
+                "4 - gwh_2019) AS diff FROM energy_blocks WHERE _block = 'Vantaa' AND r",
+                "ow_label = 'Yhteensä'\nResult:\n_row | diff\n5 | -18\n\nNext step:\nReview t",
+                "he SQL result above against the question. If any calculation (differen",
+                "ce, percentage, share, ranking, date difference, or another table) is ",
+                "still missing, run a NEW SQL query; otherwise reply with {\"action\": \"a",
+                "nswer\", \"text\": \"...\"} using the exact SQL values."
+              ]
+            }
+          }
+        ],
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "sql",
+                "answer"
+              ]
+            },
+            "query": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        "keep_alive": "6h",
+        "options": {
+          "temperature": 0.0,
+          "seed": 42,
+          "num_ctx": 16384,
+          "num_predict": 1024
+        }
+      }
+    ],
+    "predictions": {
+      "q_d13_wb": {
+        "answer": "Total energy consumption in Vantaa changed by -18.0 GWh.",
+        "evidence": [
+          "SRC_EN | energy_blocks.xlsx, energy_blocks row 5 | diff=-18"
+        ]
+      }
+    },
+    "answer_log": {
+      "type": "answer",
+      "id": "q_d13_wb",
+      "status": "ok",
+      "calls": 3,
+      "tokens": 60,
+      "counters": {
+        "included": 6,
+        "dropped": 0,
+        "cut": 0,
+        "evidence_tokens": 144,
+        "guide_tokens": 0,
+        "rounds": 0,
+        "follow_up_tokens": 0,
+        "problems": [],
+        "format_failures": [],
+        "repairs": 0,
+        "stopped": [],
+        "no_source": 0,
+        "unknown_labels": 0,
+        "citations": 1,
+        "fallback": 0,
+        "route": [
+          "sql"
+        ],
+        "agent_calls": 3,
+        "agent_tokens": 60,
+        "agent_fallback": 0,
+        "agent_failures": [],
+        "agent_repairs": 0,
+        "think_length_fallbacks": 0,
+        "think_truncated": 0,
+        "think_force_closed": 0,
+        "think_force_close_ok": 0,
+        "think_force_close_repairs": 0,
+        "agent_stop": [],
+        "sql_calls": 1,
+        "sql_ok": 1,
+        "sql_errors": 0,
+        "sql_error_codes": [],
+        "sql_tables": 1,
+        "sql_tables_shown": 1,
+        "sql_docs": 0,
+        "sql_schema_tokens": 226,
+        "sql_schema_cut": 0,
+        "shape_notes_enabled": 1,
+        "shape_notes_tokens": 83,
+        "answer_check_rejects": [],
+        "answer_check_repairs": 0,
+        "sql_auto_repairs": 0,
+        "sql_empty_fixes": 0,
+        "sql_share_fixes": 0,
+        "understand_calls": 1,
+        "understand_tokens": 20,
+        "understand_ok": 1,
+        "understand_failures": [],
+        "understand_marks": [],
+        "understand_bindings": [
+          "column_unknown",
+          "value_bound"
+        ]
+      },
+      "hashes": {
+        "pack": "c3202f1114bfbbcb",
+        "schema": "25d86dbbfadc4dc4"
+      }
+    }
+  }
+}

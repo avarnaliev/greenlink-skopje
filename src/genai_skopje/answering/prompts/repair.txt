@@ -1,0 +1,4 @@
+{{prompt}}
+
+Your previous reply could not be used: it was not one complete JSON object, or it was too long. Reply again with
+only the JSON object, and keep the answer and each claim short.

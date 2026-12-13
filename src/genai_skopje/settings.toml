@@ -1,0 +1,180 @@
+# Default limits of the source readers (package B1a, 15.11.2026). Override any of them under [readers] in
+# config.local.toml; an unknown key, a wrong type or a value of 0 or less is an error.
+[readers]
+# Block size when hashing a source against its manifest SHA256.
+hash_block_bytes = 1048576
+# How much of a file the dispatcher and the sniffers look at, and the block size of streamed text.
+sniff_bytes = 65536
+# The longest text of one piece; longer paragraphs, rows and records are split.
+max_chunk_chars = 2000
+# Tried in this order on text without a byte order mark; each name must be in ALLOWED_TEXT_CODECS (UTF-16 and UTF-32
+# are read only by their byte order mark).
+text_encodings = ["utf-8", "cp1252"]
+# A table's delimiter is one of these; csv_min_columns and csv_consistent_share (the share of records with the
+# header's number of fields) decide whether a .txt file is a table.
+csv_delimiters = [",", ";", "\t", "|"]
+csv_min_columns = 2
+csv_consistent_share = 0.9
+# A longer field makes the file damaged.
+max_csv_field_chars = 1000000
+# JSON up to this size is read whole; above it only a FeatureCollection or a top-level array is streamed.
+max_json_bytes = 20971520
+max_json_depth = 200
+# The most a streamed JSON value may hold in memory at once.
+json_stream_buffer_bytes = 4194304
+# The workbook readers (package B1b, 15.11.2026). XML of a workbook part nested deeper than this is damaged.
+max_markup_depth = 200
+# A zip package (a workbook) is checked on its central directory before anything is unpacked: the number of
+# members, the size of one member, the size of all of them, and the compression ratio of a member larger than
+# zip_ratio_min_bytes. Over a limit is too_large.
+max_zip_members = 10000
+max_zip_member_bytes = 1073741824
+max_zip_total_bytes = 4294967296
+max_zip_ratio = 200
+zip_ratio_min_bytes = 1048576
+# A part read whole into memory (workbook.xml, its relationships, the styles) may not be larger.
+max_zip_memory_bytes = 268435456
+# Nested ZIP archives in a ZIP source are unpacked up to this many levels deep (at most 32); deeper ones emit a
+# skipped note.
+max_zip_depth = 1
+# An .ods row or cell with a value that repeats more often than this is too_large; empty repeats are only counted.
+max_repeated_rows = 1000
+max_repeated_columns = 1000
+# The most cells with a value that the repeats of one .ods sheet may add, summed over the sheet: rows times columns
+# beyond the cell elements written in the file. Cells written one by one do not count; more is too_large
+# (decision of 15.11.2026).
+max_sheet_cells = 1000000
+# Standard library readers (#653, 18.11.2026). An XML/GML/XSD source larger than max_xml_bytes or holding more than
+# max_xml_elements start elements is too_large.
+max_xml_bytes = 67108864
+max_xml_elements = 5000000
+# An HTML source larger than this is too_large.
+max_html_bytes = 20971520
+# A .docx body/footnote/endnote stream with more non-empty paragraphs than this is too_large.
+max_docx_paragraphs = 100000
+# An SQLite or GeoPackage file larger than max_sqlite_bytes, with more tables or total rows, is too_large.
+max_sqlite_bytes = 536870912
+max_sqlite_tables = 200
+max_sqlite_rows = 2000000
+# An IFC STEP model larger than max_ifc_bytes or with more entities is too_large.
+max_ifc_bytes = 67108864
+max_ifc_entities = 500000
+# SQLite connection limits (review 2, #653): largest cell value or SQL text in bytes, maximum columns per table
+# (at most 2000), and maximum expression depth (at most 1000). Over our setting is too_large; over what SQLite
+# itself can read (its built-in maximums) is damaged.
+max_sqlite_value_bytes = 67108864
+max_sqlite_sql_bytes = 1048576
+max_sqlite_columns = 2000
+max_sqlite_expr_depth = 1000
+# Longest non-string STEP token in characters and most property or material entities followed for one IFC item;
+# over either limit is too_large.
+max_ifc_token_chars = 512
+max_ifc_followed_entities = 2048
+# A PDF document larger than max_pdf_bytes, with more pages or extracted characters, is too_large (#670, 19.11.2026).
+max_pdf_bytes = 67108864
+max_pdf_pages = 2000
+max_pdf_text_chars = 5000000
+# Tables in the layout text of a PDF (round 019b, 25.11.2026). A block of at least pdf_table_min_rows lines, each with
+# two or more segments of at most pdf_table_max_cell_chars characters, in at most pdf_table_max_columns columns, is a
+# table when its first row fills at least pdf_table_min_filled_share of the columns, at least
+# pdf_table_min_full_rows_share of its rows do too, and a column holds numbers or codes (a digit, at most
+# pdf_table_max_value_words words).
+# A block is a bullet list, no table, only when every line starts with one of pdf_table_bullets and then a letter.
+# The first row is the header when its numbers are all whole, such as years. With another number it is the header only
+# when a cell that is no number stands over a column of numbers, or when no column holds numbers; else the columns are
+# col_1, col_2 and so on, and every row is data. A line of one segment of at most pdf_table_max_title_chars characters
+# just before the table is its title.
+pdf_table_min_rows = 3
+pdf_table_max_columns = 20
+pdf_table_max_cell_chars = 60
+pdf_table_min_filled_share = 0.75
+pdf_table_min_full_rows_share = 0.8
+pdf_table_max_value_words = 3
+pdf_table_max_title_chars = 80
+pdf_table_bullets = ["•", "-", "–"]
+# Raster, point cloud, GML and image readers (round 012, 23.11.2026).
+# Most entries in one TIFF directory (IFD); more is too_large.
+max_tiff_ifd_entries = 4096
+# Largest value of one TIFF tag in bytes; larger is too_large.
+max_tiff_tag_bytes = 67108864
+# A GeoTIFF file larger than this is too_large.
+max_raster_bytes = 1073741824
+# Most bytes of a raster or a point cloud read from a stream that cannot seek (e.g. a ZIP member) held in memory
+# to read it; more is too_large.
+max_raster_memory_bytes = 268435456
+# Most pixel values (width times height times bands) of one raster image; more is too_large.
+max_raster_pixels = 250000000
+# Largest strip or tile of a raster, compressed or decoded, in bytes; larger is too_large.
+max_raster_chunk_bytes = 268435456
+# Most rows of the table with one row per pixel; a raster with more pixels leaves that table out.
+max_raster_pixel_rows = 1000000
+# Side in pixels of the square blocks a large raster is summarized in.
+raster_block_pixels = 256
+# Most rows of the table of raster blocks; more leaves that table out.
+max_raster_block_rows = 100000
+# A LAS or LAZ file larger than this is too_large.
+max_las_bytes = 4294967296
+# Most points a LAS file may hold, counted to the end of its point records whatever its header says; more is
+# too_large.
+max_las_points = 100000000
+# Most rows of the table with one row per point; a cloud with more points leaves that table out.
+max_las_point_rows = 1000000
+# Points read from a LAS file in one batch.
+las_batch_points = 65536
+# Cells per side of the grid a point cloud is summarized in.
+las_grid_cells = 32
+# Most variable length records (VLRs and EVLRs) of a LAS file; more is too_large.
+max_las_vlrs = 1000
+# Most coordinates read from the geometries of one GML source; more is too_large.
+max_gml_coordinates = 5000000
+# Most bytes of a JPEG read to find its EXIF metadata; a header beyond them is too_large.
+max_image_header_bytes = 4194304
+# Most image directories (IFDs) counted in the chain of a TIFF; the rest are not counted.
+max_tiff_ifds = 4096
+# Deterministic OCR of JPEG and PNG images and of scanned PDF pages (round 013, 23.11.2026), with no generative
+# model: off while ocr_models_dir is empty. The folder holds doc_ori.onnx, det_server.onnx (or det_mobile.onnx),
+# textline_ori.onnx, mixL.onnx and mixL.yml; it may also be set by [paths] ocr_models_dir or the environment variable
+# GENAI_SKOPJE_OCR_DIR, which wins. ocr_models_sha256 pins those five files (64 lowercase hexadecimal digits); an
+# empty or other pin refuses them, and the refusal names the digest the folder has.
+ocr_models_dir = ""
+ocr_models_sha256 = ""
+# PDF pages are rendered at ocr_dpi (at most 600), scaled down to at most ocr_max_image_pixels; the detector sees the
+# page with its long side at most ocr_long_side pixels, and reads at most ocr_max_boxes text boxes per page.
+ocr_dpi = 200
+ocr_long_side = 1920
+ocr_max_boxes = 1000
+# Threads of one ONNX session.
+ocr_threads = 4
+# A PDF page whose text layer has fewer characters than ocr_min_page_text_chars is OCR'd, at most ocr_max_pages
+# pages per document in page order.
+ocr_max_pages = 50
+ocr_min_page_text_chars = 16
+# An image of more bytes, or more pixels (width times height), is too_large.
+ocr_max_image_bytes = 33554432
+ocr_max_image_pixels = 40000000
+# The OCR of one source taking longer than this is too_large, and the source gets no OCR text at all.
+ocr_timeout_seconds = 300
+# One bound on the OCR's arrays: a page with a longer side is first scaled down to ocr_max_side (32 to 16384), and a
+# text line wider than ocr_rec_max_width (320 to 8192) at the recognizer's height 48 is read in equal windows.
+ocr_max_side = 4096
+ocr_rec_max_width = 2048
+
+# The fair mode of the local scorer (package P1, 17.11.2026). Override any of them under [scoring] in
+# config.local.toml; an unknown key, an empty word list or a credit outside 0 to 1 is an error.
+[scoring]
+# A number after one of these words (within 3 words) is a decrease or an increase: "fell by 7.5" is -7.5.
+decrease_words = ["decreased", "decrease", "fell", "fall", "dropped", "declined", "down", "lower", "reduced"]
+increase_words = ["increased", "increase", "rose", "rise", "grew", "up", "higher", "gained"]
+# The credit of a predicted magnitude without a sign, against a reference with one.
+magnitude_only_credit = 0.5
+# Review round 1 (the owner's decision of 17.11.2026). A comparative right after a number signs it ("7.5 lower");
+# before a number only through a link word ("lower by 3", never "the lower 3 floors"). Each comparative must be a
+# decrease or an increase word, which gives its sign.
+comparative_words = ["lower", "higher"]
+comparative_link_words = ["by"]
+# The search for a sign word before a number stops at these: "up to 12", "lower than 5", "fell to 12" give no sign.
+sign_stop_words = ["to", "than", "from", "of"]
+# Review round 2 (the owner's decision of 17.11.2026). A whole token of digits joined by these, as 2011-2016, 1234/5
+# or 23/06/2026, that the question holds is masked in the answer and the prediction like a code; a decimal (12.5) is
+# a number. Single characters that are no letter, digit or space; "\u2013" is the en dash.
+number_token_separators = ["/", "-", "\u2013", "."]

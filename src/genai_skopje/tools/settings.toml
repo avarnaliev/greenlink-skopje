@@ -1,0 +1,58 @@
+# Default limits of the plan contract (#678, 19.11.2026) and the tools (#683, 19.11.2026). Override any of them under
+# [tools] in config.local.toml; an unknown key or a wrong type is an error. Whole numbers above 0 (plan_max_decimals 0
+# or more), numbers above 0 (token_margin 0 or more), shares above 0 and at most 1.
+[tools]
+# The steps of one plan; also the most operands of one step.
+plan_max_steps = 12
+# The characters of a step id.
+plan_max_id_chars = 8
+# The characters of a source, sheet, block, row, column or where of a step; a longer one is malformed.
+plan_max_text_chars = 120
+# The most decimals a number answer may ask for.
+plan_max_decimals = 6
+# The steps an answer may name.
+plan_max_answer_steps = 4
+# The closest labels an error gives back to the model.
+error_max_closest = 5
+# The characters of the start of a note that a workbook's catalogue shows, so the model can find its number.
+catalogue_note_chars = 80
+# The most values a scalar aggregation (sum, mean, largest, smallest) takes from a row, column or series.
+scalar_max_values = 100000
+# The most entries scanned in one operand of a table operation (count, blank, distinct, duplicates, set ops).
+table_max_values = 100000
+# The most distinct non-blank keys tracked in memory by a table operation.
+table_max_keys = 100000
+# The characters of the model's own text that an error repeats to it, the rest cut with a mark (#680, 20.11.2026).
+error_wanted_chars = 60
+# The most geometries a geometry operation (area, length) sums from a column of geometries.
+geometry_max_items = 100000
+# The most vertices a geometry operation (area, length) processes across one geometry or a column of them.
+geometry_max_vertices = 500000
+# Minimum leading words kept per note text when trimming catalogues to fit budget before dropping data sheets.
+catalogue_min_note_words = 4
+# The token estimate: every digit is one token, any other character 1/chars_per_token of one; raised by token_margin.
+chars_per_token = 3.5
+token_margin = 0.15
+# The workbook catalogues of all sources of one question, together.
+catalogue_max_tokens = 6000
+# At most this many sheets and rows per block in a workbook catalogue; extra sheets/rows are cut and counted.
+catalogue_max_sheets = 40
+catalogue_max_block_rows = 500
+# Pre-header title rows, their joined text limit, row/column label text limit, and markers per sheet.
+catalogue_title_rows = 10
+catalogue_title_max_chars = 600
+catalogue_label_max_chars = 120
+catalogue_max_markers = 16
+# Header band detection and multi-column row-label limits (#683, 19.11.2026).
+header_max_rows = 3
+header_group_max_chars = 60
+row_label_max_columns = 5
+header_min_fill_share = 0.5
+header_min_text_share = 0.6
+header_repeat_min_share = 0.5
+header_repeat_max_kinds = 50
+header_scan_max_rows = 50
+header_min_columns = 2
+# A sheet with more cells or merged ranges keeps its row count only (complete = false).
+sheet_max_cells = 200000
+sheet_max_merges = 5000

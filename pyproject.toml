@@ -1,0 +1,21 @@
+[project]
+name = "genai-skopje"
+version = "0.1.0"
+description = "Question answering over municipal sources for the GenAI for Good Challenge: Cities Edition."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["pypdf==7.1.1", "numpy==2.5.5", "pypdfium2==5.15.2", "pillow==13.0.0", "tzdata==2026.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "dev/tools"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["genai_skopje", "dev/tools", "scripts"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 99
+show_missing = true
+skip_covered = false

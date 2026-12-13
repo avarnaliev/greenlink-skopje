@@ -1,0 +1,7 @@
+Question and Context:
+{{question}}
+
+The parts of the answer and the tables offered for each:
+{{parts}}
+
+Attempt {{attempt}} of {{attempts}}. Previous reply problem: {{previous}}.

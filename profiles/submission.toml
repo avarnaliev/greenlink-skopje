@@ -1,0 +1,85 @@
+#model qwen35-lora015:q8_0 af8ccad2a0310ca414941b889ed26ead964521353ce367b687cac1deeff803a0
+# Submission run profile (all 18 deterministic/hybrid source families enabled, program answer mode for
+# deterministic providers, SQL fallback with first-turn thinking and force-close, OCR disabled).
+# Expected profile run_hash (with default [model]):
+#   d07e84ba47fb30a735fa934f7fbbf098685a0b3191f5221a665ee4dd377ad9a9
+
+[answering]
+sql_think = true
+sql_think_first_turn_only = true
+sql_think_force_close = true
+sql_think_max_tokens = 3072
+sql_multipart = true
+sql_doc_passages = true
+pack_reject_bare_yes_no = false
+
+# Disabled SQL-route switches (explicitly pinned off so defaults cannot turn them on).
+answer_check = false
+expected_answer_parts = false
+expected_answer_type = false
+question_values = false
+share_hundred_hint = false
+sql_auto_repair = false
+sql_date_iso_columns = false
+sql_date_notes = false
+sql_empty_diagnose = false
+sql_gtfs_feed_by_date = false
+sql_gtfs_indexes = false
+sql_long_tables = false
+sql_long_table_views = false
+sql_plan_answer_only = false
+sql_share_denominator_fix = false
+sql_source_ranking = false
+sql_spatial_functions = false
+sql_understand = false
+sql_program_parts = false
+sql_program_periods = false
+sql_choose_links = false
+sql_plan_execute = false
+sql_shape_notes = false
+
+# Enabled source families and answer routing.
+family_gtfs = true
+family_value_guard = true
+family_value_guard_mode = "append"
+family_trees = true
+family_tables = true
+tables_typed = true
+family_program_answer = true
+tables_program_answer = true
+family_ifc = true
+family_records = true
+family_linked = true
+family_series = true
+family_georeg = true
+family_inventory = true
+family_snapshots = true
+family_geocat = true
+family_codetables = true
+family_designs = true
+family_classgrid = true
+family_gtfs_multifeed = true
+family_relstore = true
+family_elevation = true
+family_pagedcat = true
+family_articles = true
+family_answer_mode = "program"
+family_answer_program_providers = ["codetables", "designs", "ifc", "inventory", "trees", "snapshots", "geocat", "classgrid", "relstore", "elevation", "pagedcat", "gtfs_multifeed"]
+# Version 4.12: the program writes only from sure kinds; a program answer over 600 characters or ending on a function
+# word goes the model way; multi-feed GTFS questions are answered by the program (gtfs_multifeed).
+family_program_sure_only = true
+family_program_max_chars = 600
+family_program_cut_words = ["and", "or", "of", "to", "the", "an", "in", "on", "for", "with", "by", "from", "at", "as"]
+
+[readers]
+# OCR disabled (empty directory and digest).
+ocr_models_dir = ""
+ocr_models_sha256 = ""
+max_json_bytes = 134217728
+# U+FFFF (a noncharacter) never starts a line, so no PDF block is skipped as a bullet list.
+pdf_table_bullets = ["\uFFFF"]
+
+[vision]
+# Raised limits so full-image decode and source-size guards do not bind.
+max_full_decode_pixels = 250000000
+max_source_bytes = 1073741824

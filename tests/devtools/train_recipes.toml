@@ -1,0 +1,95 @@
+# Recipe parameters that reproduce the numbers in the Train answers. The answers themselves are read from Train.csv
+# at run time; no Train text is kept here (15.11.2026). "shown" are format strings whose results must appear in the
+# answer; "zero" are values that must be 0. "evidence_support" is what the challenge metric gives our evidence against
+# the Train evidence, 1.0 unless stated.
+
+[modes]
+"3795600b-ed45-5551-8372-694fb4d1cf2e" = "stored"
+"8feaba73-4936-5395-a535-4c8ccf259169" = "displayed"
+
+[[example]]
+id = "06ffb5b9-30b6-43e1-a4c5-ebbc9303402b"
+[[example.run]]
+recipe = "area"
+params = { source = "SRC_4b81bb5b1c48", reference = "1912/A1" }
+shown = ["{hectares:.2f}"]
+
+[[example]]
+id = "0840316b-4488-43bb-9a16-de9ffa445d7c"
+# 0.5: the metric needs one evidence item with the row, both cells and the note together; we cite them one per item
+# (review, 15.11.2026).
+evidence_support = 0.5
+[[example.run]]
+recipe = "marker"
+params = { source = "SRC_8512b6d57ce4", sheet = "BUS04aii", cells = ["C26", "D26"], note = 4, rows = [3] }
+shown = ["{marker}"]
+
+[[example]]
+id = "0b7af6de-5f09-454e-827a-fd995c240b3a"
+[[example.run]]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA9", old = "Z9" }
+shown = ["{difference:,.2f}"]
+[[example.run]]
+recipe = "percent_change"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA9", old = "Z9" }
+shown = ["{percent:.2f}"]
+[[example.run]]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA11", old = "Z11" }
+shown = ["{difference:,.2f}"]
+
+[[example]]
+id = "1bbb3964-4f4a-4f94-b78f-a722f8a3e14a"
+[[example.run]]
+recipe = "set"
+params = { a = { source = "SRC_013eda19f72a", key = "reference" }, b = { source = "SRC_5ddbc42bcd4a", key = "*.reference" } }
+shown = []
+zero = ["n_only_a", "n_only_b", "n_duplicates_a", "n_duplicates_b"]
+
+[[example]]
+id = "1d78cef6-83c0-4e41-8e92-6bc9b8857e41"
+[[example.run]]
+recipe = "date"
+params = { source = "SRC_5b6ce878f23c", key = "TPO453", start = "made_date", end = "confirmed_date" }
+shown = ["{days}", "{start_text}", "{end_text}"]
+
+[[example]]
+id = "2e0fb2b9-99d3-4f21-bf7a-a56489ce351a"
+[[example.run]]
+recipe = "ratio_to_base"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", value = "H29", base = "H23" }
+shown = ["{ratio:.2f}"]
+[[example.run]]
+recipe = "ratio_to_base"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", value = "T29", base = "T23" }
+shown = ["{ratio:.2f}"]
+[[example.run]]
+recipe = "largest"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", measure = "ratio_to_base", items = { H = ["H29", "H23"], T = ["T29", "T23"] } }
+shown = ["{value:.2f}"]
+
+[[example]]
+id = "3d9a1704-e43d-4fa9-8a7c-e05bb64fd733"
+[[example.run]]
+recipe = "pp_difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", part_a = "AA37", whole_a = "AA35", part_b = "AA24", whole_b = "AA22" }
+shown = ["{share_a:.2f}", "{share_b:.2f}", "{pp:.2f}"]
+
+[[example]]
+id = "41108499-f2b9-45d4-922b-4ad00a9216e3"
+[[example.run]]
+recipe = "per_unit"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", total = { source = "SRC_275feba90619", sheet = "BUS03a_km", cell = "E29" }, count = "P29", scale = 1000, notes = [{ source = "SRC_275feba90619", note = 1 }] }
+shown = ["{per_unit:.2f}"]
+
+[[example]]
+id = "4abd19dd-1b4e-49c8-9463-bf030c2782bc"
+[[example.run]]
+recipe = "largest"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", measure = "difference", items = { Helsinki = ["AA22", "Z22"], Espoo = ["AA35", "Z35"], Vantaa = ["AA48", "Z48"] } }
+shown = ["{name}", "{value:,.2f}"]
+[[example.run]]
+recipe = "largest"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", measure = "percent_change", items = { Helsinki = ["AA22", "Z22"], Espoo = ["AA35", "Z35"], Vantaa = ["AA48", "Z48"] } }
+shown = ["{name}", "{value:.2f}"]

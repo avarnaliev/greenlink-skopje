@@ -1,0 +1,10 @@
+Question:
+{{question}}
+
+Sheets and tables of the sources:
+{{listing}}
+
+Pick the sheets or tables that hold the data the question needs, the most useful first, at most {{most}}. Write each
+pick exactly as it is listed after "- ", such as "S2 · Totals" for a sheet or "S4" for a table.
+
+Reply: {"pick": ["..."]}

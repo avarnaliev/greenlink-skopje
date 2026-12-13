@@ -1,0 +1,13 @@
+Question and Context:
+{{question}}
+
+Ordered answer parts (1..K) from step P3:
+{{parts}}
+
+Literals and top session table columns:
+{{literals}}
+
+Lexicon phrases for operations, polarity and comparators:
+{{ops}}
+
+Attempt {{attempt}} of {{attempts}}. Previous reply problem: {{previous}}.

@@ -1,0 +1,13 @@
+Question:
+{{question}}
+
+Sources:
+{{sources}}
+
+Guides:
+{{guides}}
+
+Evidence:
+{{evidence}}
+
+Reply with the JSON object only.

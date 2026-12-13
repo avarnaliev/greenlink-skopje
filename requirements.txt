@@ -1,0 +1,27 @@
+# Runtime dependencies, pinned with their hashes (cp312 win_amd64 and manylinux x86_64 wheels). Licences read from each
+# wheel's METADATA and bundled licence files; the owner approved the packages and the bundled components on 23.11.2026.
+# PDF reader (#670, 19.11.2026): BSD-3-Clause, pure Python, no extras.
+pypdf==7.1.1 \
+    --hash=sha256:04c5680d4b4cfa04ab505b09393fc949860c34a4dad6565284d11a2f5c3ce8b1 \
+    --hash=sha256:2eff4e2fc5fb22a6d6711e6f1166cdc9ab5765d90cd0d77dfea3f4aa91a27b1d
+# The OCR also needs onnxruntime, installed separately (2.12.2026): its wheels bundle Eigen under MPL-2.0, so it is not
+# pinned here. The submission runs without it (OCR off).
+# OCR arrays (round 013): BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0; bundles OpenBLAS BSD-3-Clause, LAPACK
+# BSD-3-Clause-Open-MPI, GCC runtime GPL-3.0-or-later WITH GCC-exception-3.1 (unmodified, bundled).
+numpy==2.5.5 \
+    --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507 \
+    --hash=sha256:919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30
+# Rendering of scanned PDF pages (round 013): BSD-3-Clause, Apache-2.0; bundles PDFium BSD-3-Clause and its
+# libraries (FreeType FTL, ICU Unicode, libjpeg-turbo IJG/BSD, libpng, libtiff, OpenJPEG BSD-2-Clause, zlib), data
+# files CC-BY-4.0 (unmodified, bundled).
+pypdfium2==5.15.2 \
+    --hash=sha256:74d1bace34fb01c660d0b64344d5a4b7d276942b7c6623c88ab59ea21c5acfbd \
+    --hash=sha256:dc31aea5b0fb9fefc9b537a65f4113980b2c40798445736a7e6565bc85161e37
+# Image decoding (round 013): MIT-CMU.
+pillow==13.0.0 \
+    --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca \
+    --hash=sha256:ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b
+# Time zone database for zoneinfo (family F01 GTFS, UTC of service times): Apache-2.0, data only, no dependencies;
+# Windows and slim Linux containers have no system zone files. The owner approved it on 30.11.2026.
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec

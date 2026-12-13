@@ -1,0 +1,1404 @@
+# Default answering settings (package D2, 16.11.2026). Override any of them under [answering] in config.local.toml;
+# an unknown key or a wrong type is an error. Whole numbers are above 0 (format_retries 0 or more).
+[answering]
+# Model calls per question, repairs, follow-up rounds and the agent's calls included: at most 15 (a challenge rule)
+# and at most [model] max_calls. 8 since #680, 10 since #681 for the plan's revisions (the owner's yes of 20.11.2026).
+max_calls_per_question = 10
+# A reply that is not the JSON object, or was cut at its token limit, is asked again this many times (the repair
+# prompt).
+format_retries = 1
+# The kinds of follow-up request the model may make (the schema's enum); packing answers the later kinds not_yet.
+request_kinds = ["sheet", "cells"]
+# The answer is cut at a sentence end within this many characters, a claim at a word boundary.
+max_answer_chars = 600
+max_claim_chars = 200
+# Citations of one answer taken from the model, before its evidence lines are written.
+max_citations = 6
+# The answer when no source of the question can be read and the guides do not answer it.
+no_source_text = "The supplied sources could not be read by this system, so the answer is not supported here."
+# The answer when the model gave nothing usable.
+unanswered_text = "This system could not produce a supported answer from the supplied sources."
+# A run stops (exit 3) after this many questions in a row on which the model server was unavailable.
+max_consecutive_failures = 3
+
+# The agent (#680, 20.11.2026): true runs the agent before falling back to the pack; false uses the pack directly.
+agent = true
+# SQL v2 agent (Round 001): when agent = true and sql_agent = true, tabular sources run through read-only SQLite SQL
+# instead of the legacy DSL; document-only questions go directly to the pack.
+sql_agent = true
+# Thinking toggle for the SQL v2 agent (owner decision 23.11.2026: first-turn thinking enabled by default).
+sql_think = true
+# Owner decision 23.11.2026: enable thinking only on Turn 1 (clean A/B without multi-turn cap repeats).
+sql_think_first_turn_only = true
+# Owner decision 23.11.2026: when a thinking call ends with done_reason = length, retry without thinking and with the
+# non-thinking token cap.
+sql_think_length_fallback = true
+# Experiment 014: when true, a thinking call cut with done_reason = "length" while still thinking continues via raw
+# generation with the thinking closed (010b/010c length fallback is not used). When false, behavior matches 016.
+sql_think_force_close = false
+# Experiment 017-c: sampling overrides for the first SQL thinking call (think = true) only; 0 disables each override
+# so defaults stay identical to temperature = 0 without top_p or top_k (seed stays fixed).
+sql_think_temperature = 0.0
+sql_think_top_p = 0.0
+sql_think_top_k = 0
+# Maximum SQL turns per question (excluding one final answer-only turn if the last SQL succeeded).
+sql_max_steps = 6
+# Maximum rows returned per SQL query.
+sql_max_rows = 50
+# Per-query SQLite wall-clock timeout in milliseconds via progress handler.
+sql_timeout_ms = 5000
+# Token budgets for the schema and turn history shown to the SQL agent.
+sql_schema_max_tokens = 4500
+sql_history_max_tokens = 1500
+# Sample rows shown per table in the schema prompt (0 or more).
+sql_sample_rows = 3
+# Generated token caps per SQL agent call without and with thinking.
+sql_max_tokens = 1024
+sql_think_max_tokens = 3072
+# SQLite session safety and formatting limits.
+sql_max_attach_sources = 9
+sql_progress_steps = 1000
+sql_max_row_cites = 3
+sql_max_statements = 4
+sql_max_sql_length = 32768
+sql_max_value_bytes = 65536
+sql_max_result_bytes = 262144
+sql_distinct_max_rows = 500
+sql_distinct_max_values = 16
+sql_distinct_max_cols = 4
+sql_distinct_max_val_chars = 36
+sql_cell_max_chars = 80
+sql_result_cell_max_chars = 160
+sql_sample_max_cols = 12
+sql_wide_table_cols = 28
+sql_schema_max_full_tables = 6
+sql_schema_max_full_cols = 12
+sql_schema_max_tables_per_source = 1
+sql_wide_keep_head_cols = 3
+sql_wide_keep_tail_cols = 6
+sql_wide_keep_text_cols = 4
+sql_expr_depth_limit = 100
+sql_wkt_sniff_rows = 50
+sql_history_tight_min_tokens = 200
+sql_history_tight_divisor = 3
+sql_empty_hint_max_tables = 2
+sql_empty_hint_max_cols = 3
+sql_empty_hint_max_vals = 8
+sql_empty_hint_max_chars = 40
+sql_link_max_cands = 200
+sql_link_max_tables = 6
+sql_link_max_cols = 4
+sql_link_max_val_chars = 60
+sql_link_max_vm_steps = 50000000
+sql_execute_max_vm_steps = 100000000
+sql_join_min_shared = 6
+sql_join_min_overlap = 0.3
+sql_rank_idf_smooth = 0.25
+sql_rank_bm25_k1 = 0.6
+sql_rank_bm25_b = 0.85
+sql_rank_head_weight = 3.0
+sql_rank_col_weight = 0.5
+sql_rank_val_weight = 0.5
+sql_rank_companion_weight = 0.5
+sql_rank_hit_weight = 1.0
+sql_rank_twin_diff_weight = 1.5
+sql_twin_col_jaccard = 0.8
+sql_twin_tie_margin = 0.05
+sql_twin_max_tied = 3
+sql_companion_max_tokens = 600
+sql_companion_max_excerpts = 4
+sql_companion_excerpt_chars = 350
+sql_value_match_scan_max_cols = 40
+sql_value_match_max_values = 64
+sql_value_match_max_val_chars = 80
+sql_value_match_max_cols = 6
+sql_value_match_max_samples = 6
+sql_rank_extra_weight = 0.5
+sql_rank_meta_penalty = 0.5
+sql_schema_full_budget_share = 0.65
+sql_value_linking = true
+sql_distinct_sample_rows = 5000
+sql_compact_max_cols = 12
+sql_compact_title_chars = 90
+sql_error_max_cols = 60
+sql_manifest_cell_max_chars = 2000
+sql_index_min_rows = 2000
+sql_index_max_cols = 6
+sql_index_large_rows = 250000
+sql_index_large_max_cols = 3
+sql_gtfs_max_span_days = 3660
+sql_key_exact_names = ["id"]
+sql_key_suffixes = ["_id", "_code", "_key", "_no", "_num", "_ref", "_sec"]
+sql_key_prefixes = ["id_", "num_", "cod_"]
+sql_ifc_max_entities = 200000
+sql_ifc_max_properties = 500000
+sql_ifc_max_quantities = 500000
+sql_ifc_max_relations = 500000
+# Round 016: toggle Round 009 multi-part decomposition, budget split, and Context conventions (false = 008b behavior).
+sql_multipart = true
+sql_multipart_max_parts = 4
+sql_multipart_min_calls_per_part = 1
+sql_multipart_max_calls_per_part = 3
+sql_multipart_synthesis_calls = 1
+# Round 016: toggle Round 010 document passages, verified document citations, and conventions (false = pre-010).
+sql_doc_passages = true
+sql_doc_max_passages = 6
+sql_doc_max_passages_per_source = 3
+sql_doc_passage_max_chars = 600
+sql_doc_max_tokens = 1200
+sql_doc_max_source_bytes = 67108864
+sql_doc_max_text_chars = 500000
+# Round 019 (decision of 25.11.2026): HTML tables, GTFS trips view, conservative PDF tables, and bare yes/no guard.
+sql_html_tables = true
+sql_gtfs_trips = true
+sql_pdf_tables = true
+# Off since round 019b (decision of 25.11.2026): it refused right answers; yes/no is handled by another change.
+pack_reject_bare_yes_no = false
+# Stage 1, only when the catalogues of a question would be cut: a listing of its sources and sheets within
+# select_listing_max_tokens (each sheet title cut to select_title_chars), from which the model picks at most
+# select_max_sheets, in a call that generates at most select_max_tokens.
+select_max_sheets = 3
+select_listing_max_tokens = 2500
+select_title_chars = 80
+select_max_tokens = 200
+# Stage 2: the plan call, and each revision call, generates at most plan_max_tokens without thinking; with plan_think
+# true it thinks and generates at most plan_think_max_tokens instead (measured in B4).
+plan_max_tokens = 1024
+plan_think = false
+# With plan_think true, the plan call and each revision call generate at most plan_think_max_tokens, thinking included
+# (#681, 20.11.2026).
+plan_think_max_tokens = 3072
+# A plan with errors, or one whose step gives a tool error, goes back to the model with the errors and their closest
+# labels (the revise prompt) at most this many times before the pack; 0 sends it to the pack at once (#681,
+# 20.11.2026).
+plan_revisions = 2
+# The calls and generated tokens the agent leaves for the pack when its plan cannot run.
+fallback_reserve_calls = 3
+fallback_reserve_tokens = 3072
+# The answer of an executed plan: a number with these decimals when the plan names none; at most this many items of
+# a list.
+answer_default_decimals = 2
+answer_max_list_items = 10
+# trace.jsonl next to the run log: the picks, the plan of each round, the codes of the rounds and the cited places of
+# each question the agent answers. For Train and dev runs only; a Test run with trace = true is refused (the owner's
+# decision of 20.11.2026).
+trace = false
+# Package A (25.11.2026), no model involved. With answer_check true a final answer that is surely wrong (empty, or
+# SQL text; a bare Yes or No is never a problem) is sent back to the model once per repair with the exact reason, at
+# most answer_check_repairs times (0 to 2) and never out of the calls and tokens kept for the fallback; still wrong
+# after them, the SQL route falls back to the pack and the pack gives unanswered_text. With answer_check_soft true a
+# repair is also asked when the answer breaks the Context or the question (more decimals than asked, no sign where a
+# sign is asked, a share outside 0 to 100 %, a count that is not a whole number, a year of the question given as the
+# value); after the repairs such an answer is kept, and kept too when its repair comes back worse (a hard problem or
+# no number). Numbers are only checked, never rewritten.
+answer_check = true
+answer_check_repairs = 1
+answer_check_soft = true
+# The dates of the question and its Context in exact form (ISO, YYYYMMDD and the weekday) in the SQL prompt.
+sql_date_notes = true
+# At most this many dates in the note (above 0); a line says how many more the text holds.
+sql_date_notes_max_lines = 12
+# The SQL route ranks the sources of a question by what the question names (a file name, the words of a name,
+# a publisher, a format); the first is listed first, and the tables of the two best get their ranking score raised by
+# sql_source_rank_boost (0.25 = a quarter more: enough to break near ties, not to overturn a clear table match).
+# Sources with no signal while another is named exactly are listed by name only, still in _manifest.
+sql_source_ranking = true
+sql_source_rank_boost = 0.25
+# Package E4 (29.11.2026), with sql_source_ranking: when the sources hold at least two GTFS feeds (a source with a
+# calendar or calendar_dates and another GTFS table) and exactly one of them covers every date the question and its
+# Context may mean (its calendar from the first start_date to the last end_date, plus the dates its calendar_dates
+# add with exception_type 1), that feed is listed first and the other feeds by name only. No date, no such feed or
+# more than one: the ranking above. A feed whose calendar cannot be read is not counted.
+sql_gtfs_feed_by_date = true
+# Package B (25.11.2026), no model involved; each part has its own switch, and with all of them false the SQL route is
+# that of package A.
+# A column whose every value is a date written day-first or month-first (one separator, a 4-digit year, an optional
+# time) in one unambiguous order (some first part above 12, or some second part above 12, never both) gets a column
+# <name>_iso with YYYY-MM-DD (and the time); the original column stays.
+sql_date_iso_columns = true
+# A line below the question in the SQL prompt with what the program read from it: dates written day-first or
+# month-first in ISO (in the order their parts show, else that of the source's dates, else that the Context states,
+# else both readings), numbers without thousands separators (both readings when it may be either), quoted text as
+# written, and a yes/no mark.
+question_values = true
+# A line "Expected answer: ..." below the question in the SQL prompt (integer count, percentage, decimal value with N
+# decimals, date, yes/no with the values that support it, text/name or list), read from the question's words; none
+# when its shape is unknown. The answer check reads it too: a count that is not a whole number is count_not_integer, a
+# percentage without any number but a year is type_mismatch (soft codes, with answer_check_soft); the yes/no line never
+# rejects an answer.
+expected_answer_type = true
+# A failing SQL query gets one repair without a model call, only when it is unambiguous: a source's file name used as
+# a table becomes its one table (with several, a hint lists them), Markdown fences or a stray trailing } are removed,
+# the one closing parenthesis it misses is added at the end, or an unknown column becomes the one column of the
+# queried tables at least sql_auto_repair_column_similarity alike (0 to 1). The repaired query runs and the model is
+# told what changed; when it fails too, the first error stays. Counted as sql_auto_repairs.
+sql_auto_repair = true
+sql_auto_repair_column_similarity = 0.85
+# When no column is that alike, an unknown column with a year or quarter becomes the one column of the queried
+# tables with exactly its years, quarters and other numbers (Q1_2023, 2023 quarter 1 and c_2023_q1 are alike; case and
+# the separators _, space and - aside) and exactly its words in any order; the prefix c of a name that starts with a
+# digit, q and quarter count as no words. A name of only digits is never replaced (package E2 and its review 1,
+# 29.11.2026).
+sql_auto_repair_wide_columns = true
+# Without one such column, the error tells the model the exact names of at most this many columns with all the
+# name's years and quarters (or, when none has them, with any year or quarter); 0 gives no such hint.
+sql_auto_repair_wide_hint_max_columns = 10
+# Package E1 (29.11.2026): when one SELECT returns no row and its WHERE is only conditions joined by AND (no OR at the
+# top level, no subquery), each condition is tried alone over the same FROM, read only and within
+# sql_execute_max_vm_steps for all of it. A condition `column = 'text'` (or IN with one value) on a TEXT column that
+# matches no row gets the one stored value equal to it without case, outer or repeated spaces and Latin marks; the
+# query with it runs, and when it returns rows the model sees them with NOTE (empty_fix), counted as sql_empty_fixes.
+# Otherwise the result names the conditions that alone match no row, with up to sql_empty_diagnose_max_values stored
+# values closest to each (cut at sql_empty_hint_max_chars). False keeps the stored-values hint alone.
+sql_empty_diagnose = true
+sql_empty_diagnose_max_values = 5
+# A column with more distinct stored values than this gets no replacement, only the hint (review 2, 29.11.2026): the
+# search for the one equal value reads the column only up to this many values.
+sql_empty_diagnose_max_distinct = 20000
+# When the question asks for a share or percentage and a SQL result of one row is exactly 100 (or exactly 1 in a
+# share, ratio or percent column), the result tells the model that the condition goes only in the numerator.
+share_hundred_hint = true
+# A result of 100 counts only in a column whose name holds one of these words, or from a query that divides; 1 counts
+# only in such a column (review 1, 25.11.2026).
+share_hundred_column_words = ["pct", "percent", "share", "ratio", "proportion"]
+# With answer_check and answer_check_soft: when SQL returned rows, a final answer whose main number is in no SQL result
+# (not as given, not rounded to the decimals shown, not a ratio times 100) and not in the question or its Context gets
+# the soft code number_not_from_sql, and its repair asks to compute the number in SQL and quote it.
+answer_check_number_from_sql = true
+# With answer_check and answer_check_soft: when SQL returned rows, a final answer that gives up (one of
+# answer_check_give_up_phrases as whole words, in any case, and no number of its own besides years and numbers of the
+# question) gets the soft code gave_up_with_rows, and its repair says how many rows SQL returned. An answer backed by
+# verified document citations gets neither this code nor number_not_from_sql.
+answer_check_gave_up_with_rows = true
+answer_check_give_up_phrases = ["cannot", "can't", "could not", "couldn't", "unable to", "no data", "not available",
+                                "not possible", "no information", "insufficient", "does not contain", "do not contain",
+                                "not found", "not enough data", "not enough information"]
+# Owner, 25.11.2026 (two variants to measure): with answer_check_question_types false, the checks guessed from the
+# question text never send an answer back: type_mismatch, and count_not_integer from the question's "how many" or
+# "number of" or the expected type. The "Expected answer" and "Values in the question" lines stay as hints. The checks
+# of the data stay: empty answer, SQL text, decimals against the Context, a share outside 0 to 100 %, a year given as
+# the value, number_not_from_sql and gave_up_with_rows.
+answer_check_question_types = true
+# Package B2 (27.11.2026), no model involved; each part has its own switch, and with both false the SQL route and the
+# pack are those of package B.
+# With expected_answer_type and expected_answer_parts true, a question of more parts gets every type it asks for in
+# order on its "Expected answer" line: "integer count; percentage with 2 decimals". A part starts only at a word of
+# expected_answer_part_words (whole words, in any case) after "and", ";", a stop or a comma; after a bare comma never
+# at "which", "who", "whose", "when" or "where", which start a relative clause. A request ("Give the permit count",
+# "Report the percentage") never starts a part, nor by default does an auxiliary ("is", "does"), so a yes/no clause
+# after the question stays in its part; an auxiliary added to the setting starts a part (decisions of 27.11.2026). A
+# first piece of no known shape with no question word at all ("In Centar, how many ...") is no part, and the parts
+# after it stay; one with a question word anywhere inside ("In which ...") keeps the type of the whole question
+# (decisions of 27.11.2026), a relative "where", "when", "which" or "whose" included ("For the parks where benches
+# were installed, how many ..."): a known limit kept on purpose, the safe direction, never a false part (decision of
+# 2026-11-27). A part of no known shape is left out; the checks read the type of the whole question, as with false.
+# False: one type, as before.
+expected_answer_parts = true
+expected_answer_part_words = ["what", "which", "who", "whose", "when", "where", "how many", "how much", "by how much",
+                              "to what extent"]
+# With answer_check and answer_check_soft, on the SQL route and in the pack: a question that asks for a share (one of
+# answer_check_share_words as whole words, in any case) and is no yes/no question, nor one of a change, a target or
+# the like (one of answer_check_share_unbounded_words), gets the soft code share_whole_or_none when every percentage
+# of its answer, but those the question and its Context give, is exactly 100 % or 0 %; one percentage of any other
+# value leaves it unmarked, and the share word of the answer is not read (decision of 27.11.2026). An answer with no
+# such percentage gets it when a bare 0, 0.0 or 1.0 is the first number after a share word in the same sentence (a
+# bare 1 is none); a decimal point or a decimal comma. Its repair says the condition may be in both the numerator and
+# the denominator, or the division integer. The answer is only marked, never changed; a repair that gives 100 % again
+# is the answer. The multi-part answer of the SQL route gets no share check.
+answer_check_share_extreme = true
+# A share word takes no endings ("shared" is none), so the plural is a word of its own.
+answer_check_share_words = ["share", "shares", "percentage", "proportion", "percent of", "per cent of"]
+# A word here may end in -s, -es, -ed or -ing too ("increased", "rising"); irregular forms are words of their own.
+# "point" alone is no such word: "the share of the points" is a share of a whole.
+answer_check_share_unbounded_words = ["change", "difference", "differ", "growth", "increase", "decrease", "rise",
+                                      "fall", "target", "budget", "percentage point", "percentage points",
+                                      "percentage-point", "percentage-points", "grow", "grew", "rose", "fell"]
+# Package E3 (29.11.2026), no model involved: when a share question (the words of share_hundred_hint) gets a one-row
+# result of exactly 100 or 0 (or 1 in a share, ratio or percent column, as share_hundred_hint reads them) from a SELECT
+# over one table with a WHERE of conditions joined by AND, and its share is a count of rows over a bare COUNT(*) with
+# only plain columns or literals beside it in the select list (reviews 3 and 4), the program counts the numerator and
+# the denominator in three exact forms only (the narrowing approved on 29.11.2026): one WHERE condition and no
+# condition in the numerator (the denominator is the whole table); a CASE or FILTER condition of the numerator that
+# WHERE holds (the denominator is WHERE without it); an integer division that gives exactly 0, multiplied by 100 or by
+# nothing, never inside the parentheses of the denominator (the model's own counts in real arithmetic). Every other
+# form gives no fact. When the denominator is larger, the result tells the model "NOTE (share_fix): numerator N of M
+# rows; share = X %" with answer_default_decimals decimals; the run log counts sql_share_fixes. The answer is the
+# model's; false: as before.
+sql_share_denominator_fix = true
+# Package D1 (25.11.2026): with sql_understand true, the SQL route first asks the model, without thinking, to read the
+# question into a JSON of analytical roles (prompts understand_system.txt and understand.txt, with the date notes and
+# the Context's conventions), in at most understand_max_tokens generated tokens per call and understand_max_attempts
+# calls (1 to 3); a reply cut at its limit or not that JSON is asked again. Every call counts in the question's 15
+# calls and 12,000 tokens and is sent only outside the fallback's reserve. When every attempt fails the route goes on
+# as without it. False by default until the measurement on the development set.
+sql_understand = false
+understand_max_tokens = 600
+understand_max_attempts = 3
+# The lexicon of the phase (its phrases of ops, comparators, periods and units, and the words that bind a phrase to the
+# schema): a file, or empty for the package's lexicon.toml. Read and checked when the phase can run, and counted by
+# its SHA256 in the run's hashes.
+understand_lexicon = ""
+# Package D1-P (27.11.2026): subphased Phase-1 question understanding ("off" | "single" | "subphases").
+understand_mode = "single"
+understand_subphase_max_calls = 5
+understand_subphase_max_tokens = 1200
+understand_subphase_retries = 1
+understand_p3_max_tokens = 220
+understand_p4_max_tokens = 380
+understand_p5_max_tokens = 240
+understand_p3_max_parts = 6
+understand_quote_max_chars = 80
+understand_sub_early_call_limit = 2
+understand_sub_max_tables = 4
+understand_sub_max_cols = 16
+understand_max_decimals = 6
+understand_fallback = "monolithic_if_early"
+# Phases 2 and 3 (experiment of 29.11.2026), only with sql_understand on and understand_mode "single": before the
+# understanding call the program splits the question into the parts its answer must state (one part for each element:
+# an entity named, a value, a yes or no) with the answer type of each, and proposes the op of each part from the
+# lexicon's phrases. Only when a split or an op is not certain does the model choose among the program's candidates
+# (prompts understand_parts_*), by letter or "none", in one call and at most program_parts_attempts - 1 retries per
+# phase, without thinking and within program_parts_max_tokens; a call that does not fit the question's budget skips
+# the phase. The understanding call gets the parts and must fill them; a reply with other parts keeps the program's
+# parts, types and ops. False: as before.
+sql_program_parts = false
+# The generated tokens of one choice call: at least the model's min_call_tokens, or no call is ever sent.
+program_parts_max_tokens = 160
+program_parts_attempts = 2
+# At most this many candidate splits (1 to 3), the most certain first.
+program_parts_max_candidates = 3
+# A request that starts a part after a stop, ";" or "and" ("Give the area").
+program_parts_requests = ["give", "state", "report", "provide", "include", "list", "name", "show", "identify"]
+# A request for one named entity ("Name the district with ...").
+program_parts_name_requests = ["name", "identify"]
+# Words of a part that refers to the entities of earlier parts ("and what are their shares?", "and its value").
+program_parts_references = ["its", "their", "it", "they", "them", "both", "each", "these", "those", "the respective",
+                            "the corresponding"]
+# A possessive that starts a part after "and" ("Name the bridge with the longest span and its length").
+program_parts_possessives = ["its", "their", "the respective", "the corresponding"]
+# Words that make such a reference plural: one value for each earlier entity.
+program_parts_plural = ["their", "they", "them", "both", "each", "these", "those", "are", "were"]
+# Words of a percentage, and their plurals, as whole words ("shared" is none).
+program_parts_percent_words = ["percentage", "percent", "per cent", "share", "proportion", "%"]
+# A condition before a request or a question after a stop ("If yes, name the bridge.").
+program_parts_conditions = ["if yes", "if so", "if not", "if no", "if any", "otherwise"]
+# Words after a superlative that ask which, not for a value ("the most common species").
+program_parts_mode_words = ["common", "frequent", "popular", "usual", "typical", "prevalent"]
+# A determiner after "and" may start one more element ("the name and the area"): never a certain part of its own.
+program_parts_determiners = ["the", "its", "their", "a", "an"]
+# A word that gives each joined item its own value ("the areas of A and B, respectively"): never certain.
+program_parts_respectively = ["respectively"]
+# Words of a minimum the program's parts read besides the lexicon's MIN phrases ("the one with the fewest"). Here and
+# not in the lexicon, whose phrases the understanding call shows: with the switch off its prompt stays as it was.
+program_parts_min_words = ["fewest"]
+# Where a part starts besides the question words (decision of 30.11.2026): "and" and one of these prepositions before a
+# question word ("and for how many", "and by what", "and on which"); "how" and a measure adjective, a question for a
+# value ("how deep"), a question word of its own; and a comma before an inverted question: a word of
+# program_parts_comma_do and "do", "does" or "did" (", when did ..."), a word of program_parts_comma_noun, a word and
+# an auxiliary (", which park is ..."). A relative clause (", in which ...", ", which is ...") is no part.
+program_parts_and_prepositions = ["for", "in", "on", "with", "by", "at", "to", "of", "from", "during"]
+program_parts_measure_questions = ["how high", "how large", "how long", "how far", "how old", "how deep", "how wide",
+                                   "how tall", "how big", "how often", "how fast"]
+program_parts_comma_do = ["when", "where"]
+program_parts_comma_noun = ["which"]
+# A value asked in these is a decimal, never a percentage ("the change in percentage points").
+program_parts_points_words = ["percentage point", "percentage points", "percentage-point", "percentage-points"]
+# "both" gives two values; "each" after a yes/no question that compares two things (a word of
+# program_parts_comparison_words) gives two values too (decision of 30.11.2026).
+program_parts_both_words = ["both"]
+program_parts_each_words = ["each"]
+program_parts_comparison_words = ["than", "compared with", "compared to", "versus", "vs"]
+# Words of a rounding instruction's scope that name no magnitude ("Report energy in kWh to two decimals": only "energy"
+# and "kWh" do); the decimals of a part are those of the instruction whose scope shares a word with it, a percentage
+# the decimals of an instruction about percentages (decision of 30.11.2026).
+program_parts_scope_stop_words = ["a", "an", "the", "and", "or", "of", "in", "to", "as", "at", "by", "for", "from",
+                                  "with", "on", "is", "are", "be", "it", "its", "them", "they", "their", "that", "this",
+                                  "these", "those", "each", "all", "every", "both", "report", "give", "compute",
+                                  "keep", "round", "rounded", "unrounded", "half", "up", "show", "state", "use", "only",
+                                  "unless", "question", "says", "otherwise", "value", "values", "result", "results",
+                                  "answer", "answers", "number", "numbers", "decimal", "decimals", "place", "places",
+                                  "whole", "sign", "total", "totals"]
+# Verbs of a request or an instruction anywhere in a sentence: a sentence that has one (or a question word) is no
+# statement, so it gives parts (review 1 of 30.11.2026). They start no part by themselves.
+program_parts_imperatives = ["compute", "calculate", "find", "determine", "tell", "count", "sum", "estimate", "compare",
+                             "rank", "give", "state", "report", "provide", "include", "list", "name", "show",
+                             "identify", "return", "output", "write", "select", "get", "work out"]
+# "which X ... most" and "what X ... most" ask for the entity (program_parts_entity_words); a word of
+# program_parts_value_entity_words followed by an auxiliary of program_parts_do_words ("What area does the largest park
+# cover?") asks for a value. program_parts_amount_words ("how many") are never an entity question. The do words also
+# make an inverted question after a comma.
+program_parts_entity_words = ["which", "what"]
+program_parts_value_entity_words = ["what"]
+program_parts_amount_words = ["how many", "how much"]
+program_parts_do_words = ["do", "does", "did"]
+# The words of the checks that read a question or its Context (decision of 30.11.2026; read once from these package
+# defaults, a local file does not change them): a word after "thousands" that makes it a format, not a scale; the
+# units of time that "how many <unit> have/has/was/were/are" counts; the verbs of that; the number words, the words of
+# a decimals instruction, and "whole <unit>" (zero decimals of that unit; "the whole city" is none) with its units.
+check_format_words = ["separator", "separators"]
+check_time_units = ["second", "minute", "hour", "day", "week", "month", "year"]
+check_state_verbs = ["have", "has", "was", "were", "are"]
+check_count_words = ["zero", "one", "two", "three", "four", "five", "six"]
+check_decimal_words = ["decimal", "decimals", "decimal place", "decimal places"]
+check_whole_words = ["whole"]
+check_whole_units = ["square metres", "square metre", "square meters", "square meter", "square kilometres",
+                     "square kilometers", "hectares", "hectare", "metres", "meters", "kilometres", "kilometers",
+                     "tonnes", "kilograms", "litres", "liters", "minutes", "hours", "seconds", "days", "weeks",
+                     "months", "years", "euros", "dollars", "denars", "people", "percent"]
+check_to_words = ["to", "at"]
+# The program's periods (the owner's design of 29.11.2026; exp/p4): with the understanding phase, the program reads
+# every time expression of the question (with the Context's conventions: day or month first, a fiscal year, a reference
+# year) into readings with inclusive dates, by the words of [question_periods] of the lexicon, gives each part of the
+# reading the expressions of its part of the question, and puts one sure reading in place of the model's period. When
+# a part has several readings, or one the model's period contradicts, one call without thinking picks among them by
+# letter, in at most program_periods_max_tokens generated tokens, asked again once at most (program_periods_attempts
+# calls, 1 or 2) within the question's 15 calls and 12,000 tokens and outside the fallback's reserve. Without a pick
+# the model's period stays. False: as before, without a call.
+sql_program_periods = false
+program_periods_max_tokens = 128
+program_periods_attempts = 2
+# The plausible years of a time expression of the question: a number outside them is never a year ("for 1000
+# residents", "an area of 2500 m2"). The first may not be after the last.
+program_periods_min_year = 1900
+program_periods_max_year = 2100
+# Package C (25.11.2026): long-table notes and wide views, deterministic SQLite spatial functions, and GTFS indexes.
+# Detect tables where years/periods or measure/quantity names are stored as rows and emit a schema query note.
+sql_long_tables = true
+# Create an automatic lossless {table}_wide TEMP VIEW with one column per key value when its map fits the schema budget.
+sql_long_table_views = true
+# Maximum base-table row count eligible for an automatic {table}_wide view (0 disables view creation).
+sql_long_view_max_rows = 2000
+# Maximum number of distinct key values in a long EAV table or pivoted into a {table}_wide view (1 to 64).
+sql_long_max_keys = 16
+# Maximum total columns (entity columns + pivoted value columns) allowed in a {table}_wide view (0 to 256).
+sql_long_max_wide_cols = 48
+# Maximum table column count scanned as a candidate EAV long table (0 to 256).
+sql_long_max_eav_cols = 24
+# Maximum candidate entity columns evaluated per table during long-table detection (1 to 64).
+sql_long_max_ent_cands = 12
+# Minimum ratio of valid rows to distinct entities required for year-in-row panel tables (0 or more).
+sql_long_year_min_ratio = 1.5
+# Minimum share of valid rows with distinct (entity, year) combinations for year-in-row tables (0 to 1).
+sql_long_year_min_distinct = 0.85
+# Minimum ratio of valid rows to distinct entities required for EAV measure/quantity tables (0 or more).
+sql_long_eav_min_ratio = 1.8
+# Minimum share of valid rows with distinct (entity, key) combinations for EAV tables (0 to 1).
+sql_long_eav_min_distinct = 0.9
+# Minimum average distinct keys per entity required in multi-entity EAV detection (0 or more).
+sql_long_eav_min_avg_keys = 2.0
+# Minimum (entity, key) matrix fill fraction required in multi-entity EAV detection (2/3 by default; 0 to 1).
+sql_long_eav_min_grid_fill = 0.6666666666666666
+# Minimum share of entities and keys appearing at least twice in multi-entity EAV detection (0 to 1).
+sql_long_eav_min_repeat_share = 0.5
+# Materialize OGC EWKT/WKT geometry columns and register deterministic ST_* spatial functions in SQLite.
+sql_spatial_functions = true
+# Maximum segment/vertex operation product (n1 * n2) allowed per pairwise ST_* call before returning NULL (1 to 5000000).
+sql_spatial_max_seg_ops = 100000
+# Maximum total cached geometry vertices retained in a single SQL session's spatial cache (0 disables caching; at most 10000000).
+sql_spatial_cache_max_vertices = 200000
+# Maximum arc-pair product (n1 * n2) using 3-point midpoint sampling in wide-span geodesic distance (0 or more; at most 1000000).
+sql_spatial_geodesic_fine_pairs = 2500
+# Coordinate magnitude above which a bare CRS-less geometry is treated as projected metres against bare lon/lat (0 or more).
+sql_spatial_bare_proj_min_coord = 1000.0
+# Create non-partial B-tree indexes on GTFS join keys (trip_id, stop_id, service_id, route_id) without ANALYZE.
+sql_gtfs_indexes = true
+# Package D3 (decisions of 26.11.2026 & 27.11.2026): deterministic pre-SQL data-shape notes and structured facts for D4
+# (false by default until end-to-end benchmark confirms net benefit).
+sql_shape_notes = false
+# Maximum characters in the rendered Data shape block (0 disables text rendering; at most 8000).
+sql_shape_notes_max_chars = 1400
+# Maximum bullet lines in the rendered Data shape block (1 to 64).
+sql_shape_notes_max_lines = 16
+# Maximum token budget for the rendered Data shape block before clamping to remaining context room (0 to 2000).
+sql_shape_notes_max_tokens = 400
+# Maximum rows sampled per table when inspecting values for data-shape facts (1 to 20000).
+sql_shape_notes_sample_rows = 2000
+# Maximum active tables inspected per question for data-shape facts (1 to 24).
+sql_shape_notes_max_tables = 6
+# Maximum distinct values treated as a small code domain on a categorical column (2 to 32).
+sql_shape_notes_max_code_values = 12
+# Relative arithmetic tolerance when verifying whether a summary row/column equals the sum of parts (0 to 1).
+sql_shape_notes_total_tol = 0.01
+# Maximum SQLite VM steps allowed per internal read-only shape inspection query (1000 to 250000000).
+sql_shape_notes_vm_steps = 100000000
+# Maximum cumulative SQLite VM steps across all shape-inspection queries per question (1000 to 1000000000).
+sql_shape_notes_total_vm_steps = 250000000
+# Maximum total read-only SQL queries executed per question during data-shape inspection (1 to 500).
+sql_shape_notes_max_queries = 64
+# Maximum rows scanned by bounded fallback/disambiguation probes on large tables (100 to 500000).
+sql_shape_notes_probe_rows = 25000
+# Maximum rows per group eligible for arithmetic summary-row verification (3 to 5000).
+sql_shape_notes_total_max_group_rows = 200
+# Minimum share of non-empty rows or groups matching arithmetic total equality (0 to 1).
+sql_shape_notes_total_col_min_share = 0.95
+# Minimum share of clean numeric cells in a TEXT column to report missing-value markers (0 to 1).
+sql_shape_notes_text_num_min_share = 0.70
+# Minimum combined share of numeric and missing-marker cells in a numeric TEXT column (0 to 1).
+sql_shape_notes_text_clean_min_share = 0.95
+# Minimum populated start-date share and NULL end-date share for active-record notes (0 to 1).
+sql_shape_notes_active_null_min_share = 0.80
+# Maximum distinct-value ratio (distinct / row_count) for a many-to-one parent key (0 to 1).
+sql_shape_notes_m2o_max_distinct_share = 0.80
+# Audit notes of the tables (family F02 as a help of the SQL agent, 1.12.2026): short plain sentences about the date
+# grid, the agreement of the tables, the identities and the indexes, next to the Data shape notes (false: none).
+sql_audit_notes = false
+# Maximum characters of the Audit notes block, cut at a line boundary.
+sql_audit_notes_max_chars = 600
+# Maximum rows read for the audit, all active tables together (a table that would pass it gets no notes).
+sql_audit_notes_max_rows = 30000
+# Maximum seconds of the audit per call: past it the notes built so far are kept and audit_notes_timeout is counted.
+sql_audit_notes_max_seconds = 3.0
+# Package D4 (decision of 27.11.2026): deterministic SQL plan compilation and execution over D1 + verified D3 facts
+# (requires sql_understand = true; false by default until end-to-end benchmark confirms net benefit).
+sql_plan_execute = false
+# When true, synthesize the final sentence in one non-thinking answer_only call after a verified D4 plan execution.
+sql_plan_answer_only = true
+# Maximum number of Understanding parts eligible for deterministic D4 SQL compilation (1 to 16).
+sql_plan_max_parts = 6
+# Phases 5 and 6 (the owner's design of 29.11.2026): with sql_choose_links true, right after the D1 reading and its
+# correction the program offers real candidates from the data and the model only chooses among them by letter, without
+# thinking (prompts choose_table*.txt and choose_columns*.txt). Phase 5, one call for all parts: per part the
+# choose_links_top_tables tables and views ranked for the part's words, each with its file, title and up to
+# choose_links_table_cols columns, shown in an order shuffled with the question ID as seed. Phase 6, one call for the
+# parts with a table: up to choose_links_max_columns columns for the measure, the entity and each filter (with
+# choose_links_samples sample values), and up to choose_links_max_values values of the data for a text filter. The
+# program keeps a choice only when the table, column or value exists. A reply that cannot be used is asked again for
+# the parts left: choose_links_attempts calls per phase (1 to 2) and choose_links_jokers more for the question (0 to
+# 1), each within choose_links_p5_max_tokens or choose_links_p6_max_tokens and outside the fallback's reserve. A view
+# is sampled on its first choose_links_view_rows rows, read with one row more to know whether that is the whole view;
+# a view's column the model chose without a value is "no such value" (UNKNOWN) only when the whole view was read and
+# no cell has anything in common with the value, else "not among the sampled values". False: Build 2 unchanged.
+sql_choose_links = false
+choose_links_top_tables = 5
+choose_links_table_cols = 8
+choose_links_max_columns = 5
+choose_links_max_values = 5
+choose_links_samples = 3
+choose_links_p5_max_tokens = 200
+choose_links_p6_max_tokens = 500
+choose_links_attempts = 2
+choose_links_jokers = 1
+choose_links_view_rows = 200
+# Review 2 (29.11.2026): a choice of phase 6 is kept only when it agrees with the role's words (sql/agreement.py): the
+# words win when they name one column; the choice settles words naming none or several and shares a word stem with
+# them. With choose_links_allow_unshared true, a choice sharing no word with words that name no column is kept too
+# (the owner's decision of 29.11.2026, "stay safe": false, to be measured later). A period's column agrees also when
+# the filter's words are only date words: these, with the lexicon's date words.
+choose_links_allow_unshared = false
+choose_links_date_words = ["date", "year", "when", "day", "month", "time"]
+
+# The families of facts (experiment, 30.11.2026): for a question over files of a family (GTFS feeds, ...) the program
+# computes labelled facts about what the question and its Context mention and the model only reads the sheet and
+# writes the answer: one required call (the answer) and at most family_max_calls - 1 - format_retries optional calls
+# before it, which the family asks itself (a family with a menu of kinds: see skeleton v2 below). At most
+# family_max_calls calls (1 to 7), each within the question's budget
+# and outside the fallback's reserve. When the family cannot answer (not recognised, an empty sheet, an unusable reply,
+# no budget) the question goes the SQL route as before with what is left. A family answers only with its flag on, and
+# with every flag off nothing of this runs and the run hash does not hold any family_ setting or setting of a family.
+family_gtfs = false
+# The family of period series (spreadsheets of period labels against numeric columns, 1.12.2026); off by default.
+family_series = false
+# Family K02 (1.12.2026): point registers of trees (GeoJSON, GML, GeoPackage layers with an XSD); see trees/.
+family_trees = false
+# The family of geographic building-register extracts (JSON/GeoJSON); its own words are in georeg/words.toml, not here.
+family_georeg = false
+# The snapshots family (record snapshots by year, wide year tables, GeoJSON counts); false: the old way.
+family_snapshots = false
+# Family K03 (1.12.2026): GeoJSON FeatureCollections with a CKAN catalogue record; see geocat/.
+family_geocat = false
+family_tables = false
+# A recognized family may write its own answer with program_answer(sheet): no model call for it. Off by default; off, it
+# is not part of the run hash. With family_value_guard, the two ways the program takes part in the answer
+# (families/provider.py, "Who writes the answer").
+family_program_answer = false
+family_max_calls = 7
+family_answer_max_tokens = 700
+# Thinking in the answer call (an optional call never thinks).
+family_think = false
+# The characters of the sheet and of the guide in the prompt, and the rows one fact may cite.
+family_sheet_max_chars = 6000
+family_guide_max_chars = 4000
+family_refs_per_fact = 3
+# A label of a fact (F10) written in the text of the answer becomes "name: value" of that fact when this short, else it
+# is taken out; the labels belong to the list of facts only.
+family_label_inline_chars = 60
+
+# Skeleton v2 (30.11.2026), for a family whose facts have a menu of kinds: the program splits the Question into parts (at
+# most family_parts_max, each a sentence that ends with "?", a sentence without one is glued to its neighbour), one
+# call chooses at most family_kinds_per_part kinds of facts per part, the family computes at most family_part_facts
+# facts per part, and one short call per part (at most family_part_max_tokens) writes its answer. The calls of the
+# whole question, repairs included, stay within family_max_calls: the choice of the kinds (at most
+# family_kinds_max_tokens), a call of the family and a call for each part. A part without a usable choice takes the kinds
+# whose description shares most words with it (family_stop_words are not counted). A "." after one of
+# family_abbreviations, after one letter or inside a word of letters is not the end of a sentence. When a part has no fact
+# but the guide is not enough, the model gets family_no_facts_note with it.
+family_parts_max = 4
+family_kinds_per_part = 3
+family_part_facts = 5
+family_part_max_tokens = 300
+family_kinds_max_tokens = 150
+family_stop_words = ["a", "an", "the", "of", "in", "on", "at", "to", "for", "from", "by", "with", "and", "or", "is",
+                     "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those", "what",
+                     "which", "who", "whom", "how", "when", "where", "why", "do", "does", "did", "give", "tell",
+                     "list", "there", "than", "as", "per", "each", "any", "all", "me", "us", "can", "could",
+                     "would", "should", "will", "has", "have", "had", "not", "if", "then", "so", "into", "about"]
+family_abbreviations = ["no", "nos", "mr", "mrs", "ms", "dr", "prof", "st", "vs", "etc", "approx", "fig", "ca", "cf",
+                        "inc", "ltd", "co", "min", "max", "avg"]
+family_no_facts_note = "The program found no fact for this part: if the guide does not answer it, say that the files do not hold it."
+
+# Skeleton v2, the second round (30.11.2026). A family may name kinds the program is sure a part needs (from the
+# entities of the part): they come first, then the choice of the model, at most family_kinds_per_part + family_sure_extra
+# kinds in all; the choice call is made even when the sure kinds cover every part, unless family_kinds_call_when_sure is
+# false. A part with no fact tries at most family_empty_retry_kinds more kinds, ranked by words; when it still has none the
+# model is not asked: the part is answered by family_no_facts_answer, and a question whose parts have none falls back
+# (code no_facts). A part whose answer names no valid fact of its own gets as evidence the facts whose value is in its
+# answer, else its first family_evidence_fallback_facts facts.
+family_sure_extra = 2
+family_kinds_call_when_sure = true
+family_empty_retry_kinds = 4
+family_no_facts_answer = "The data files do not state this."
+family_evidence_fallback_facts = 2
+
+# The sheet of a part also holds at most family_guide_sentences sentences of the reading guide, each of a different
+# section, the ones that share most words with the part (family_stop_words are not counted), each cut at
+# family_guide_sentence_chars; a sentence is a line "G<n> Guide: ..." and can be named in "facts" for the evidence.
+family_guide_sentences = 2
+family_guide_sentence_chars = 300
+# Words of the guide and of a part are compared in a simple base form: lower case, a plural ("-ies" to "-y", "-es" after
+# s, x, z, ch or sh, else "-s") cut, and these irregular plurals ("plural:singular") put back to the singular. The
+# sentences of the guide end at ".", "!", "?", ";" or a line break; the best two of all sections are taken, the shorter
+# first among equals.
+# The facts of all the kinds of a part are collected up to family_part_pool, put in the order of the words they share with
+# the part (the base forms above, family_stop_words not counted; the order they came in settles a tie), and the first
+# family_part_facts of them go to the sheet.
+family_part_pool = 16
+# The guard of values (false: off, nothing changes): when the answer of a part lacks a key value (a number, an id, a
+# date, a time) of the first fact of a sure kind, the answer becomes the sentences of those facts, as written, with the
+# guide sentences the model named; no new call. See family_program_answer.
+family_value_guard = false
+# true: only the first fact of the sheet of the part (F1, after the ordering) is guarded, when it has key values; false:
+# the first fact of every sure kind. Only when family_value_guard is on.
+family_value_guard_top = true
+# Only in top mode (1.12.2026): "any": the first fact is lacking when the answer holds none of its key values (or no
+# digit); "all": it is lacking when the answer lacks at least one of its key values. A fact without keys never fires.
+# Only "all" is part of the run hash.
+family_value_guard_need = "any"
+# Who writes the answer of a family with a menu (1.12.2026, experiment): "model": the model writes each part; "program":
+# the program writes the answer from the first fact of each part, with no model call, when every part has one (else the
+# model way); "select" (2.12.2026): the model chooses the kinds of the parts as in "model" (one call), the program writes
+# from the first fact of those kinds (a part with none takes the program's own kinds; none at all: the model way). Only
+# "program" and "select" are part of the run hash.
+family_answer_mode = "model"
+# Only in "program" and "select" mode (1.12.2026): the names of the providers whose questions are answered by the program; a provider
+# not in the list goes the model way. Empty: every provider. Part of the run hash only when not empty. A name is the
+# provider's own ("gtfs": both its ways) or, for GTFS questions recognized through the multi-feed way only
+# (family_gtfs_multifeed), "gtfs_multifeed" (2.12.2026): then single-feed GTFS questions go the model way.
+family_answer_program_providers = []
+# Only in "select" mode (2.12.2026, experiment): true: per part the kinds the model chose come first, then the sure kinds of
+# the provider not already chosen (a reserve), cut as the path cuts; false: the sure kinds come first, as in the model way.
+# Part of the run hash only when true.
+family_select_model_first = false
+# Only in "program" and "select" mode (2.12.2026, experiment): a program-written answer longer than this many characters
+# is not used, the question goes the model way (0: off). Part of the run hash only when not 0.
+family_program_max_chars = 0
+# Only in "program" and "select" mode (2.12.2026, experiment): a program-written answer whose last word (the last run of
+# letters and digits; any other character after it, such as a full stop, bracket, quote, comma, colon or underscore, is
+# ignored; compared in lower case) is in this list is taken as cut and is not used, the question goes the model way
+# (empty: off). Suggested value: ["and", "or", "of", "to", "the", "an", "in", "on", "for", "with", "by", "from", "at",
+# "as"]; not "a", which would refuse a correct answer ending in a one-letter label such as "zone A". An answer without
+# a full stop is not cut by itself. Part of the run hash only when not empty.
+family_program_cut_words = []
+# Only in "program" and "select" mode (2.12.2026, experiment): true: the program writes an answer only when every part has
+# a sure kind of the provider (sure_kinds); a part without one sends the question the model way (counter
+# family_program_refused "no_sure_kind"), a part whose sure kinds give no fact is not retried into other kinds, and the
+# ranking by words is never the source of a program fact. Part of the run hash only when true.
+family_program_sure_only = false
+# "replace": the answer becomes the sentences of the facts that lack; "append": the answer of the model stays and the
+# sentence of the first fact follows it (a guide sentence the model named stays in its answer).
+family_value_guard_mode = "replace"
+# "value" (1.12.2026, experiment) appends only the lacking key values of the fact, in parentheses after the answer of the
+# part, e.g. "(12; 06:10)". Only "append"/"replace"/"value" are accepted.
+# true: the guard adds nothing (in any mode) for a fact whose lacking keys are all numbers when the answer of the model
+# already holds a number that is not written in the text of the part; the part is counted in family_guard_skipped.
+# Part of the run hash only when true.
+family_value_guard_skip_numbered = false
+family_irregular_plurals = ["indices:index", "vertices:vertex", "children:child", "people:person", "buses:bus"]
+# The short form of the part answers (1.12.2026, experiment): true: the note below is added to the notes of the part
+# prompt, and the answer of a part is cut to whole sentences before the value guard: the first sentence always, then
+# further sentences only while the whole stays within family_short_max_chars. Off, nothing changes; the three settings
+# are part of the run hash only when the flag is on.
+family_short_answer = false
+family_short_note = "Answer with the value asked for and at most one short sentence; do not list other facts."
+family_short_max_chars = 160
+# A yes/no part (1.12.2026, experiment): true: a part whose first word (lower case, after leading punctuation) is one of
+# family_yes_no_words gets family_yes_no_note in the notes of its prompt (after the short note); the program never writes
+# Yes or No itself. The parts noted are counted in family_yes_no_parts. Part of the run hash only when true.
+family_yes_no_first = false
+family_yes_no_words = ["is", "are", "was", "were", "do", "does", "did", "can", "could", "should", "would", "will", "has", "have", "had", "may", "might", "must", "shall"]
+family_yes_no_note = "This part asks yes or no: start the answer with Yes or No, then the value that shows it."
+
+# The record family (1.12.2026, experiment): a question whose files are JSON record tables (an array of flat
+# objects, or a datastore reply that holds one), metadata objects and text documents, and nothing else. A file over
+# family_records_max_bytes is not read; a text field with at most family_records_max_categories distinct values is a
+# field whose values a question may name; a document is read up to family_records_doc_max_chars; a part gets at most
+# family_records_doc_sentences sentences of the documents; a fact lists at most family_records_list_values values;
+# shares and means have family_records_decimals decimals. family_records_words are \"kind:word\", each a single general
+# word (or the symbol %), compared with a question in a simple base form (lower case, a plural \"-s\" cut) so that one
+# entry also matches its plural: the words that say what a part asks (count, percent, missing, distinct, duplicate, top,
+# fold, band, area, columns, coordinate_ask, date_ask, meta, compare, refer, prefix, space) and the words of field names
+# (coordinate, date, diameter). The kind of a part is decided by the entities it names and these words. The facts
+# are of 11 kinds: rule, fold (top: the value held by the largest number of records), cross, value, missing, distinct (duplicate: the
+# values that repeat), rows, bands (area: a circle in a named band), fields (meta: the dates of the metadata), profile
+# and docs; the word kinds in brackets only choose what a fact kind computes.
+family_records = false
+family_records_max_bytes = 67108864
+family_records_max_categories = 5000
+family_records_doc_max_chars = 40000
+family_records_doc_sentences = 2
+family_records_list_values = 8
+family_records_decimals = 2
+family_records_words = [
+    "count:many", "count:number", "count:count", "count:total",
+    "percent:percentage", "percent:percent", "percent:share", "percent:proportion", "percent:fraction", "percent:%",
+    "missing:null", "missing:missing", "missing:blank", "missing:empty", "missing:absent", "missing:without",
+    "missing:no",
+    "distinct:distinct", "distinct:unique", "distinct:different",
+    "duplicate:duplicate", "duplicate:duplicated", "duplicate:repeated", "duplicate:repeat", "duplicate:deduplication",
+    "duplicate:deduplicate",
+    "top:most", "top:largest", "top:highest", "top:top", "top:maximum",
+    "fold:case", "fold:normalisation", "fold:normalization", "fold:normalise", "fold:normalize", "fold:normalised",
+    "fold:normalized",
+    "band:edge", "band:bound", "band:lower", "band:upper",
+    "area:area", "area:circle", "area:circular",
+    "diameter:diameter", "diameter:dbh",
+    "columns:column", "columns:field",
+    "coordinate_ask:coordinate", "coordinate_ask:latitude", "coordinate_ask:longitude", "coordinate_ask:easting",
+    "coordinate_ask:northing",
+    "date_ask:date", "date_ask:dated", "date_ask:timestamp",
+    "meta:metadata", "meta:published", "meta:issued", "meta:modified", "meta:updated",
+    "compare:compare", "compare:compared", "compare:combine", "compare:combined", "compare:average",
+    "compare:averaged", "compare:same",
+    "refer:those", "refer:these", "refer:them", "refer:such",
+    "prefix:start", "prefix:starts", "prefix:starting", "prefix:begin", "prefix:begins", "prefix:beginning",
+    "space:space",
+    "coordinate:x", "coordinate:y", "coordinate:lat", "coordinate:lon", "coordinate:lng", "coordinate:latitude",
+    "coordinate:longitude", "coordinate:easting", "coordinate:northing", "coordinate:coordinate",
+    "coordinate:geometry", "coordinate:geom", "coordinate:wkt",
+    "date:date", "date:time", "date:timestamp", "date:datetime", "date:day", "date:year", "date:updated",
+    "date:modified", "date:created", "date:issued", "date:surveyed", "date:inspected", "date:observed"]
+# The words that may stand between a word of kind "prefix" and the prefix itself (none or one: \"starts WITH Alloy\").
+family_records_prefix_links = ["with"]
+# How a rule of a document is read (general reader): a sentence names a rule by one to five words right before one of
+# family_records_rule_words (\"The Priority filter ...\"), or after such a word that starts the sentence with \"of\" or
+# \"for\" (\"Filter for heavy load: ...\"). Its conditions are the fields of the tables named in the sentence, each
+# followed by an operator of family_records_rule_operators (\"op:phrase\"; the longest phrase right after the field wins;
+# op is eq, ne, in, lt, le, gt, ge or between) and its values: quoted strings (a list makes eq an in and ne a notin), a
+# number, or two numbers joined by \"and\" or \"to\" for between. A word of family_records_rule_negations at most two
+# words before the field turns the operator around (eq to ne, lt to ge, between to not between, ...).
+family_records_rule_words = ["rule", "screen", "filter", "criterion", "criteria"]
+family_records_rule_operators = [
+    "eq:exactly", "eq:equal to", "eq:equals", "eq:is", "eq:=", "eq:==", "in:in", "in:one of", "in:is one of",
+    "in:among", "ne:is not", "ne:not", "ne:other than", "ne:!=", "ne:≠", "lt:<", "lt:below", "lt:under",
+    "lt:less than", "le:<=", "le:≤", "le:at most", "gt:>", "gt:above", "gt:over", "gt:more than",
+    "gt:greater than", "ge:>=", "ge:≥", "ge:at least", "between:between", "ge:is at least", "le:is at most",
+    "lt:is below", "lt:is less than", "gt:is above", "gt:is more than", "gt:is greater than", "between:is between",
+    "notin:not in", "notin:is not one of"]
+family_records_rule_negations = ["excludes", "exclude", "excluding", "except", "removes", "remove", "without", "not"]
+# Limits and words of reading and of facts (defaults as before they were settings). A table is a table of flat objects
+# when the first family_records_flat_check_records records hold no object or array; a metadata text longer than
+# family_records_long_text_chars characters is cut into sentences of the documents; a document fact keeps
+# family_records_fact_value_chars characters of its sentence as its value; a part takes at most
+# family_records_top_fields fields for the value held by the largest number of records, family_records_band_fields banded
+# fields for the band facts and family_records_rule_followup_fields fields for the follow-up of a rule; a fact names at
+# most family_records_evidence_refs places of evidence when it lists several; a field is a date field when most of its
+# first family_records_date_sample_records values look like dates; the dates of a metadata object are looked for down
+# to family_records_meta_depth levels. A value of a field is named in a question when it has at least
+# family_records_min_value_chars characters, a code-like value when it has at least family_records_min_code_chars, and
+# the plural of a field name is read when the name is longer than family_records_min_stem_chars characters. The words
+# that follow a prefix verb are looked at in the next family_records_prefix_window_chars characters. The words that may
+# stand between a numeric field and its number are family_records_number_links.
+family_records_flat_check_records = 50
+family_records_long_text_chars = 60
+family_records_fact_value_chars = 60
+family_records_top_fields = 1
+family_records_band_fields = 2
+family_records_rule_followup_fields = 1
+family_records_evidence_refs = 3
+family_records_date_sample_records = 200
+family_records_meta_depth = 2
+family_records_min_value_chars = 2
+family_records_min_code_chars = 4
+family_records_min_stem_chars = 4
+family_records_prefix_window_chars = 40
+family_records_number_links = ["code", "value", "class", "of", "=", "equal to"]
+# Which sentences of the documents bear on a part (the docs kind). A sentence that names a file that is not one of the
+# question's files is left out. A sentence that names more than family_records_docs_list_fields field names of the
+# tables is a list of columns: its field names are no anchors and get no field weight. A sentence is given only when it
+# shares an anchor with the part: a field name the part names, a word of a value of its conditions, the name of one of
+# its tables, or a word of family_records_words ("asked"). Shared words score by their rarity in the documents, times
+# the weight of their anchor, "anchor:weight" in family_records_docs_anchor_weights (field, value, asked, table).
+family_records_docs_list_fields = 3
+family_records_docs_anchor_weights = ["field:2.0", "value:1.5", "asked:1.5", "table:1.0"]
+# The record family takes a question only when every part of it has a fact of a sure kind (a kind other than docs).
+# With this on, a part whose only facts are sentences of the documents also counts, provided another part of the same
+# question has a computed fact; a question is never taken on sentences of the documents alone. Off: every part needs a
+# computed fact.
+family_records_accept_guide_parts = true
+# A part is also covered only when its facts compute the quantity it asks for. The measures a part asks are read from its
+# sentences that are not yes/no sentences (a sentence whose first word is one of family_records_yes_no_words asks an
+# interpretation), by the words \"measure:word\" of family_records_measure_words (single words, simple base form). A
+# mean is computed by the band facts (lower and upper edges), a share by a fact that states a percentage, a range by
+# the area range of a band (or the minimum to maximum of a whole field), zero by a condition equal to 0, and the
+# remainder by the records that pass a rule. A part that asks a measure that no fact computes is not taken.
+family_records_yes_no_words = ["is", "are", "was", "were", "do", "does", "did", "can", "could", "should", "would", "will",
+                               "may", "might", "has", "have", "had"]
+family_records_measure_words = [
+    "mean:mean", "mean:average", "mean:averaged", "mean:median",
+    "share:percentage", "share:percent", "share:share", "share:proportion", "share:fraction", "share:%",
+    "range:range", "range:minimum", "range:min",
+    "zero:zero", "zero:nonzero",
+    "remainder:left", "remainder:remainder", "remainder:rest"]
+# Three more shapes that no kind computes, read from the same sentences: a numeric field followed by one of these symbols
+# and a number (\"Load>0\") when the part has no condition with that operator and value (measure compare_value); an
+# extreme (a word of kind top) followed within three tokens by a numeric field (extreme); and a missing word with two
+# fields of one table, computed only by a cross fact (joint_missing).
+family_records_compare_symbols = [">=", "<=", "!=", ">", "<", "=", "≥", "≤"]
+
+# The GTFS family: the optional call that reads what the program cannot (false: never made).
+gtfs_pick = true
+gtfs_pick_max_tokens = 200
+# Limits of reading a feed that is not in a zip package (a zip keeps the reader limits): bytes of one loose file (the
+# big files stop_times and shapes are read as streams, so this may be large), rows KEPT in memory of the small files,
+# and rows KEPT of stop_times (the rows of the trips and stops a question needs; over it those facts are left out).
+gtfs_max_file_bytes = 500000000
+gtfs_max_rows = 600000
+gtfs_max_stop_time_rows = 100000
+# Limits of the GTFS sheet: entities of each kind taken from the question, facts of one function, children of a
+# station, facts of the overview, and how many different dates of calendar_dates may be added to the dates asked (0: none).
+gtfs_max_entities = 8
+gtfs_fact_limit = 40
+# Service ids named in the general lists of a date (the crossed facts of routes and stops come first and are not cut).
+gtfs_date_list_limit = 6
+# A question that names nothing of the feed gets the rows of every table of at most this many rows.
+gtfs_small_table_rows = 12
+gtfs_child_limit = 12
+gtfs_overview_limit = 8
+gtfs_exception_dates_max = 3
+# A name of a stop shorter than this is never matched in the question.
+gtfs_min_name_chars = 3
+# An id of only digits is read from the question only after one of these words.
+gtfs_id_words = ["stop", "stops", "trip", "trips", "route", "routes", "line", "service", "services", "pathway",
+                 "pathways", "level", "levels", "station", "stations", "platform", "platforms", "entrance",
+                 "entrances", "exit", "node", "id", "ids", "between", "and", "from", "to", "at", "tram", "trams", "bus",
+                 "buses", "trolleybus", "metro", "subway", "train", "trains", "u-bahn", "s-bahn"]
+# The words of the kinds of location the question looks for (location_type of the GTFS reference: 2, 0, 4, 3, 1).
+gtfs_words_entrance = ["entrance", "entrances", "exit", "exits"]
+gtfs_words_platform = ["platform", "platforms"]
+gtfs_words_boarding_area = ["boarding area", "boarding areas"]
+gtfs_words_generic_node = ["generic node", "generic nodes"]
+gtfs_words_station = ["station", "stations"]
+# The units of a distance and of a time span in the question.
+gtfs_units_m = ["m", "metre", "metres", "meter", "meters"]
+gtfs_units_km = ["km", "kilometre", "kilometres", "kilometer", "kilometers"]
+gtfs_units_seconds = ["s", "sec", "secs", "second", "seconds"]
+gtfs_units_minutes = ["min", "mins", "minute", "minutes"]
+# A sentence with one of these words gives a buffer; with one of the depart words, the time in it is a time to be there.
+gtfs_buffer_words = ["buffer", "margin", "allow", "allowance"]
+gtfs_depart_words = ["depart", "departure", "leave", "arrive", "arrival", "catch", "be there", "be at", "latest"]
+# Words that make the question name a day without a date, and words that make the Context name a set of pathway modes.
+gtfs_named_day_words = ["holiday", "christmas", "new year", "easter", "thanksgiving", "labour day", "labor day"]
+gtfs_mode_words = ["stairs", "escalator", "elevator", "lift", "walkway", "travelator", "moving sidewalk", "fare gate",
+                   "exit gate", "pathway mode", "modes"]
+# A question that names nothing of the feed is of the feed only when its text refers to it: one of these words, the name
+# of the feed's package or of one of its files, or a field of the feed. With the Context naming another source of the
+# question instead, it goes to the other routes.
+gtfs_feed_words = ["gtfs"]
+# Words the menu of the GTFS family leaves out when it matches the words of a part with the names of the facts of a file.
+gtfs_menu_noise_words = ["the", "of", "in", "with", "and", "rows", "row", "distinct", "files", "file", "txt", "count", "empty",
+                         "are", "not", "feed", "how", "many", "what", "is", "a", "an", "to", "by", "for"]
+# Words by which the program is sure what kind of facts a part needs: a walk through the pathways, a distance in a straight
+# line, a transfer, a duration or a difference of times; and the words that say a comparison is "X against Y" (X minus Y).
+gtfs_path_words = ["walk", "walking", "path", "pathway", "how long", "travel time", "time to get", "fastest", "quickest"]
+gtfs_distance_words = ["distance", "straight line", "straight-line", "as the crow flies", "nearest", "closest", "how far"]
+gtfs_transfer_words = ["transfer", "transfers", "interchange", "connection", "on board", "stay on", "stay aboard",
+                       "in-seat", "seated", "gap", "between the arrival", "onward", "separate", "separates"]
+gtfs_duration_words = ["duration", "elapsed", "time between", "difference between", "how much time"]
+gtfs_compare_words = ["compared to", "compared with", "relative to", "versus", "against", "vs"]
+# A name of a stop counts alone only with a word that is none of these, no number and of at least four letters; a part that asks for the flags
+# of a place or for a level has one of the flag words; a part with a time of day has one of the clock words.
+gtfs_role_words = ["platform", "platforms", "entrance", "entrances", "exit", "exits", "lift", "lifts", "elevator",
+                   "elevators", "stairs", "station", "stations", "stop", "stops", "gate", "gates", "level", "levels"]
+gtfs_bike_words = ["bicycle", "bicycles", "bike", "bikes", "cycling"]
+gtfs_wheelchair_words = ["wheelchair", "wheelchairs", "accessible", "accessibility", "step-free"]
+gtfs_flag_words = ["flag", "flags", "parent", "level", "levels", "floor", "floors"]
+gtfs_clock_words = ["utc", "local time", "time zone", "clock"]
+# Words by which the program reads the sets of pathway modes of a Context or a guide (a name, a word for a model, a verb of permission,
+# 'name:number' for the mode a word means), the places of a Context (words that end a phrase, a centre of a circle), a part that asks
+# for a circle, a return walk, or which place is best.
+gtfs_model_words = ["model", "models", "scheme", "profile", "variant"]
+gtfs_permit_words = ["permits", "permit", "allows", "allow", "uses", "use", "includes", "accepts", "enables"]
+gtfs_exclude_words = ["without", "excluding", "dropping", "avoiding", "except", "no", "exclude", "avoid"]
+gtfs_remove_words = ["removes", "remove", "drops", "drop", "excludes", "exclude", "eliminates", "eliminate"]
+gtfs_all_modes_words = ["all modes", "every mode", "any mode", "all pathway modes", "unrestricted"]
+gtfs_unrestricted_words = ["restriction", "restrictions", "restricted", "limit", "limits"]
+gtfs_default_words = ["unless stated otherwise", "unless specified", "unless told otherwise", "unless noted otherwise", "by default", "default"]
+gtfs_mode_names = ["walkway:1", "walkways:1", "stairs:2", "stair:2", "staircase:2", "staircases:2", "travelator:3", "travelators:3", "moving sidewalk:3", "escalator:4", "escalators:4", "elevator:5", "elevators:5", "lift:5", "lifts:5", "fare gate:6", "fare gates:6", "exit gate:7", "exit gates:7"]
+gtfs_link_words = ["to", "and", "from", "at", "or", "via", "into", "onto", "between", "then", "towards", "out", "back", "on", "in", "of", "the", "a", "an", "with", "by", "for", "than"]
+gtfs_centre_words = ["centre", "center"]
+gtfs_within_words = ["within", "inside", "up to", "no more than", "at most"]
+gtfs_return_words = ["return", "back", "round trip", "way back"]
+gtfs_which_words = ["which", "whichever", "what entrance", "what entrances", "what exit", "what exits"]
+# Words after which the places of a part are points of the walk (waypoints), not the ends of the pair.
+gtfs_via_words = ["via", "through", "by way of"]
+# The words that end the points of a walk after a word of gtfs_via_words (the end of a clause ends them too).
+gtfs_via_end_words = ["to", "from", "then", "using", "with", "after"]
+# The facts that rank the routes of a date (most trips first) are given only for a feed with at most this many different
+# route_short_name.
+gtfs_rank_max_routes = 40
+# A part with one of the UTC words (and none of the local words) gets the universal date and time of a trip first; any other
+# part gets the local calendar date and clock first.
+gtfs_utc_words = ["utc", "gmt", "universal"]
+gtfs_local_words = ["local", "calendar date", "clock", "wall"]
+# Words of a part that asks about a table or a file as a whole: the counts of the file come after the facts of a date.
+gtfs_file_words = ["table", "file", "in it", "in the file", "in the table", "whole table", "whole file", "trips.txt", "whole"]
+# A part with no entity of its own and one of these words takes the entities of the part before it; a part with one of the
+# words for all of a station's places gets a fact for every platform and stop of the station; a part with one of the
+# words for a trip running on a day gets whether the trip is active first.
+gtfs_pronoun_words = ["its", "it", "this", "that", "these", "those", "their", "them"]
+gtfs_all_children_words = ["all", "all of", "all of its", "every", "each", "both", "its stops", "its platforms", "stops",
+                           "platforms"]
+gtfs_active_words = ["active", "service day", "service days", "runs on", "operate", "operating"]
+# Words of a part that asks for the dates the calendar covers: the facts of calendar.txt come first.
+gtfs_calendar_words = ["calendar", "end_date", "start_date", "end date", "start date", "latest", "earliest", "covers",
+                       "coverage"]
+# Words that tell nothing when a part of the question is matched with the label a Context gives a trip ("Detour run: trip X"):
+# the part and the label are compared by the other words they share.
+gtfs_label_noise_words = ["selected", "chosen", "given", "same", "one", "ones", "journey", "journeys", "run", "runs",
+                          "case", "cases", "pair", "pairs", "vehicle", "vehicles", "day", "date"]
+# Holidays with a fixed date, by name ("MM-DD name"): a part that names one gets that date, in the year of the Context (or
+# of the calendar when it covers one year). A holiday that moves is not here.
+gtfs_holidays = ["01-01 new year's day", "01-06 epiphany", "05-01 may day", "08-15 assumption day",
+                 "10-31 halloween", "11-01 all saints' day", "11-02 all souls' day", "11-11 armistice day",
+                 "12-08 immaculate conception", "12-24 christmas eve", "12-25 christmas day", "12-25 christmas",
+                 "12-26 boxing day", "12-26 st stephen's day", "12-31 new year's eve"]
+# Multi-feed GTFS extension (G3 Part B): off by default; excluded from run_hash when family_gtfs_multifeed = false.
+family_gtfs_multifeed = false
+gtfs_multi_stop_words = ["stop", "stops", "stop_id"]
+gtfs_multi_route_words = ["route", "routes", "route_id", "operator"]
+gtfs_multi_count_words = ["many", "count", "different", "distinct", "additional", "complete", "enough", "concatenating", "all"]
+gtfs_multi_fare_words = ["fare", "fares", "cost", "price", "free", "ticket"]
+gtfs_multi_calendar_words = ["weekday", "tomorrow", "timetable", "timetables", "calendar"]
+gtfs_multi_itinerary_words = ["connection", "earliest", "arrival", "arrive", "departure", "departures", "leave", "journey", "bus", "buses", "transfer"]
+gtfs_multi_first_last_words = ["first", "last", "latest"]
+
+# The tables family (experiment, 30.11.2026): for a question over delimited text tables (with documents) the program
+# computes an audit and the analyses the model asks for in call A, in a closed JSON grammar; call A (tables_requests,
+# false: never made) and at most one retry for the rejected requests (tables_request_retry) go before the answer call.
+tables_requests = true
+tables_request_max_tokens = 600
+tables_request_retry = true
+# Limits of reading the tables: bytes of one file, rows of all the tables together, number of tables.
+tables_max_file_bytes = 50000000
+tables_max_rows = 200000
+tables_max_tables = 8
+# Characters of the documents in the notes of the answer call and in the prompt of call A.
+tables_docs_max_chars = 6000
+tables_request_docs_chars = 3000
+# Items in a listed set, requests the model may write, rows of a grouped result.
+tables_max_list = 20
+tables_max_requests = 8
+tables_max_groups = 30
+# Only questions whose sources (guides apart) are delimited tables or text documents (.md, .txt, .json) are this
+# family's; a source of another format (GeoJSON, workbooks, PDF, archives, images...) leaves the question to the SQL route.
+tables_text_sources_only = true
+# The typed parts (experiment, 1.12.2026): the program splits the question, reads what each part names, decides the type
+# of each part (tables/classify.py) and computes the facts of that type, the answer fact first; the model only words the
+# answer, in one call, with no call A and no kinds call. A part without a type sends the question the SQL route. Off,
+# the family works as before (the menu of kinds and call A). tables_part_facts: the facts of one part at most.
+tables_typed = true
+tables_part_facts = 8
+# The program answer (experiment): with tables_program_answer the answer is composed by the program from the sentences of
+# the first facts of each part, with no model call; tables_answer_facts is the most facts of one part that asks for
+# several values. A part that only the documents can answer (docs_only) leaves the question to the model unless
+# tables_program_answer_docs. tables_small_sample: fewer matching rows than this are called too few for a conclusion.
+tables_program_answer = false
+tables_program_answer_docs = false
+tables_answer_facts = 3
+tables_small_sample = 30
+# Narrow recognition of the typed path: at least this share of the columns of the loaded tables must be described by the
+# documents (0 = the rule is off), else the question is not this family's (undocumented_tables); with
+# tables_require_part_facts a part that has a type but no fact with a row behind it (docs_only apart) is not either.
+tables_min_documented_share = 0.5
+tables_require_part_facts = true
+# Tables this small are seen whole by the model on the standard path, so typed facts add nothing for them: when the
+# largest loaded table has fewer rows than tables_min_rows the question is not this family's (small_tables); 0 = off.
+tables_min_rows = 30
+
+# The IFC family (K11, 1.12.2026): IFC building models and optional modelling-requirements workbooks.
+family_ifc = false
+ifc_max_file_bytes = 67108864
+ifc_max_list_items = 12
+ifc_space_words = ["room", "space", "corridor", "hallway", "office", "unit", "zone", "lobby"]
+ifc_flat_words = ["flat label", "flat-label", "flat", "apartment", "dwelling", "unit"]
+ifc_area_words = ["area", "floor", "surface"]
+ifc_comma_words = ["decimal-comma", "decimal comma", "comma"]
+ifc_point_words = ["decimal-point", "decimal point"]
+ifc_rate_words = ["per", "/"]
+# Units of one square metre, each as a word or a run of words ("sq m", "square metre").
+ifc_area_unit_words = ["m²", "m2", "sq m", "square metre", "square meter"]
+ifc_budget_words = ["budget", "cap", "limit", "allowance", "sufficient", "enough", "exceed", "cover"]
+# General single words (matched as whole words, a plural cut, "how many" as a run of words) for the quantity a part asks for.
+ifc_geometry_words = ["footprint", "area", "rectangle", "geometry"]
+ifc_distance_words = ["distance", "separation", "apart", "gap"]
+ifc_height_words = ["elevation", "height", "z", "above", "below", "level"]
+ifc_sum_words = ["sum", "total"]
+ifc_count_words = ["how many", "count", "number", "distinct", "inventory"]
+ifc_flag_words = ["marked", "flag", "flagged", "true"]
+ifc_workbook_words = ["workbook", "requirement", "sheet"]
+ifc_energy_words = ["kwh", "energy", "consumption"]
+ifc_file_words = ["file", "export", "unit", "project", "declare"]
+# Values that mean a field is unset, and the words of a property name that point to energy data (whole words).
+ifc_unset_values = ["undefined", "unset", "unknown", "not defined", "notdefined", "n/a", "none"]
+ifc_energy_terms = ["kwh", "mwh", "energy", "consumption"]
+# A space with more faces than this gets no geometry (the union of its footprint grows with the square of the faces).
+ifc_max_space_faces = 20000
+# The most entity reads (every item, shell, face, bound, loop and point) the reader spends on the Body of one space, and
+# on the Body of all spaces of a model; past a limit the space gets no geometry.
+ifc_max_space_work = 200000
+ifc_max_model_work = 2000000
+# Header words of a requirements table (matched inside a header, lower case), and the words of a file header option
+# that mean the base quantities of the export.
+ifc_example_headers = ["example", "sample", "illustration"]
+ifc_pset_headers = ["property set", "set of properties"]
+ifc_ref_headers = ["reference", "quantity", "attribute"]
+ifc_type_headers = ["data type", "type", "datatype"]
+ifc_quantity_option_words = ["base quantities", "quantities export"]
+# What may stand between a flat label and the rest of a space name, and the values that mean a placeholder.
+ifc_name_separators = ["-", ".", "_", "/"]
+ifc_placeholder_values = ["-", "—", "–", "n/a", "none"]
+ifc_book_unreadable_note = "The modelling-requirements workbook could not be read, so no workbook facts are available."
+
+# The linked-tables family (F03, 30.11.2026): a codebook (a workbook or a small CSV with the label of each code) and at
+# least two CSV tables that share a key. Off by default; with it off nothing of this runs and the run hash does not
+# hold any linked_ setting. It is tried after the GTFS family.
+family_linked = false
+# The designs family (K13): a variable catalogue and design tables; off by default, nothing of it is in the run hash then.
+family_designs = false
+# The fewest entries a codebook has to be one, the biggest CSV and the biggest workbook that are tried as a codebook
+# (bytes); a CSV is tried only when the question has at least three CSV files.
+linked_min_codebook_entries = 3
+linked_codebook_csv_max_bytes = 1000000
+linked_codebook_max_bytes = 5000000
+# The biggest table file (bytes) and the rows of all the tables together; over either the family does not answer.
+linked_max_file_bytes = 100000000
+linked_max_rows = 2000000
+# The sheet: the most labels of the question found in the codebook, the fields whose codes are listed, and the codes
+# listed for each field.
+linked_match_limit = 20
+linked_codebook_fields = 4
+linked_codebook_codes = 12
+# The optional call that writes a small closed request (false: never made), the tokens it may generate, its calls (the
+# second only after a reply the program rejected) and the requests one reply may hold.
+linked_ask = true
+linked_ask_max_tokens = 600
+linked_ask_attempts = 2
+linked_max_requests = 4
+# The documents of a question (text, markdown, HTML, PDF, DOCX...; no table and no codebook) are read as its guide; the
+# characters of their text that are kept.
+linked_documents_max_chars = 200000
+# Short fact sentences (2.12.2026, experiment): true: every fact sentence the linked family builds is cut to its leading
+# statement (the first sentence or clause that holds the value, and the clauses that hold its keys) and at most
+# linked_sentence_max_chars characters, cut at a sentence or clause boundary; over the limit, explanatory brackets (those
+# that hold no value and no key, are no operand of a condition such as "in (...)" and carry no conditions) may be
+# dropped, longest first; the value and the keys stay. Off, nothing changes; both settings are part of the run hash only when true (and the family is on).
+linked_short_sentences = false
+linked_sentence_max_chars = 220
+
+# The inventory family (K19, 1.12.2026, experiment): a question whose sources hold one JSON array of flat records
+# (a datastore-style export), maybe its catalogue metadata and text documents. Off by default; with it off nothing of
+# this runs and the run hash does not hold any of these settings.
+family_inventory = false
+# The least records of a data file, the most bytes of a file read, and the most distinct whole numbers of a coded field.
+inventory_min_records = 20
+inventory_max_bytes = 100000000
+inventory_code_max_values = 12
+# A text value of a column is matched in the question only with at least this many letters (and not all digits); a
+# negation word within this many words before it makes it an exclusion.
+inventory_min_value_letters = 4
+inventory_negation_window = 3
+# Key values and sentences listed in one fact, and the length of a description cut from the catalogue or a document.
+inventory_list_max = 10
+inventory_rules_sentences = 3
+inventory_about_chars = 300
+# A key column whose name has one of these words (split at "_", spaces and case changes) is preferred.
+inventory_key_words = ["code", "id", "key", "ref", "number", "no"]
+inventory_negation_words = ["not", "neither", "nor", "excluding", "exclude", "except", "without", "excl"]
+# "positive" means > 0 and "zero" means = 0 on the numeric field next to the word.
+inventory_positive_words = ["positive"]
+inventory_zero_words = ["zero", "zeros"]
+inventory_max_words = ["maximum", "max", "highest", "largest", "greatest", "top"]
+inventory_min_words = ["minimum", "min", "lowest", "smallest", "least"]
+inventory_blank_words = ["blank", "nonblank", "non-blank", "missing", "null", "empty", "trim", "trimming", "trimmed",
+                         "whitespace"]
+inventory_mean_words = ["mean", "average"]
+inventory_count_words = ["count", "counts", "how many", "number", "total", "share", "percent", "percentage"]
+# A sentence of a part that starts with one of these is a yes/no question: the documents and the catalogue are added.
+inventory_auxiliary_words = ["does", "do", "is", "are", "was", "would", "could", "can", "should", "may", "might", "will",
+                             "has", "have"]
+inventory_remove_words = ["remove", "removed", "removing", "exclude", "excluding", "excluded", "drop", "left",
+                          "remaining", "remain"]
+inventory_coordinate_words = ["x", "y", "lat", "latitude", "lon", "lng", "long", "longitude", "easting", "northing",
+                              "geometry", "wkt", "geom", "coord", "coords", "coordinate", "coordinates"]
+inventory_notes = "The files are an export of records."
+# The characters removed at both ends of a text before it counts as blank. This is a convention of such exports; the
+# documents of a question may state it.
+inventory_blank_strip_chars = " "
+# A field followed by one of these words and a whole number is an equality ("<field> code 4").
+inventory_code_words = ["code", "class", "level", "band", "category"]
+# A coordinate word shorter than this is a column name only, never a word of a part; facts taken by turns from each
+# sure kind in the one-sheet path.
+inventory_coordinate_min_letters = 3
+inventory_sheet_turns = 4
+# The codetables family (CSV registers and their documentation: a data dictionary, a catalogue, small tables), off by
+# default (family_codetables = false: nothing of it runs, and no codetables_ setting is part of the run hash). The program
+# reads the CSV files as streams (at most codetables_max_file_bytes each; a column keeps its distinct values up to
+# codetables_distinct_cap; a file that is not UTF-8 is tried with codetables_fallback_encodings) and computes every number;
+# the model only words a sentence from the small sheet of a part. A table of at most codetables_small_table_rows records
+# is small: its rows can be read and its cells name entities. Words of a column name that make it a coordinate
+# (codetables_coordinate_words) and the pairs that go together (codetables_coordinate_pairs, "first:second").
+family_codetables = false
+codetables_max_file_bytes = 500000000
+codetables_distinct_cap = 5000
+codetables_fallback_encodings = ["cp1252"]
+codetables_small_table_rows = 25
+codetables_coordinate_words = ["x", "y", "lat", "lon", "lng", "long", "latitude", "longitude", "east", "north", "easting",
+                            "northing", "coord", "coords", "coordinate", "coordinates"]
+codetables_coordinate_pairs = ["x:y", "lat:lon", "lat:lng", "lat:long", "latitude:longitude", "east:north",
+                            "easting:northing"]
+# What the question names. A part word of at least codetables_stem_chars letters is looked for in the definitions of the
+# documents by its first letters (at most codetables_doc_columns_max definitions); a named value (a place, a label) needs
+# codetables_min_name_chars letters and is looked for among the values of text columns with at most
+# codetables_entity_max_distinct distinct values and the cells of small tables. A file-type word names the files of that
+# type ("word:extension"). The marks between a code and its meaning in a document (code lists).
+codetables_stem_chars = 6
+codetables_doc_columns_max = 3
+codetables_min_name_chars = 4
+codetables_entity_max_distinct = 200
+codetables_file_words = ["pdf:.pdf", "csv:.csv", "json:.json", "txt:.txt", "md:.md", "markdown:.md"]
+# The marks between a code and its meaning, and the words that join two meanings ("S pour Sorbique et R pour Rolv"): function
+# words of the languages of public data sources (English, French, German, Spanish), not taken from one file.
+codetables_code_marks = ["=", ":", "for", "pour", "für", "para"]
+codetables_code_joins = ["and", "et", "und", "y"]
+# Limits of the facts: the values of a split listed, the most common labels listed, the characters of a definition, the
+# candidate column pairs and the share of values two columns must share to be a join key.
+codetables_split_max_values = 12
+codetables_top_labels = 5
+codetables_definition_chars = 400
+codetables_join_max_candidates = 6
+codetables_join_min_share = 0.5
+# Words that name no column of a join (a part of a column name that every table has).
+codetables_join_noise_words = ["id", "no", "nr", "num", "number", "code", "name", "type", "the", "of", "date", "value"]
+# Generic labels of a document that describe the register as a whole; they are the facts of a `define` part that names no
+# field. Their order is a preference and a tie-break: the definitions come in this order.
+codetables_scope_labels = ["description", "descriptions", "title", "scope", "coverage", "notes", "abstract", "summary",
+                        "purpose", "overview"]
+# The words of a part that make the program sure of a kind of fact (with what it names): a word or a phrase, compared
+# in lower case without accents, "utf-8" is the words "utf" and "8".
+codetables_format_words = ["encoding", "encodings", "encoded", "decode", "decodes", "decoded", "decoding", "character",
+                        "characters", "charset", "unicode", "utf", "accent", "accents", "accented", "byte", "bytes",
+                        "decimal", "comma", "separator"]
+codetables_values_words = ["blank", "blanks", "missing", "empty", "null", "nulls", "zero", "zeros", "negative", "positive",
+                        "numeric", "non-numeric", "nonnumeric", "valid", "invalid", "present", "filled", "populated",
+                        "completeness", "complete", "unusable", "not numeric"]
+codetables_keys_words = ["unique", "uniqueness", "distinct", "duplicate", "duplicates", "duplicated", "repeat", "repeats",
+                      "repeated", "repeating", "combination", "combinations", "key", "keys", "identify", "identifies",
+                      "identifier", "primary key"]
+codetables_pairs_words = ["coordinate", "coordinates", "latitude", "longitude", "map", "mapped", "projected", "projection",
+                       "geocoded", "georeferenced", "geolocated", "geographic", "spatial"]
+codetables_counts_words = ["how many", "count", "counts", "number of", "split", "breakdown", "break down", "categories",
+                        "category", "each value", "by type", "distinct", "label", "labels"]
+codetables_codes_words = ["code", "codes", "coded", "coding", "numbered", "numbering"]
+codetables_define_words = ["document", "documents", "documented", "documentation", "docs", "metadata", "readme",
+                        "dictionary", "glossary", "definition", "definitions", "define", "defines", "defined",
+                        "meaning", "means", "explain", "explains", "explained", "describe", "describes", "described"]
+# The words of a part that ask for a quantity: with them a named field with a definition does not make `define` sure
+# (a definition is sure by its own words, codetables_define_words; a phrase in both lists counts as a definition). The
+# words that relate records: with two big tables they make `link` sure.
+codetables_quantity_words = ["how many", "count", "counts", "number of", "average", "median",
+                          "total", "sum", "percentage", "percent", "share", "rate", "ratio", "minimum", "maximum",
+                          "highest", "lowest", "most", "least", "difference"]
+codetables_link_words = ["join", "joins", "joining", "joined", "link", "links", "linking", "linked", "match", "matches",
+                      "matching", "key", "keys", "identifier", "identifiers", "id", "ids", "pair", "pairs", "merge",
+                      "merging"]
+# The codetables family counts, compares and defines: it does not compute sums, averages, extremes, ratios, geometry or
+# energy. A question with a whole word of this list is not of the family (NotRecognized "other_quantity"), checked first.
+codetables_decline_words = ["average", "averages", "mean", "median", "sum", "sums", "percentage", "percent", "ratio",
+                         "rate", "highest", "lowest", "maximum", "minimum", "increase", "decrease", "proportion",
+                         "share", "area", "areas", "distance", "distances", "volume", "volumes"]
+# The classified-raster family (G2, 1.12.2026): single-band integer classified GeoTIFF rasters with class legends,
+# optional vector polygon boundaries, and companion documentation. Off by default; when off neither the flag nor
+# any classgrid_* setting enters the run hash.
+family_classgrid = false
+classgrid_max_raster_bytes = 268435456
+classgrid_max_raster_pixels = 250000000
+classgrid_max_geojson_bytes = 67108864
+classgrid_max_features = 5000
+classgrid_max_doc_bytes = 2097152
+classgrid_max_doc_sentences = 3
+classgrid_max_int_digits = 18
+classgrid_area_words = ["area", "km2", "km²", "square", "hectare", "hectares", "ha", "surface", "size"]
+classgrid_share_words = ["share", "percent", "percentage", "ratio", "rate", "portion", "pct", "%"]
+classgrid_count_words = ["count", "cells", "pixels", "number", "many"]
+classgrid_coverage_words = ["covered", "coverage", "tile", "tiles", "extent", "gap", "missing", "additional", "extra", "outside", "uncovered", "partial", "incomplete", "overlap", "footprint", "rectangle", "rectangular", "bounding", "box", "window", "unmasked", "mask", "masked", "clipped", "clip", "cutout", "frame"]
+classgrid_change_words = ["larger", "smaller", "change", "changed", "changes", "different", "difference", "differ", "differs", "delta", "shift", "shifted", "move", "moved", "moving", "transition", "transitions", "transitioned", "conversion", "turned", "became", "become", "replaced", "switched", "increase", "increased", "decrease", "decreased", "growth", "expand", "expanded", "shrink", "shrank", "newly", "added", "removed", "loss", "net", "older", "newer", "earlier", "later", "version", "versions", "release", "releases", "snapshot"]
+classgrid_transition_words = ["converting", "conversion", "changed", "change", "shifted", "shift", "shifting", "replaced", "replace", "turned", "turn", "became", "become", "becoming", "moved", "move", "moving", "transitioned", "transition", "transitions", "loss", "switched", "switch", "transformed", "transform", "reclassified", "reclassify"]
+classgrid_meta_build_words = ["metadata", "created", "creation", "build", "built", "timestamp", "timestamps", "produced", "production", "published", "released", "release", "modified", "modification", "generated", "generation", "compiled", "vintage", "provenance", "header", "tag", "tags"]
+classgrid_meta_date_words = ["date", "dates", "represent", "represented", "period", "reference", "version", "versions", "year", "years", "file", "files", "geotiff", "raster", "json", "source", "boundary"]
+# Published TIFF 6.0 / GDAL standard metadata tag name for file production timestamps.
+classgrid_std_datetime_keys = ["tifftag_datetime"]
+classgrid_scope_words = ["confidence", "filter", "filtering", "label", "labels", "measures", "measure", "historical", "current", "definition", "meaning", "individual", "actual", "fair", "real", "true", "ground", "landscape", "methodology", "classification", "caveat", "limitation", "limitations", "artifact", "validity", "valid", "reliability"]
+classgrid_exclude_words = ["excluding", "exclude", "excluded", "without", "minus", "omitting", "omit", "drop", "removing", "remove"]
+classgrid_include_words = ["including", "include", "included", "keep", "keeping", "with", "plus", "retaining", "retain"]
+classgrid_compare_words = ["compare", "comparison", "versus", "vs", "side", "both", "rank", "order", "highest", "lowest", "most", "least", "larger", "smaller", "higher", "lower"]
+classgrid_direction_words = ["direction", "side", "sides", "cardinal", "border", "north", "east", "west", "hemisphere"]
+classgrid_gain_words = ["newly", "became", "become", "added", "appear", "appeared", "entered", "joined", "increase", "increased", "expanded", "growth", "inflow"]
+classgrid_loss_words = ["loss", "removed", "former", "left", "exited", "ceased", "dropped", "decrease", "decreased", "shrunk", "outflow"]
+classgrid_align_words = ["resample", "resampled", "align", "aligned", "alignment", "reproject", "reprojected", "reprojection", "warp", "warped", "warping", "regrid", "regridded", "regridding", "snap", "snapped", "snapping", "coregister", "coregistered"]
+classgrid_grid_compat_words = ["same", "match", "matching", "compatible", "compatibility", "exact", "need", "requires", "before", "first", "compare", "comparison", "pixel", "pixels", "origin", "spacing"]
+classgrid_crop_words = ["rectangle", "rectangular", "bounding", "box", "window", "unmasked", "cutout", "frame", "clipped", "clip", "every", "whole"]
+classgrid_admin_prefixes = ["city", "municipality", "district", "town", "region", "province", "metropolitan", "ward", "borough", "parish", "zone"]
+classgrid_broad_veg_words = ["vegetation", "vegetated", "vegetative", "green", "greenery", "foliage", "plant", "plants", "flora", "canopy", "biomass"]
+classgrid_veg_words = ["tree", "shrub", "grass", "forest", "wood", "woodland", "marsh", "swamp", "bog", "heath", "meadow", "pasture", "savanna", "mangrove", "bush", "scrub", "fern", "reed", "peat", "foliage", "vegetation", "green", "plant"]
+classgrid_non_veg_words = ["sparse", "built", "artificial", "impervious", "concrete", "quarry", "mine", "industrial", "commercial", "residential", "water", "lake", "river", "sea", "ocean", "pond", "reservoir", "snow", "ice", "glacier", "rock", "sand", "barren", "desert", "soil", "gravel", "unclassified", "unknown", "nodata", "cloud", "shadow"]
+classgrid_crop_class_words = ["farm", "farmland", "agri", "agriculture", "agricultural", "arable", "cultivated", "cultivation", "tillage", "orchard", "vineyard", "cropland"]
+classgrid_water_words = ["water", "lake", "lakes", "river", "rivers", "sea", "ocean", "pond", "ponds", "reservoir", "lagoon", "estuary"]
+classgrid_unavail_pop_words = ["resident", "residents", "inhabitant", "inhabitants", "capita", "people", "persons", "citizen", "household", "households", "demographic"]
+classgrid_unavail_net_words = ["walking", "pedestrian", "footpath", "sidewalk", "length", "network", "road", "street", "streets", "route", "routes", "path", "paths", "distance", "travel", "commute", "accessibility", "transit"]
+classgrid_unavail_conf_words = ["confidence", "posterior", "uncertainty", "likelihood", "quality", "reliability", "certainty", "probabilities", "probabilistic", "accuracy"]
+# The relational SQLite store family (G4, 1.12.2026): read-only relational/graph SQLite stores with guides.
+# Off by default; with it off nothing runs and the run hash excludes all relstore_ settings.
+family_relstore = false
+relstore_max_db_bytes = 300000000
+relstore_max_rows = 500000
+relstore_max_doc_bytes = 500000
+relstore_max_tables = 32
+relstore_query_timeout_seconds = 15.0
+relstore_catalog_timeout_seconds = 120.0
+relstore_default_decimals = 2
+relstore_words = []
+# The elevation family (lidar point clouds, aligned elevation rasters, polygon zones, metadata and cost tables).
+# Off by default; with it off neither the flag nor any elevation_ setting enters the run hash.
+family_elevation = false
+elevation_max_file_bytes = 268435456
+elevation_max_zones = 200
+elevation_max_cost_rows = 500
+elevation_max_doc_bytes = 1048576
+elevation_default_decimals = 2
+elevation_surface_tokens = ["surface", "dsm", "max", "upper", "top", "highest"]
+elevation_terrain_tokens = ["terrain", "dtm", "dem", "min", "lower", "ground", "bare", "earth"]
+elevation_point_class_words = ["class", "classification", "code", "labelled", "labeled", "withheld", "noise"]
+elevation_grid_words = ["grid", "grids", "raster", "rasters", "cell", "pixel", "pixels", "difference"]
+elevation_cloud_words = ["point", "points", "record", "records", "return", "returns", "density", "header", "cloud", "tile", "highest", "maximum", "elevation", "z"]
+elevation_crs_words = ["coordinate", "coordinates", "crs", "datum", "reference", "unit", "units", "projected", "geographic", "projection", "epsg", "longitude", "latitude", "wkt", "pixel", "cell"]
+elevation_date_words = ["date", "dates", "period", "timestamp"]
+elevation_date_event_words = ["collected", "collection", "acquired", "acquisition", "captured", "capture", "flown", "flight", "published", "publication", "created", "creation", "survey", "campaign"]
+elevation_diff_words = ["difference", "minus", "negative", "nodata", "zero", "threshold", "exceed", "hectare", "hectares", "both", "least"]
+elevation_zone_words = ["area", "areas", "zones", "share", "percentage", "percent", "mean", "average", "maximum", "max", "p95", "admissible", "admissibility", "filter", "support", "hole", "holes", "excluded", "difference"]
+elevation_compare_words = ["between", "compare", "higher", "highest", "either", "both", "overlap", "combined", "total", "share"]
+elevation_budget_words = ["budget", "cost", "audit", "pair", "choose", "select", "maximise", "maximize", "spend", "price", "fee"]
+elevation_last_return_words = ["last"]
+elevation_first_return_words = ["first"]
+elevation_exact_words = ["unrounded"]
+# The paged CityJSON building-catalog family (G3 Part A): off by default; off, none of these enter run_hash.
+family_pagedcat = false
+pagedcat_max_file_bytes = 50000000
+pagedcat_max_features = 50000
+pagedcat_max_vertices = 500000
+pagedcat_default_decimals = 2
+pagedcat_volume_words = ["volume", "solid", "enclosed"]
+pagedcat_roof_words = ["roof", "ridge"]
+pagedcat_area_words = ["area", "surface"]
+pagedcat_topdown_words = ["top-down", "projected", "horizontal", "footprint", "miss"]
+pagedcat_attr_words = ["attribute", "published", "flat", "sloping", "sloped", "agree", "adding"]
+pagedcat_pv_words = ["panel", "capacity", "kwp", "pv", "solar", "screen", "tilt", "orientation", "azimuth"]
+pagedcat_energy_words = ["electricity", "generation", "kwh", "mwh", "yield", "annual", "energy"]
+pagedcat_inventory_words = ["many", "count", "distinct", "different", "complete", "inventory", "downloaded"]
+pagedcat_complete_words = ["complete", "entire", "full", "inventory"]
+pagedcat_page_words = ["page", "pages", "counter", "counters", "catalog", "catalogue", "extract"]
+pagedcat_building_words = ["building", "buildings", "property", "object", "objects"]
+pagedcat_date_words = ["year", "built", "construction", "date", "dated", "registered"]
+pagedcat_null_words = ["no", "null", "missing", "absent", "zero", "drop"]
+pagedcat_yield_data_terms = ["irradiance", "ghi", "dni", "kwh", "mwh", "yield", "weather", "solar", "sunshine", "radiance", "insolation"]
+# The articles family (1.12.2026, experiment): scientific articles supplied as PDF or HTML, found by the works the
+# question cites. Off by default; with it off nothing of this runs and the run hash holds no articles_ setting. It is
+# tried before the tables family. The limits of a file (bytes, pages, characters of text); the characters of the
+# sentence of the table facts; the sentences of the passage facts and how many of the best sentences the figures facts
+# look at; the counts the consistency of printed percents is tried over (the largest count, the most
+# percents, the most wholes, the solutions shown); a whole is a whole number of at least articles_min_whole that is not
+# a year between articles_year_first and articles_year_last; a threshold phrase is followed by its number within
+# articles_threshold_gap words; a quoted source sentence has articles_quote_words words; the pairs of counts of a part
+# that get a share; a row label shorter than articles_row_min_chars characters does not name a row; a printed number longer than
+# articles_max_number_chars characters is not read, and a word longer than articles_max_token_chars is no word; a whole number of the part makes the passage sure only with a cue
+# (a unit, a thousands separator, "N of M") and from articles_passage_min_integer on (a decimal or a percent always
+# does; a small number is a label); at most articles_max_quantities quantities of a part are checked,
+# and a text longer than articles_max_sentence_chars is no sentence. The word lists are
+# general words only: stop words, the units of a quantity, the words for percent, for the complement of a share, for an
+# order (neutral words, and the words for the high and for the low end, the first of which decides the direction), the
+# phrases of a threshold by operator, the words that are no row name (total, all), the words that label a number (Table 2), and the word after
+# which a number is no quantity asked about (100 minus a share).
+family_articles = false
+articles_max_bytes = 67108864
+articles_max_pages = 300
+articles_max_text_chars = 3000000
+articles_cells_chars = 900
+articles_passage_sentences = 8
+articles_consistent_max_count = 2000
+articles_consistent_max_percents = 3
+articles_wholes_max = 12
+articles_consistent_show = 3
+articles_min_whole = 10
+articles_year_first = 1900
+articles_year_last = 2100
+articles_threshold_gap = 3
+articles_quote_words = 8
+articles_pair_facts = 2
+articles_row_min_chars = 3
+articles_max_number_chars = 40
+articles_max_token_chars = 64
+articles_passage_min_integer = 10
+articles_max_quantities = 12
+articles_max_sentence_chars = 20000
+articles_stop_words = ["a", "an", "the", "of", "in", "on", "at", "to", "for", "from", "by", "with", "and", "or", "is", "are", "was", "were", "be", "been", "it", "its", "this", "that", "these", "those", "what", "which", "who", "whom", "how", "when", "where", "why", "do", "does", "did", "there", "than", "as", "per", "each", "any", "all", "can", "could", "would", "should", "will", "has", "have", "had", "if", "then", "so", "into", "about", "between", "according", "paper", "article", "study", "report", "reported", "give", "given", "tell", "list"]
+articles_units = ["minutes", "minute", "min", "hours", "hour", "seconds", "days", "weeks", "months", "years", "m", "cm", "mm", "km", "km2", "m2", "ha", "hectares", "kg", "tonnes", "million", "thousand", "people", "persons", "residents", "percent", "metres", "metre", "meters", "meter", "centimetres", "centimeters", "kilometres", "kilometers"]
+articles_percent_words = ["percent"]
+articles_complement_words = ["outside", "complement", "minus"]
+articles_order_words = ["order", "rank", "ranked"]
+articles_order_high_words = ["highest", "higher", "most", "largest", "longest", "descending"]
+articles_order_low_words = ["lowest", "least", "smallest", "fewest", "lower", "ascending", "shortest"]
+articles_threshold_min_words = ["at least", "no less than", "not less than", "a minimum of", "minimum of", "no fewer than", "not fewer than", "greater than or equal to", ">=", "≥"]
+articles_threshold_max_words = ["at most", "no more than", "not more than", "a maximum of", "maximum of", "up to", "no greater than", "within", "not exceed", "less than or equal to", "<=", "≤"]
+articles_threshold_lt_words = ["less than", "fewer than", "under", "below", "shorter than", "lower than", "smaller than", "<"]
+articles_threshold_gt_words = ["more than", "greater than", "above", "over", "exceeds", "exceeding", ">"]
+articles_row_skip_words = ["total", "all", "overall", "average", "mean", "median", "other", "others", "sum", "subtotal", "rest", "remaining", "yes", "no", "none", "n"]
+articles_minus_words = ["minus"]
+articles_end_headings = ["references", "reference list", "bibliography", "literature cited", "works cited"]
+articles_number_words = ["one=1", "two=2", "three=3", "four=4", "five=5", "six=6", "seven=7", "eight=8", "nine=9", "ten=10", "eleven=11", "twelve=12"]
+articles_quantity_words = ["how many", "how much", "what share", "what percentage", "percentage", "figures", "count", "number of", "period", "when", "how long"]
+articles_unit_aliases = ["metres=m", "metre=m", "meters=m", "meter=m", "centimetres=cm", "centimetre=cm", "centimeters=cm", "centimeter=cm", "kilometres=km", "kilometre=km", "kilometers=km", "kilometer=km", "min=minutes", "minute=minutes", "hour=hours", "second=seconds", "day=days"]
+articles_question_weight = 0.3
+articles_digit_boost = 1.0
+articles_pair_gap = 8
+articles_passage_join = 2
+articles_join_chars = 600
+articles_min_words = 6
+articles_bm25_b = 0.3
+articles_date_boost = 1.0
+articles_date_words = ["when", "period", "date", "year", "month", "conducted", "took place", "held", "during"]
+articles_month_words = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december", "sept"]
+articles_caption_words = ["table", "tables", "figure", "figures", "fig", "supplementary"]
+articles_wholes_many = 6
+articles_author_chars = 1500
+articles_consistent_words = ["consistent", "fit", "fits", "match", "matches"]
+articles_normative_words = ["must", "should", "shall", "required", "need to", "has to"]
+articles_share_words = ["percent", "percentage", "per cent", "proportion", "share", "fraction"]
+articles_label_words = ["table", "tables", "figure", "figures", "fig", "page", "pages", "section", "appendix", "supplement", "equation", "step", "version", "scenario", "case", "group", "model", "phase", "wave", "round", "trial", "stage", "level", "type", "class"]

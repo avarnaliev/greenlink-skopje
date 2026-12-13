@@ -1,0 +1,55 @@
+# Default limits of packing (package V2, 16.11.2026). Override any of them under [packing] in config.local.toml; an
+# unknown key or a wrong type is an error. Whole numbers and numbers are above 0 (token_margin 0 or more), shares
+# above 0 and at most 1.
+[packing]
+# The token estimate: every digit is one token, any other character 1/chars_per_token of one; the sum is raised by
+# token_margin and rounded up.
+chars_per_token = 3.5
+token_margin = 0.15
+# The evidence of a question: the source list, the sheet overviews and the hits, together.
+evidence_max_tokens = 4800
+# The guides, in a budget of their own.
+guide_max_tokens = 1000
+# A longer piece is cut to windows of cut_window_chars around the question's words that it holds.
+piece_max_tokens = 500
+cut_window_chars = 240
+# The sheet names of all the workbooks in the source list, together.
+catalogue_max_tokens = 600
+# Overviews of the first sheets in the order of the hits, each within overview_max_tokens; a row is never cut.
+overview_max_sheets = 2
+overview_max_tokens = 1500
+overview_title_rows = 3
+overview_title_max_chars = 200
+overview_label_max_chars = 40
+# A header row: the first block start (the first row, a row after empty rows, or after title rows with fewer cells
+# than header_min_fill_share of the widest row) with at least that share of cells; a later block start with at least
+# header_min_text_share of its cells outside column A as text; or any row repeating at least header_repeat_min_share
+# of the headings of any earlier header (the owner's decisions of 16.11.2026). A candidate whose text
+# comes again in its column within header_scan_max_rows rows below it is data (review round 4, 16.11.2026). The kind
+# of a header (its headings) counts for a repeat once a data row follows it, and only while each of its headings is
+# shared by fewer than header_repeat_max_kinds kinds: each row then costs at most its cells times that many steps
+# (review round 6, 16.11.2026).
+header_min_fill_share = 0.5
+header_min_text_share = 0.6
+header_repeat_min_share = 0.5
+header_repeat_max_kinds = 50
+header_scan_max_rows = 50
+# A sheet with more cells keeps its row count only.
+sheet_max_cells = 200000
+# The projection of a sheet: the columns whose heading holds a word or ID of the question, and its rows.
+projection_max_columns = 6
+projection_max_rows = 60
+# A hit on a sheet row gives the whole row, at most this many cells, each with its own label (review round 4,
+# 16.11.2026); the rest is cut with a mark, and the row stays within piece_max_tokens.
+hit_row_max_cells = 40
+# Evidence lines written from the cited labels.
+claim_max_chars = 200
+max_evidence_lines = 12
+# Lines found from the numbers of an answer when it cites none; a number needs fallback_min_digits digits.
+fallback_max_lines = 3
+fallback_min_digits = 3
+# The model may ask for more of a workbook: rounds, requests per round, cells per request, tokens over all rounds.
+follow_up_max_rounds = 2
+follow_up_max_requests = 3
+follow_up_max_cells = 12
+follow_up_max_tokens = 2000

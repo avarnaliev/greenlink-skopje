@@ -1,0 +1,5 @@
+# Additional verified projected metric compound CRS codes not yet in sql/epsg_crs.toml.
+# Horizontal and vertical axes are both in metres.
+
+[crs]
+"EPSG:7415" = { kind = "projected", unit = "metre", vertical_unit = "metre", name = "Amersfoort / RD New + NAP height" }

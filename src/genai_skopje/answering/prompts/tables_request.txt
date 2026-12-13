@@ -1,0 +1,9 @@
+Question and Context:
+{{question}}
+
+{{tables}}
+
+Documents that come with the tables:
+{{documents}}
+
+Write the requests as the JSON object.

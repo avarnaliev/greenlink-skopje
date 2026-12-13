@@ -1,0 +1,17 @@
+Question:
+{{question}}
+
+Sources:
+{{sources}}
+
+Guides:
+{{guides}}
+
+Evidence:
+{{evidence}}
+
+More evidence, from your requests:
+{{added}}
+
+Answer the question with all of the evidence above. Ask again only for what is still missing. Reply with the JSON
+object only.

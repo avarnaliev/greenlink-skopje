@@ -1,0 +1,597 @@
+# Our dev questions, built from the Train sources only: with $env:PYTHONPATH = "src",
+# `python dev/tools/devset.py build`, then `check` (see dev/README.md).
+# Written by us, 15.11.2026: other cells, zones, records and evidence than the 9 Train examples, and our own wording.
+# Every number in an answer comes from its recipe; a yes/no word is ours and was checked against the raw values
+# (`check --show`).
+
+similarity_threshold = 0.35
+# Liverpool can show only 4 answer kinds with the recipes of today (area, date, not recorded, set); 5 needs a new
+# recipe kind (15.11.2026, reported to the owner).
+min_kinds = 4
+
+# Helsinki-region energy: the stored cell values (confirmed by the Train answers).
+[cases."3795600b-ed45-5551-8372-694fb4d1cf2e"]
+values = "stored"
+
+# England buses: the values as the workbooks display them (confirmed by the Train answers).
+[cases."8feaba73-4936-5395-a535-4c8ccf259169"]
+values = "displayed"
+
+# Liverpool trees: no workbook cells, so no values mode.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Helsinki-region energy (xlsx, stored values)
+# ---------------------------------------------------------------------------------------------------------------------
+
+[[question]]
+id = "dev-hel-01"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Our transport team wants a quick figure: by how much did transport energy use in Helsinki change between 2019 and 2024, in GWh?"
+context = "Work from the full-precision numbers held in the workbook cells, not the whole-GWh figures it displays. Round only the final figure, to two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA20", old = "V20" }
+answer = "Transport energy use in Helsinki changed by {difference:+,.2f} GWh, from {old:,.2f} GWh in 2019 to {new:,.2f} GWh in 2024."
+split = "tune"
+
+[[question]]
+id = "dev-hel-02"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "How many GWh more or less consumer electricity did Espoo use in 2024 than a year earlier?"
+context = "Work from the full-precision numbers held in the workbook cells, not the whole-GWh figures it displays. Round only the final figure, to two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA32", old = "Z32" }
+answer = "Espoo's consumer electricity use changed by {difference:+,.2f} GWh, from {old:,.2f} GWh in 2023 to {new:,.2f} GWh in 2024."
+split = "tune"
+
+[[question]]
+id = "dev-hel-03"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "For the whole capital region, what was the change in energy used by industry and work machines from 2023 to 2024, in GWh?"
+context = "Work from the full-precision numbers held in the workbook cells, not the whole-GWh figures it displays. Round only the final figure, to two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA8", old = "Z8" }
+answer = "Energy use of industry and work machines in the capital region changed by {difference:+,.2f} GWh, from {old:,.2f} GWh in 2023 to {new:,.2f} GWh in 2024."
+split = "holdout"
+# Review round 1 (15.11.2026): kept in holdout; dev-hel-05 and dev-hel-08 moved to tune, dev-hel-09 to holdout.
+
+[[question]]
+id = "dev-hel-04"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Kauniainen's council asks whether the town used more energy in total in 2024 than in 1990. Was it higher, and by what percentage?"
+context = "Calculate with the exact stored cell values rather than the rounded display, and give the percentage with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "percent_change"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA61", old = "B61" }
+answer = "Yes. Kauniainen's total energy consumption changed by {percent:+.2f}% between 1990 and 2024, from {old:,.2f} GWh to {new:,.2f} GWh."
+split = "tune"
+
+[[question]]
+id = "dev-hel-05"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Electric heating across the capital region: what was its percentage change from 2019 to 2024?"
+context = "Calculate with the exact stored cell values rather than the rounded display, and give the percentage with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "percent_change"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA5", old = "V5" }
+answer = "Electric heating in the capital region changed by {percent:+.2f}% from 2019 ({old:,.2f} GWh) to 2024 ({new:,.2f} GWh)."
+split = "tune"
+
+[[question]]
+id = "dev-hel-16"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "In Espoo's split of energy use into housing, services and industry, did the industry sector grow by more than half from 2023 to 2024? Give the percentage."
+context = "Calculate with the exact stored cell values rather than the rounded display, and give the percentage with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "percent_change"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA39", old = "Z39" }
+answer = "Yes. Energy use of Espoo's industry sector changed by {percent:+.2f}%, from {old:,.2f} GWh in 2023 to {new:,.2f} GWh in 2024."
+split = "holdout"
+
+[[question]]
+id = "dev-hel-07"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Splitting the capital region's 2024 energy use into housing, services and industry, what percentage of the total went to the industry sector?"
+context = "Use the stored values with all their decimals; round the share to two decimals at the end."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "share"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", part = "AA13", whole = "AA14" }
+answer = "The industry sector used {part:,.2f} GWh of the region's {whole:,.2f} GWh in 2024, a share of {share:.2f}%."
+split = "tune"
+
+[[question]]
+id = "dev-hel-08"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "In Kauniainen, how large a share of all energy used in 2024 went to housing?"
+context = "Use the stored values with all their decimals; round the share to two decimals at the end."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "share"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", part = "AA63", whole = "AA66" }
+answer = "Housing took {share:.2f}% of Kauniainen's energy use in 2024: {part:,.2f} GWh out of {whole:,.2f} GWh."
+split = "tune"
+
+[[question]]
+id = "dev-hel-09"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Compare the weight of the services sector in Helsinki and in Vantaa for 2024: what share of each city's total is it, and how many percentage points apart are they?"
+context = "Use the stored values with all their decimals; round shares and the gap to two decimals at the end."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "pp_difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", part_a = "AA25", whole_a = "AA27", part_b = "AA51", whole_b = "AA53" }
+answer = "Services were {share_a:.2f}% of Helsinki's total and {share_b:.2f}% of Vantaa's; Helsinki minus Vantaa is {pp:+.2f} percentage points."
+split = "holdout"
+
+[[question]]
+id = "dev-hel-10"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Did district heating become a bigger or smaller part of the region's energy use between 1990 and 2019? Give both shares and the change in percentage points."
+context = "Use the stored values with all their decimals; round shares and the gap to two decimals at the end."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "pp_difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", part_a = "V3", whole_a = "V9", part_b = "B3", whole_b = "B9" }
+answer = "It became bigger: district heating was {share_b:.2f}% of the region's energy use in 1990 and {share_a:.2f}% in 2019, a change of {pp:+.2f} percentage points."
+split = "tune"
+
+[[question]]
+id = "dev-hel-11"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Looking at the region's energy use by type (district heating, oil heating, electric heating, consumer electricity, transport, industry and work machines), which one grew the most in GWh from 2019 to 2024, and by how much?"
+context = "Compare the exact stored values, not the rounded display; report the winning growth in GWh with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "largest"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", measure = "difference", items = { "district heating" = ["AA3", "V3"], "oil heating" = ["AA4", "V4"], "electric heating" = ["AA5", "V5"], "consumer electricity" = ["AA6", "V6"], "transport" = ["AA7", "V7"], "industry and work machines" = ["AA8", "V8"] } }
+answer = "The largest increase was in {name}: {value:+,.2f} GWh between 2019 and 2024."
+split = "tune"
+
+[[question]]
+id = "dev-hel-12"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Per resident, which of Helsinki, Espoo, Vantaa and Kauniainen consumed the most energy in 2024, and how many kWh was that?"
+context = "Compare the exact stored values, not the rounded display; report kWh per resident with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "largest"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", items = { "Helsinki" = ["BE22"], "Espoo" = ["BE35"], "Vantaa" = ["BE48"], "Kauniainen" = ["BE61"] } }
+answer = "{name} had the highest consumption per resident in 2024, at {value:,.2f} kWh."
+split = "holdout"
+
+[[question]]
+id = "dev-hel-13"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "A colleague says Vantaa's district heating was flat from 2023 to 2024 because the summary shows the same whole number both years. Did it change at all?"
+context = "Calculate with the exact stored cell values rather than the rounded display, and give GWh with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "difference"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", new = "AA42", old = "Z42" }
+answer = "Yes. The stored values show a change of {difference:+,.2f} GWh, from {old:,.2f} GWh in 2023 to {new:,.2f} GWh in 2024."
+split = "tune"
+
+[[question]]
+id = "dev-hel-14"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "Helsinki's industry and work machines jumped sharply in 2024. Did that category use more energy than transport in Helsinki that year?"
+context = "Compare the exact stored values, not the rounded display; report GWh with two decimals."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "largest"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", items = { "transport" = ["AA20"], "industry and work machines" = ["AA21"] } }
+answer = "No. In 2024 the larger of the two in Helsinki was {name}, at {value:,.2f} GWh."
+split = "holdout"
+
+[[question]]
+id = "dev-hel-15"
+case_id = "3795600b-ed45-5551-8372-694fb4d1cf2e"
+domain = "buildings_energy"
+question = "The workbook gives both Helsinki's total energy use and its use per resident for 2024. How many residents does that imply?"
+context = "Divide the stored total (GWh, converted to kWh) by the stored kWh per resident; give a whole number of residents."
+source_ids = ["SRC_d0ba40e73d2c", "SRC_d416160a72ba"]
+recipe = "per_unit"
+params = { source = "SRC_d0ba40e73d2c", sheet = "Tulokset", total = "AA27", count = "BE27", scale = 1000000 }
+answer = "About {per_unit:,.0f} residents: {total:,.2f} GWh divided by {count:,.2f} kWh per resident."
+split = "tune"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# England buses (ods, displayed values)
+# ---------------------------------------------------------------------------------------------------------------------
+
+[[question]]
+id = "dev-eng-01"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "How far have bus passenger journeys in Wales recovered? Give the year ending March 2025 total as a percentage of the year ending March 2019 total."
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "ratio_to_base"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", value = "R29", base = "R23" }
+answer = "Wales had {value:,.0f} million journeys in the year ending March 2025 against {base:,.0f} million in 2019, which is {ratio:.2f}% of the 2019 level."
+split = "tune"
+
+[[question]]
+id = "dev-eng-02"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Total vehicle kilometres run by local buses in England: what percentage of the year ending March 2019 level was reached in the year ending March 2025?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "ratio_to_base"
+params = { source = "SRC_a40a7b1f7c87", sheet = "BUS02a_km", value = "I92", base = "I86" }
+answer = "England's buses ran {value:,.0f} million vehicle kilometres in the year ending March 2025 and {base:,.0f} million in 2019: {ratio:.2f}% of the 2019 level."
+split = "tune"
+
+[[question]]
+id = "dev-eng-03"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Concessionary journeys by older and disabled passengers in England: what is the year ending March 2025 figure as a percentage of the year ending March 2019 figure?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "ratio_to_base"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01g", value = "R110", base = "L110" }
+answer = "Older and disabled concessionary journeys in England were {value:,.1f} million in the year ending March 2025 against {base:,.1f} million in 2019, or {ratio:.2f}% of the 2019 figure."
+split = "tune"
+
+[[question]]
+id = "dev-eng-04"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "What share of England's bus vehicle kilometres was run on a commercial basis in the year ending March 2019 and in the year ending March 2025, and by how many percentage points did it move?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "pp_difference"
+params = { source = "SRC_a40a7b1f7c87", sheet = "BUS02a_km", part_a = "I29", whole_a = "I92", part_b = "I23", whole_b = "I86" }
+answer = "Commercial services ran {share_b:.2f}% of England's vehicle kilometres in 2019 and {share_a:.2f}% in 2025, a move of {pp:+.2f} percentage points."
+split = "tune"
+
+[[question]]
+id = "dev-eng-05"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "In Scotland, all concessionary journeys (older and disabled plus youth schemes, the table's total row) as a percentage of all bus journeys: how many percentage points higher or lower was the year ending March 2025 than the year ending March 2019?"
+context = "Take the percentages as the table shows them, from the total concessionary row rather than the older and disabled row, and give the difference in percentage points with two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "difference"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01d", new = "O44", old = "O38" }
+answer = "The share of all concessionary journeys, including youth schemes, in Scotland went from {old:.1f}% in 2019 to {new:.1f}% in 2025, a change of {difference:+.2f} percentage points."
+split = "holdout"
+
+[[question]]
+id = "dev-eng-06"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Estimate the average number of passengers on board a bus in England outside London in the year ending March 2025, from passenger miles and vehicle miles."
+context = "Calculate with the figures exactly as the workbooks show them, not hidden decimals. Mind the units (billions against millions) and round the result to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "per_unit"
+params = { source = "SRC_275feba90619", sheet = "BUS03a_mi", total = "I29", count = { source = "SRC_04ef0398ed5b", sheet = "BUS02a_mi", cell = "M92" }, scale = 1000, notes = [3] }
+answer = "About {per_unit:.2f} passengers per bus: {total:.1f} billion passenger miles over {count:,.0f} million vehicle miles."
+split = "tune"
+
+[[question]]
+id = "dev-eng-07"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Roughly how much operating revenue per passenger journey did Scottish local buses earn in the year ending March 2025, in pence at current prices?"
+context = "Calculate with the figures exactly as the workbooks show them, not hidden decimals. Convert pounds to pence and round to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "per_unit"
+params = { source = "SRC_86c284e57780", sheet = "BUS04ai", total = "F29", count = { source = "SRC_f9068c4ee468", sheet = "BUS01a", cell = "Q29" }, scale = 100, notes = [2] }
+answer = "About {per_unit:.2f} pence per journey: £{total:,.0f} million of revenue over {count:,.0f} million journeys, at prices not adjusted for inflation."
+split = "holdout"
+
+[[question]]
+id = "dev-eng-08"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "I want to put London's bus operating cost for the year ending March 2025 next to the metropolitan areas. What does the operating cost table give for London?"
+context = "Report what the workbook records, including its shorthand and notes; do not turn a symbol into a number."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "marker"
+params = { source = "SRC_86c284e57780", sheet = "BUS04ei", cells = ["B30"], note = 8, rows = [3] }
+answer = "No figure: London's cell shows {marker} (not applicable). Note {note} explains: {note_text}"
+split = "tune"
+
+[[question]]
+id = "dev-eng-09"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Can we chart Greater Manchester CA's older and disabled concessionary journeys for the years ending March 2020 to 2023 from the concessionary travel table?"
+context = "Report what the workbook records, including its shorthand and notes; do not turn a symbol into a number."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "marker"
+params = { source = "SRC_097c5e7c4039", sheet = "BUS08c", cells = ["K28", "L28", "M28", "N28"], note = 6, rows = [3] }
+answer = "No. All four years show {marker}, which the table's key marks as confidential, so there are no published numbers to chart. Note {note}: {note_text}"
+split = "holdout"
+
+[[question]]
+id = "dev-eng-10"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Why are there no concessionary journey figures for Cumberland Council before the year ending March 2024 in the concessionary travel table, and what do the notes say about the change of authority?"
+context = "Report what the workbook records, including its shorthand and notes; do not turn a symbol into a number."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "marker"
+params = { source = "SRC_097c5e7c4039", sheet = "BUS08c", cells = ["F23", "G23", "H23", "I23", "J23", "K23", "L23", "M23", "N23"], note = 31, rows = [3] }
+answer = "The years ending March 2015 to 2023 show {marker}: [x] (2015 to 2019) means not available and [z] (2020 to 2023) means not applicable, so figures start in 2024. Note {note} says: {note_text}"
+split = "tune"
+
+[[question]]
+id = "dev-eng-11"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "The vehicle kilometres table splits buses into commercial and supported services. Why is London blank in those rows for the year ending March 2025, according to the workbook's notes?"
+context = "Report what the workbook records, including its shorthand and notes; do not turn a symbol into a number."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "marker"
+params = { source = "SRC_a40a7b1f7c87", sheet = "BUS02a_km", cells = ["C29", "C50"], note = 2, rows = [3] }
+answer = "For the year ending March 2025, London's commercial and local authority supported cells show {marker} (not applicable). Note {note} gives the reason: {note_text}"
+split = "tune"
+
+[[question]]
+id = "dev-eng-12"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Of the North East, the North West and Yorkshire and the Humber, which region's bus journeys in the year ending March 2025 came closest to its year ending March 2019 total?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "largest"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01a", measure = "ratio_to_base", items = { "North East" = ["B29", "B23"], "North West" = ["C29", "C23"], "Yorkshire and the Humber" = ["D29", "D23"] } }
+answer = "{name} came closest, with journeys at {value:.2f}% of its 2019 total; all three were still below their 2019 level."
+split = "tune"
+
+[[question]]
+id = "dev-eng-13"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Passenger kilometres by bus: was Scotland or Wales nearer to its year ending March 2019 level in the year ending March 2025?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "largest"
+params = { source = "SRC_275feba90619", sheet = "BUS03a_km", measure = "ratio_to_base", items = { "Scotland" = ["F29", "F23"], "Wales" = ["G29", "G23"] } }
+answer = "{name} was nearer, at {value:.2f}% of its 2019 passenger kilometres; both were below their 2019 level."
+split = "holdout"
+
+[[question]]
+id = "dev-eng-14"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Between March 2019 and March 2025, did local bus fares in England rise faster than consumer prices measured by the CPI?"
+context = "Use the index values as the table shows them; compare the percentage rises, rounded to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "largest"
+params = { source = "SRC_86c284e57780", sheet = "BUS04di", measure = "percent_change", items = { "the Consumer Prices Index" = ["C38", "C32"], "the England local bus fares index" = ["G38", "G32"] } }
+answer = "No. The faster rise was in {name}, at {value:.2f}% over those six years."
+split = "tune"
+
+[[question]]
+id = "dev-eng-15"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "Is bus use per head of population in England back at its year ending March 2019 level by the year ending March 2025?"
+context = "Calculate with the figures exactly as the workbook shows them (for example 2,198 rather than any hidden decimals). Round only the final result, to two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "ratio_to_base"
+params = { source = "SRC_f9068c4ee468", sheet = "BUS01b", value = "M29", base = "M23" }
+answer = "No. England had {value:.0f} journeys per head in 2025 against {base:.0f} in 2019, only {ratio:.2f}% of the 2019 level."
+split = "holdout"
+
+[[question]]
+id = "dev-eng-16"
+case_id = "8feaba73-4936-5395-a535-4c8ccf259169"
+domain = "transport"
+question = "A draft briefing says operating revenue of England's local buses grew by about a fifth between the years ending March 2019 and 2025. Once inflation is taken out, did that revenue actually fall?"
+context = "Use the constant-price table, not the current-price one, and the figures exactly as it shows them; give the percentage change with two decimals."
+source_ids = ["SRC_f9068c4ee468", "SRC_a40a7b1f7c87", "SRC_04ef0398ed5b", "SRC_275feba90619", "SRC_86c284e57780", "SRC_8512b6d57ce4", "SRC_91e9cd9bb89c", "SRC_fa15375ecabf", "SRC_d789f5d75489", "SRC_097c5e7c4039", "SRC_9c13649b37cc", "SRC_442ef635e9b5", "SRC_d8e99441762f"]
+recipe = "percent_change"
+params = { source = "SRC_8512b6d57ce4", sheet = "BUS04aii", new = "E29", old = "E23", notes = [1] }
+answer = "Yes. At constant prices (adjusted with the GDP deflator) England's operating revenue went from £{old:,.0f} million to £{new:,.0f} million, a change of {percent:+.2f}%."
+split = "tune"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Liverpool trees (CSV, GeoJSON, GeoPackage)
+# ---------------------------------------------------------------------------------------------------------------------
+
+[[question]]
+id = "dev-liv-01"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "For a woodland management plan, how many hectares does protected woodland zone 2059/W1 cover in zones-2026-06-23.geojson?"
+context = "Measure the polygon exactly as published, projected to British National Grid; leave its boundary as it is and give hectares with two decimals."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "area"
+params = { source = "SRC_4b81bb5b1c48", reference = "2059/W1" }
+answer = "Woodland zone {reference} covers {hectares:.2f} ha as published."
+split = "tune"
+
+[[question]]
+id = "dev-liv-02"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "What is the size in hectares of the area order zone 2028/A1 in the published zones GeoJSON?"
+context = "Measure the polygon exactly as published, projected to British National Grid; leave its boundary as it is and give hectares with two decimals."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "area"
+params = { source = "SRC_4b81bb5b1c48", reference = "2028/A1" }
+answer = "The published polygon of zone {reference} measures {hectares:.2f} ha."
+split = "tune"
+
+[[question]]
+id = "dev-liv-03"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "A developer near Sudley House asks how much land the tree group 1792/G7 takes up. Give its area in hectares from the zones file."
+context = "Measure the polygon exactly as published, projected to British National Grid; leave its boundary as it is and give hectares with two decimals."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "area"
+params = { source = "SRC_4b81bb5b1c48", reference = "1792/G7" }
+answer = "Group zone {reference} takes up {hectares:.2f} ha according to its published polygon."
+split = "holdout"
+
+[[question]]
+id = "dev-liv-04"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "According to the order register trees-dataset-2026-06-23.csv, when was TPO274 made, when did it end, and how many days lie between those two dates?"
+context = "Read the dates recorded in that file only. Count calendar days from the first date to the second, without counting the first day."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_5b6ce878f23c", key = "TPO274", start = "made_date", end = "end_date" }
+answer = "{key} was made on {start_text} and ended on {end_text}, {days} days later."
+split = "tune"
+
+[[question]]
+id = "dev-liv-05"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Zone 1962/A1 in the zones GeoJSON has an end date. How many days was it in force, counting from its start date?"
+context = "Read the dates recorded in that file only. Count calendar days from the first date to the second, without counting the first day."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_4b81bb5b1c48", key = "1962/A1", start = "start_date", end = "end_date" }
+answer = "Zone {key} started on {start_text} and ended on {end_text}: {days} days."
+split = "tune"
+
+[[question]]
+id = "dev-liv-06"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "In trees-2026-06-23.geojson, how long after its start date was tree 1/T6 entered, in days?"
+context = "Read the dates recorded in that file only. Count calendar days from the first date to the second, without counting the first day."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_0e8ca062c66a", key = "1/T6", start = "start_date", end = "entry_date" }
+answer = "Tree {key} started on {start_text} and was entered on {end_text}, {days} days later."
+split = "holdout"
+
+[[question]]
+id = "dev-liv-07"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Do tpo-groups.csv and the zones GeoJSON cover the same tree preservation orders? List any order that appears in only one of them."
+context = "Compare the order numbers in the tree-preservation-order field of each file as published, ignoring empty values."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_7bc924533043", key = "tree-preservation-order" }, b = { source = "SRC_4b81bb5b1c48", key = "tree-preservation-order" } }
+answer = "No. {n_only_b} orders are only in the zones GeoJSON ({only_b}), and {n_only_a} are only in tpo-groups.csv."
+split = "tune"
+
+[[question]]
+id = "dev-liv-08"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "How many orders have individual tree points in trees-2026-06-23.geojson but no zone in zones-2026-06-23.geojson, and how many have zones but no tree points?"
+context = "Compare the order numbers in the tree-preservation-order field of each file as published, ignoring empty values."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_0e8ca062c66a", key = "tree-preservation-order" }, b = { source = "SRC_4b81bb5b1c48", key = "tree-preservation-order" } }
+answer = "{n_only_a} orders have tree points but no zone, and {n_only_b} have zones but no tree points."
+split = "tune"
+
+[[question]]
+id = "dev-liv-09"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Matching the order register CSV with the tree points GeoJSON by order number, how many registered orders have no tree point, and how many tree-point orders are missing from the register?"
+context = "Use the reference field of the register and the tree-preservation-order field of the GeoJSON as published, ignoring empty values."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_5b6ce878f23c", key = "reference" }, b = { source = "SRC_0e8ca062c66a", key = "tree-preservation-order" } }
+answer = "{n_only_a} registered orders have no tree point in the GeoJSON, and {n_only_b} tree-point orders are missing from the register."
+split = "holdout"
+
+[[question]]
+id = "dev-liv-10"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "How many records are in tpo-groups.csv and in zones-2026-06-23.geojson, and does either file repeat a reference value?"
+context = "Count every record of each file as published, and compare the reference field of each file within that file."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_7bc924533043", key = "reference" }, b = { source = "SRC_4b81bb5b1c48", key = "reference" } }
+answer = "tpo-groups.csv has {count_a} records and the zones GeoJSON {count_b}. Repeated references: {n_duplicates_a} in the CSV and {n_duplicates_b} in the GeoJSON."
+split = "tune"
+
+[[question]]
+id = "dev-liv-11"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "How many rows does the order register trees-dataset-2026-06-23.csv contain, how many of them have no order reference, and how many tree points are in trees-2026-06-23.geojson?"
+context = "Count every record of each file as published, including rows whose reference is empty."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_5b6ce878f23c", key = "reference" }, b = { source = "SRC_0e8ca062c66a", key = "reference" } }
+answer = "The register has {count_a} rows, {nulls_a} of them without a reference; the GeoJSON has {count_b} tree points."
+split = "tune"
+
+[[question]]
+id = "dev-liv-12"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Is any order that has a zone in zones-2026-06-23.geojson missing from the order register CSV?"
+context = "Use the reference field of the register and the tree-preservation-order field of the zones file as published, ignoring empty values."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_5b6ce878f23c", key = "reference" }, b = { source = "SRC_4b81bb5b1c48", key = "tree-preservation-order" } }
+answer = "No. Every zone order is in the register (orders missing: {n_only_b}); the other way round, {n_only_a} registered orders have no zone."
+split = "tune"
+
+[[question]]
+id = "dev-liv-13"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Is TPO230 still in force according to the order register CSV?"
+context = "Read the dates recorded in that file only; an empty end date means none is recorded. Count calendar days without the first day."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_5b6ce878f23c", key = "TPO230", start = "start_date", end = "end_date", not_recorded = "Yes, as far as the register shows: {key} has no {missing} recorded." }
+answer = "No. {key} started on {start_text} and has an end date of {end_text}, after {days} days."
+split = "holdout"
+
+[[question]]
+id = "dev-liv-14"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Is the start date of zone 2568/G1 missing from the zones GeoJSON, so that we cannot count the days until it was entered?"
+context = "Read the dates recorded in that file only; if a date is empty, say it is not recorded instead of guessing."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_4b81bb5b1c48", key = "2568/G1", start = "start_date", end = "entry_date", not_recorded = "Yes. Zone {key} has empty {missing} fields, so the file records neither its start date nor its entry date, and the days cannot be counted." }
+answer = "No. Zone {key} started on {start_text} and was entered on {end_text}, {days} days later."
+split = "tune"
+
+[[question]]
+id = "dev-liv-15"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "How many days did it take for TPO541 to be confirmed after it was made, according to trees-dataset-2026-06-23.csv?"
+context = "Read the dates recorded in that file only; if a date is empty, say it is not recorded instead of guessing."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "date"
+params = { source = "SRC_5b6ce878f23c", key = "TPO541", start = "made_date", end = "confirmed_date", not_recorded = "It cannot be said from this file: {key} has no {missing} recorded, so it is not shown as confirmed." }
+answer = "{key} was made on {start_text} and confirmed on {end_text}, {days} days later."
+split = "holdout"
+
+[[question]]
+id = "dev-liv-16"
+case_id = "2e8b724a-562c-5ef1-8c20-50f9de6ab460"
+domain = "urban_greenery"
+question = "Before loading the individual trees of trees.gpkg next to the group and area records of tpo-groups.csv, are their reference values completely separate, with no value used in both files?"
+context = "Compare the reference field of each file as published, ignoring empty values, and count every record."
+source_ids = ["SRC_7bc924533043", "SRC_013eda19f72a", "SRC_0e8ca062c66a", "SRC_5b6ce878f23c", "SRC_5ddbc42bcd4a", "SRC_4b81bb5b1c48", "SRC_0e67edbba552"]
+recipe = "set"
+params = { a = { source = "SRC_7bc924533043", key = "reference" }, b = { source = "SRC_5ddbc42bcd4a", key = "*.reference" } }
+answer = "Yes. All {n_only_a} references of tpo-groups.csv ({count_a} records) and all {n_only_b} references of trees.gpkg ({count_b} features) occur in their own file only."
+split = "tune"

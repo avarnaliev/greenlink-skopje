@@ -1,0 +1,349 @@
+# The words of the understanding phase (package D1, 25.11.2026): the English phrases of a question mapped to the
+# analytical roles and operations the program checks the model's reading against. Phrases are matched as whole words
+# in any case, the longest first ("at most" is a comparator, never the rank "most"). A phrase may have one meaning
+# only: a phrase twice, or in two places, is refused, and so is a name the program does not know.
+
+# Words that name where the data is.
+[roles]
+source = ["file", "csv", "dataset", "workbook"]
+table = ["table", "sheet", "layer"]
+
+# The operations of a part of the answer. VALUE (a value read as it is), LIST and COMPARE (a yes/no comparison) have
+# no phrase of their own.
+[ops]
+COUNT = ["how many", "number of", "count"]
+SUM = ["total", "sum", "combined"]
+AVG = ["average", "mean"]
+SHARE = ["share", "proportion", "percentage of"]
+CHANGE = ["change", "increase", "decrease", "difference"]
+MAX = ["highest", "most", "largest", "top"]
+MIN = ["lowest", "least", "smallest"]
+VALUE = []
+LIST = []
+COMPARE = []
+
+# An op phrase that names no single op where it stands is never set against the model's op (review 4 of D1,
+# 26.11.2026): right after a word of "after" ("by how many square metres ... exceed" asks for a difference), or with a
+# word of "ratio" after it in its clause ("average speed", "how many benches per park" ask for a ratio).
+[ops_unclear]
+after = ["by"]
+ratio = ["speed", "rate", "density", "per"]
+
+# An op phrase that may name any of several ops (review 5 of D1, 26.11.2026): "how many" asks for a count, a sum ("how
+# many square metres"), a change ("how many more ... than") or a share ("how many times", "how many percent"). It never
+# marks an op, a part with one of its ops is never marked where it stands, and it stays in [ops] for the prompt.
+[ops_any]
+"how many" = ["COUNT", "SUM", "CHANGE", "SHARE"]
+
+# A condition the rows must not meet; "non-" is a prefix ("non-residential").
+[polarity]
+exclude = ["excluding", "other than", "non-"]
+
+# The comparators of a condition on a number or a date; "between ... and" is a range, both ends included.
+[comparators]
+">=" = ["at least"]
+"<=" = ["at most"]
+">" = ["more than", "above", "over"]
+"<" = ["less than", "below", "under"]
+between = ["between"]
+
+# The words of a period the model writes (the owner's addition of 25.11.2026); the program reads no period of the
+# question (the owner's decision of 26.11.2026, "remove them"; review 6 of D1). A word of "within" before a month with
+# its year, a year or a quarter gives its whole span: "in February 2008" is 2008-02-01 to 2008-02-29, "in 2000" and "in
+# calendar year 2000" the whole year, "in Q1 2015" the quarter. "year" names a year before its number. A range from a
+# word of "range_from" (or the comparator "between") to a word of "range_to" or "range_and" includes both ends: "from
+# March to May 2010", "between 2015 and 2019"; two months joined by a word of "range_to" or a dash are a range without
+# a word before them too ("July to September 2026", "June–August 2026"), while a word of "range_and" alone joins two
+# months (review 4 of D1). A day with its month and year ("on 1 February 2008") stays one day. A period after a word of
+# "since", "after", "before" or "until", or from a word of "range_from" to a word of "onwards", is an open text of the
+# model: it is never read, only kept as written and marked (review 11 of D1, the owner's decision of 27.11.2026). A
+# year of another kind ("fiscal year 2019") has a word outside its period, so it is never read.
+[periods]
+within = ["in", "during", "for"]
+# A word that joins a period to the words before it ("first quarter of 2015").
+joining = ["of"]
+year = ["calendar year", "year"]
+range_from = ["from"]
+range_to = ["to"]
+range_and = ["and"]
+since = ["since"]
+after = ["after"]
+before = ["before"]
+until = ["until", "by"]
+onwards = ["onwards", "onward"]
+# Words that may stand outside the one period of a text, with the words of "within" and punctuation (the owner's
+# decision of 26.11.2026, "1, whole text or nothing"; review 9 of D1): "on 1 February 2008", "in the first quarter of
+# 2015". Any other word outside it ("the first half of 2015", "end of 2019", "Park Zena Borec in 2019") leaves the text
+# as the model wrote it.
+neutral = ["on", "the"]
+# The words of a side of the model's period that is open, the whole side and nothing else (the decision of 27.11.2026):
+# "from 2020-01-01 to today" with >= is the bound 2020-01-01. Such a side names no bound there, as an empty side does;
+# it is no period and never read. "until today" or "the end of time" are no such word.
+open_end = ["today", "present", "now", "the present", "to date", "ongoing"]
+
+# The words of a period of the question itself, which the program reads only with sql_program_periods on (the owner's
+# design of 29.11.2026; exp/p4): every time expression of the question, with its readings in inclusive dates. A word
+# right before a time opens the period at it: "start_inclusive" from it on ("since 2015" from 1 January 2015),
+# "start_exclusive" from after it ("after 2015" from 1 January 2016), "end_inclusive" up to it with it, "end_exclusive"
+# up to it without it ("before 2015" to 31 December 2014). English leaves it open whether a word of "end_unclear" takes
+# its time in ("until 2015", "by 2015"): both readings are candidates. "from 2015" alone ("start_or_within") is a
+# period from 2015 on, or the year 2015 itself ("the data from 2015"): both are candidates. A word right after a time
+# opens it there, the time included ("2015 onwards" from it, "2015 or earlier" up to it); with a word of
+# "start_or_within" before it the period is sure ("from 2015 onwards"). A range from a word of "range_start" to a word
+# of "range_join", or two years joined by a dash or "range_join" alone, includes both ends ("between 2015 and 2019",
+# "from 2015 through 2019", "2015-2019"). A word of "unclear_before" right before a time leaves it unread ("the end of
+# 2019", "mid-2019", "week 12 of 2020", and "winter 2016" unless [question_periods.seasons] defines winter). A fiscal
+# year ("fiscal year 2019", "FY2019/20") is read only when the Context names the month it starts with, or ends with
+# after a word of "fiscal_end" ("ending 30 June"); a year alone is the fiscal year that starts in it or the one that
+# ends in it, both candidates. "the last N years" counts back from the year the Context names after a word of
+# "reference" ("the current year is 2024"), with the reference year or without it, both candidates; without one it is
+# unread. "year_column" and "date_column" are the column phrases of a time condition the program adds to a part that
+# has none: a whole year, or another period.
+[question_periods]
+start_inclusive = ["since", "starting", "starting from", "starting in", "on or after", "no earlier than", "in or after"]
+start_exclusive = ["after", "later than"]
+end_inclusive = ["through", "up to and including", "on or before", "no later than", "in or before"]
+end_exclusive = ["before", "prior to", "earlier than"]
+end_unclear = ["until", "till", "by", "up to"]
+start_or_within = ["from"]
+after_start = ["onwards", "onward", "or later", "and later", "or after", "and after"]
+after_end = ["or earlier", "and earlier", "or before", "and before"]
+range_start = ["between", "from"]
+range_join = ["to", "and", "through", "until", "till"]
+unclear_before = ["end", "start", "beginning", "middle", "mid", "early", "late", "week", "winter", "spring", "summer",
+                  "autumn"]
+fiscal = ["fiscal year", "financial year", "fy"]
+fiscal_end = ["ending", "ends", "ended", "end"]
+reference = ["reference year", "current year", "today is", "as of"]
+last_years = ["in the last", "in the past", "over the last", "over the past", "during the last", "during the past",
+              "for the last", "for the past", "within the last", "within the past"]
+year_units = ["years", "year"]
+# Nouns that name a thing by a number, never a time: a year-like number right after one ("route 2020", "ID 2018",
+# "parcels 2019-2021") is no year, and a year-like value of a column named by one ("route = 2020") is no time.
+# The words of a change over time: with one as a verb in the part's own text, the two times of a change are old and
+# new in calendar order ("did the count increase in 2019 compared with 2015"); without one, the order they appear in is
+# no evidence. Such a word never makes a time sure: a range without a time word is no sure old and new even with it
+# ("change between 2015 and 2019?", review 4 of the strict years, 30.11.2026).
+change_verbs = ["change", "changed", "changes", "changing", "increase", "increased", "increases", "increasing",
+                "decrease", "decreased", "decreases", "decreasing", "grow", "grew", "grown", "grows", "growing", "rise",
+                "rose", "risen", "rises", "rising", "fall", "fell", "fallen", "falls", "falling", "drop", "dropped",
+                "drops", "dropping", "decline", "declined", "declines", "declining", "reduce", "reduced", "reduces",
+                "reducing"]
+# A word of "change_verbs" is a verb only before the end, punctuation other than a hyphen, a number, a word of
+# "after_change", or a word of "change_number" before a number ("change between", "rose?", "increase in 2019"); never
+# after a word of "noun_before" ("the change"), nor before a noun or a conjunction ("rose bushes", "rose and tulip
+# beds", "the increase in benches"); and it counts only in the part's own text.
+after_change = ["from", "between", "over", "during", "since", "after", "before", "until", "through", "compared", "than",
+                "most", "more", "less", "much", "significantly"]
+change_number = ["in", "by", "to"]
+noun_before = ["the", "a", "an", "its", "their", "this", "these", "those", "each", "every", "any", "no"]
+# A year is sure only in a whitelist of forms (strict years, the owner's decisions of 30.11.2026): after a word of
+# [periods] year or of "year_units" ("between the years 2019 and 2021"), a year with an open word ("since 2019"), or
+# after a word of "year_lead"; and in every form only a whitelist may follow it: the end, "?", "!", "." or ";" before a
+# space or the end, a verb of "after_year" ("in 2019 were ..."), a month or quarter, "," or " - " before such a word or
+# a word of "after_clause" ("In 2020, how many ..."), or a word of "clause_join" right before a word of "after_clause".
+# A currency sign, a bracket, a unit, a noun, a preposition, a number or ", in MKD" after it ("2000 €", "since 2000
+# cm", "in 2019 in Centar") makes it no sure time. A range without a time word is never sure, after "between" or
+# "from", with a word of change or without ("between 2000 and 2050", "from 2015 to 2019", review 4); nor is "of 2000",
+# "for 2019" or any other year ("the 2019 budget", "a population of 2000 people"): at most the model picks it. A
+# number right after a word of "not_year_before" ("than", "at", "on", a comparative) is no year at all ("older than
+# 1950", "at 2019 Partizanska Street"), unless an open word ends there ("earlier than 2015").
+year_lead = ["in", "during"]
+# The words that may start a clause after a sure year and "," or " - " ("In 2020, how many ...") or "and".
+after_clause = ["how", "what", "which", "who", "whose", "whom", "when", "where", "why"]
+# The words that may join a sure year to such a clause, with a comma or without ("in 2015 and how many ...").
+clause_join = ["and"]
+after_year = ["was", "were", "is", "are", "did", "does", "do", "has", "have", "had", "will", "would", "compared"]
+not_year_before = ["than", "at", "on", "older", "newer", "younger", "larger", "greater", "bigger", "smaller", "taller",
+                   "higher", "lower", "longer", "shorter", "wider", "fewer"]
+# The words that join the times of a list ("in 2015 and 2019", "in March or May 2019"): never one sure period.
+list_join = ["and", "or"]
+identifiers = ["route", "routes", "line", "lines", "id", "ids", "code", "codes", "zone", "zones", "block", "blocks",
+               "parcel", "parcels", "number", "numbers", "no.", "nr.", "#"]
+year_column = "year"
+date_column = "date"
+
+# The halves of a year, written before the year ("the first half of 2015", "H1 2015").
+[question_periods.halves]
+"first half" = 1
+h1 = 1
+"second half" = 2
+h2 = 2
+
+# The seasons of a year as [first month, last month]; none here, so no season is a period. A season that runs over
+# the new year ([12, 2]) is the one that ends in its year or the one that starts in it, both candidates.
+[question_periods.seasons]
+
+# The numbers written in words in "the last three years".
+[question_periods.numbers]
+one = 1
+two = 2
+three = 3
+four = 4
+five = 5
+six = 6
+seven = 7
+eight = 8
+nine = 9
+ten = 10
+eleven = 11
+twelve = 12
+
+# The names of the months, for periods and dates written in words.
+[months]
+january = 1
+jan = 1
+february = 2
+feb = 2
+march = 3
+mar = 3
+april = 4
+apr = 4
+may = 5
+june = 6
+jun = 6
+july = 7
+jul = 7
+august = 8
+aug = 8
+september = 9
+sep = 9
+sept = 9
+october = 10
+oct = 10
+november = 11
+nov = 11
+december = 12
+dec = 12
+
+# The quarters of a year, written before the year ("Q1 2015", "first quarter of 2015").
+[quarters]
+q1 = 1
+"first quarter" = 1
+q2 = 2
+"second quarter" = 2
+q3 = 3
+"third quarter" = 3
+q4 = 4
+"fourth quarter" = 4
+
+# Units as the data writes them, with the spellings a question may use.
+[units]
+"m²" = ["m2", "sq m", "sq. m", "square metre", "square metres", "square meter", "square meters"]
+"km²" = ["km2", "sq km", "square kilometre", "square kilometres", "square kilometer", "square kilometers"]
+ha = ["hectare", "hectares"]
+
+# Binding a phrase to the schema: the words that mark a date column, and the values of a yes/no column that mean
+# true and false ("confirmed date" may be a column "confirmed" that is true, with a date column).
+[binding]
+date_words = ["date", "day", "time"]
+true_values = ["true", "yes", "y", "t", "1"]
+false_values = ["false", "no", "n", "f", "0"]
+
+# Latin Macedonian digraphs with the Latin that sql/linking.py gives their Cyrillic letters, so "Chair", "Shuto
+# Orizari", "Gjorche Petrov" and "Karposh" meet "Чаир", "Шуто Оризари", "Ѓорче Петров" and "Карпош" (review 2 of D1,
+# 26.11.2026). Folded on both sides after the transliteration.
+[digraphs]
+ch = "c"
+sh = "s"
+zh = "z"
+gj = "gj"
+kj = "kj"
+dz = "dz"
+dj = "gj"
+
+# Literal rounding phrases in the question or Context (0 to 6 decimal places; package D1-P, 27.11.2026).
+[decimals]
+"to zero decimal places" = 0
+"zero decimal places" = 0
+"to 0 decimal places" = 0
+"0 decimal places" = 0
+"to zero decimals" = 0
+"zero decimals" = 0
+"to 0 decimals" = 0
+"0 decimals" = 0
+"0 d.p." = 0
+"no decimal places" = 0
+"no decimals" = 0
+"without decimals" = 0
+"without decimal places" = 0
+"to the nearest integer" = 0
+"to the nearest whole number" = 0
+"as a whole number" = 0
+"as an integer" = 0
+"in whole numbers" = 0
+"to one decimal place" = 1
+"to 1 decimal place" = 1
+"one decimal place" = 1
+"1 decimal place" = 1
+"to one decimal" = 1
+"one decimal" = 1
+"to 1 decimal" = 1
+"1 decimal" = 1
+"1 d.p." = 1
+"to the nearest tenth" = 1
+"to two decimal places" = 2
+"to 2 decimal places" = 2
+"two decimal places" = 2
+"2 decimal places" = 2
+"to two decimals" = 2
+"two decimals" = 2
+"to 2 decimals" = 2
+"2 decimals" = 2
+"2 d.p." = 2
+"to the nearest hundredth" = 2
+"to three decimal places" = 3
+"to 3 decimal places" = 3
+"three decimal places" = 3
+"3 decimal places" = 3
+"to three decimals" = 3
+"three decimals" = 3
+"to 3 decimals" = 3
+"3 decimals" = 3
+"3 d.p." = 3
+"to the nearest thousandth" = 3
+"to four decimal places" = 4
+"to 4 decimal places" = 4
+"four decimal places" = 4
+"4 decimal places" = 4
+"to four decimals" = 4
+"four decimals" = 4
+"to 4 decimals" = 4
+"4 decimals" = 4
+"4 d.p." = 4
+"to five decimal places" = 5
+"to 5 decimal places" = 5
+"five decimal places" = 5
+"5 decimal places" = 5
+"to five decimals" = 5
+"five decimals" = 5
+"to 5 decimals" = 5
+"5 decimals" = 5
+"5 d.p." = 5
+"to six decimal places" = 6
+"to 6 decimal places" = 6
+"six decimal places" = 6
+"6 decimal places" = 6
+"to six decimals" = 6
+"six decimals" = 6
+"to 6 decimals" = 6
+"6 decimals" = 6
+"6 d.p." = 6
+
+# Auxiliary verbs starting a yes/no question sentence, and polite requests that are not yes/no questions.
+[yes_no]
+auxiliaries = ["is", "are", "was", "were", "do", "does", "did", "has", "have", "had",
+               "can", "could", "will", "would", "should", "shall",
+               "isn't", "aren't", "wasn't", "weren't", "don't", "doesn't", "didn't", "hasn't", "haven't"]
+polite_requests = ["can you", "could you", "will you", "would you"]
+
+# Literal phrases asking for both individual values alongside a comparison or share.
+[both_phrases]
+phrases = ["give both", "state both", "report both", "provide both", "include both", "show both", "list both"]
+
+# Known data and document file extensions (without leading dot) for literal filename recognition in P1.
+[files]
+extensions = ["csv", "tsv", "txt", "json", "geojson", "jsonl", "xlsx", "xlsm", "xls", "ods",
+              "xml", "gml", "citygml", "kml", "html", "htm", "pdf", "docx", "doc", "rtf",
+              "sqlite", "sqlite3", "db", "db3", "gpkg", "ifc", "las", "laz",
+              "tif", "tiff", "jp2", "png", "jpg", "jpeg", "webp", "bmp", "zip", "gz", "7z", "tar"]

@@ -1,0 +1,13 @@
+Question and Context:
+{{question}}
+
+Ordered parts (1..K) and operations:
+{{parts}}
+
+What the program read from the question and its Context:
+{{notes}}
+
+Candidate date/year columns in session tables:
+{{date_columns}}
+
+Attempt {{attempt}} of {{attempts}}. Previous reply problem: {{previous}}.

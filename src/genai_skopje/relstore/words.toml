@@ -1,0 +1,26 @@
+# Generic single-word operational cues for relstore.
+# Every cue is standard relational/spatial query vocabulary; zero schema names, zero single-question words.
+
+words = [
+    "count:count", "count:many", "count:total", "count:inventory",
+    "count_noun:number", "count_noun:record", "count_noun:entry", "count_noun:item", "count_noun:row", "count_noun:object", "count_noun:entity",
+    "distinct:distinct", "distinct:unique",
+    "group:split", "group:group", "group:grouped", "group:break", "group:category",
+    "filter:tagged", "filter:labeled", "filter:labelled", "filter:marked", "filter:filter", "filter:matching", "filter:where",
+    "absence:missing", "absence:no", "absence:without", "absence:absent", "absence:null", "absence:empty", "absence:lacking", "absence:unknown", "absence:none",
+    "mean:average", "mean:mean", "mean:avg",
+    "sum:sum",
+    "min:minimum", "min:smallest", "min:lowest",
+    "max:maximum", "max:max", "max:largest", "max:highest",
+    "relation:link", "relation:links", "relation:linked", "relation:join",
+    "relation:shared", "relation:exclusive", "relation:point",
+    "share:percentage", "share:percent", "share:share", "share:%",
+    "date:date", "date:dates", "date:year", "date:built",
+    "attr:height", "attr:elevation", "attr:ground", "attr:length", "attr:width", "attr:depth",
+    "attr:mass", "attr:grade", "attr:status", "attr:rating",
+    "coord:longitude", "coord:latitude", "coord:lon", "coord:lat",
+    "distance:distance", "distance:far", "distance:straight", "distance:between",
+    "envelope:bounding", "envelope:envelope", "envelope:extent", "envelope:rectangle", "envelope:box",
+    "area_unit_ha:hectare", "area_unit_ha:hectares", "area_unit_ha:ha",
+    "surface:surface", "surface:surfaces", "surface:polygon", "surface:faces",
+]

@@ -1,0 +1,49 @@
+# Data: challenge data and downloads stay outside version control (licences stay with their sources).
+data/
+rezultati/
+outputs/
+# The readers' cache of pieces (GENAI_SKOPJE_CACHE_DIR or [paths] cache_dir) when it is kept in the repo folder.
+cache/
+# Job folders of dev/tools/remote_job.py: code archive, challenge CSVs, pins and the results of a cloud run.
+runs/
+# Default local directories of scripts/run_submission.py.
+submission_out/
+submission_work/
+submission_cache/
+*.geojson
+*.gpkg
+*.laz
+*.tif
+
+# Generated demo pages and third-party source texts used only as demo input.
+demo_lokacija/*.html
+demo_lokacija/*.txt
+
+# One-time sign-in material for the Colab CLI.
+colab_login_link.txt
+colab_login_state.json
+
+# Secrets and local settings.
+config.local.toml
+.env
+*.env
+.claude/settings.local.json
+
+# Python.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Editors and OS.
+.vs/
+.idea/
+Thumbs.db
+desktop.ini

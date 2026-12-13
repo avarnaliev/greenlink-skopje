@@ -1,0 +1,316 @@
+# The general words of the typed-parts path (family F02, experiment): what tables/query.py reads in a part of a question
+# and what tables/classify.py scores per type. Single English words (or two-word terms) of table questions in general;
+# a word is matched after a light stemming (a plural "s" is dropped), a two-word term as two words in a row.
+
+[query]
+max_words = ["highest", "most", "largest", "maximum", "peak", "greatest", "biggest", "top"]
+min_words = ["lowest", "fewest", "smallest", "minimum", "least"]
+first_words = ["first", "earliest", "opening"]
+last_words = ["last", "final", "latest", "closing"]
+total_words = ["total", "sum", "overall", "combined"]
+# The words that name a date in "an amount for each date".
+date_words = ["date", "day"]
+# A year before one of these is a count ("2000 rows"), not a year.
+count_nouns = ["row", "record", "entry", "unit", "case", "item", "reading", "observation", "measurement", "event"]
+# Words of a description that never name a column.
+generic_words = ["date", "day", "number", "value", "data", "each", "with", "that", "this", "than", "from", "into",
+                 "when", "where", "which", "there", "their", "other", "column", "table", "file", "record", "mean",
+                 "meaning", "count", "code", "type", "flag", "unit", "total", "used", "using", "given", "also", "such",
+                 "only", "have", "been", "were", "will", "your", "does", "show", "shows", "stored", "field", "name"]
+# The words of a period: their adjectives (hourly, daily) name a table, not a column.
+period_words = ["hour", "day", "week", "month", "quarter", "year"]
+# A column named `<start>class` (and so on) is read from "<start> class 3".
+code_words = ["category", "class", "type", "code", "level"]
+# The most that a part's numbers, columns and so on are listed.
+max_items = 12
+
+# Fixed-date holidays: a name next to a year is a date ("Boxing Day 2030"); month-day.
+[query.holidays]
+"new year's day" = "01-01"
+"new year's eve" = "12-31"
+"epiphany" = "01-06"
+"valentine's day" = "02-14"
+"st patrick's day" = "03-17"
+"may day" = "05-01"
+"independence day" = "07-04"
+"assumption day" = "08-15"
+"halloween" = "10-31"
+"all saints' day" = "11-01"
+"christmas eve" = "12-24"
+"christmas day" = "12-25"
+"christmas" = "12-25"
+"boxing day" = "12-26"
+
+[query.number_words]
+zero = 0
+one = 1
+two = 2
+three = 3
+four = 4
+five = 5
+six = 6
+seven = 7
+eight = 8
+nine = 9
+ten = 10
+eleven = 11
+twelve = 12
+
+# The types that are one computation with different parameters: each scored type (a member) belongs to one of the nine
+# types the path returns. The classifier scores the members, and the merged type picks its member by the same scores.
+[merge]
+date_grid = "date_grid"
+mean_vs_padded = "date_grid"
+grid_overall = "coverage"
+period = "coverage"
+record_count_vs_stated = "coverage"
+row_flags = "record_lookup"
+index_meaning = "record_lookup"
+identity = "consistency"
+agreement = "consistency"
+group_total_change = "totals"
+month_max = "totals"
+weighted_budget = "totals"
+conditional_stats = "group_stats"
+mean_by_flag = "group_stats"
+argmax_group_mean_by_flag = "group_stats"
+two_denominators = "group_stats"
+extreme_date = "extreme_date"
+doc_conversion = "doc_conversion"
+docs_only = "docs_only"
+
+[classify]
+# The score a type needs, and how far it must be ahead of the second type; a keyword counts 1, a strong one 2.
+threshold = 2.5
+margin = 1.0
+keyword_weight = 1.0
+strong_weight = 2.0
+# A type without any keyword counts only when one of these entities is named (they are proof alone; two years or a date
+# never are, whatever they weigh).
+# Words that name things (a legend, a label of a code): with a code they point to the documents.
+naming_words = ["call", "calls", "called", "label", "labels", "name", "names", "legend", "meaning", "means"]
+evidence_entities = ["equation", "codes", "coefficients", "stated_counts", "index_column", "row_position", "column_value"]
+
+# Each type: `words` and `strong` (single words), `phrases` and `strong_phrases` (two-word terms), and the weights of the
+# entities the question names (dates, date_ranges, years, two_years, numbers, columns, measures, flags, codes, labels,
+# row_position, extreme, coefficients, flat_per_date, stated_counts, equation, column_value, index_column, subkey_word,
+# fine_table, no_date (no date, range or year is named),
+# and "none" when the question names nothing of the tables).
+
+[types.date_grid]
+words = ["absent", "missing", "absence", "present", "recorded", "row", "entry", "label", "covered", "appear", "exist"]
+strong = ["absent", "missing", "absence"]
+phrases = ["first label", "last label", "how many", "which label"]
+strong_phrases = ["are missing", "is missing", "not recorded", "no row"]
+[types.date_grid.entities]
+dates = 2.0
+no_date = -1.5
+fine_table = 0.5
+subkey_word = 1.0
+years = -1.0
+
+[types.grid_overall]
+words = ["absent", "missing", "gap", "blank", "empty", "complete", "completeness", "affected", "overall", "whole",
+         "across", "pair", "expected", "coverage", "incomplete", "full", "every", "any"]
+strong = ["completeness", "incomplete", "blank", "affected", "coverage", "pair", "grid"]
+phrases = ["all labels", "every label", "any gap", "every date", "all dates", "full grid"]
+strong_phrases = ["date label", "label pair", "empty cell", "blank cell"]
+[types.grid_overall.entities]
+dates = -2.0
+fine_table = 0.5
+subkey_word = 0.5
+
+[types.period]
+words = ["period", "range", "span", "cover", "begin", "start", "end", "earliest", "latest", "record", "long",
+         "calendar", "weekday", "represent", "map", "stand", "coverage", "from"]
+strong = ["period", "span", "calendar", "weekday"]
+phrases = ["how long", "how many", "date range", "time frame"]
+strong_phrases = ["code map", "which period", "what period", "what range", "time span"]
+[types.period.entities]
+dates = -1.5
+years = -0.5
+
+[types.record_count_vs_stated]
+words = ["stated", "state", "claim", "say", "expected", "discrepancy", "differ", "match", "actual", "row", "record",
+         "count", "documented", "reported", "compare", "really", "contain", "actually"]
+strong = ["stated", "claim", "claimed", "documented", "discrepancy", "actually"]
+phrases = ["number of", "how many", "does it", "do they"]
+strong_phrases = ["as stated", "match the", "the stated"]
+[types.record_count_vs_stated.entities]
+stated_counts = 3.0
+
+[types.row_flags]
+words = ["flag", "indicator", "status", "set", "marked", "raised", "active", "row", "code", "which", "count",
+         "considered", "classified", "regarded", "qualify"]
+strong = ["flag", "indicator", "raised", "marked", "status"]
+phrases = ["which flags", "flags set", "flag set", "what flags", "is a", "was a", "be a"]
+strong_phrases = ["flags are", "are set", "set on"]
+[types.row_flags.entities]
+dates = 1.5
+no_date = -1.5
+flags = 1.0
+date_flag = 2.0
+years = -1.0
+
+[types.index_meaning]
+words = ["running", "number", "index", "identifier", "refer", "join", "link", "key", "mean", "correspond", "position",
+         "same", "point", "stand", "relate", "match"]
+strong = ["running", "refer", "join", "joined", "correspond", "identifier"]
+phrases = ["record number", "row number", "running number", "same number"]
+strong_phrases = ["refer to", "point to", "stand for"]
+[types.index_meaning.entities]
+index_column = 3.0
+
+[types.identity]
+words = ["equal", "identity", "always", "hold", "add", "plus", "component", "consistent", "exactly", "equation",
+         "satisfy", "violate", "violation", "every", "all", "sum"]
+strong = ["identity", "equation", "satisfy", "violation", "violated", "holds", "equals"]
+phrases = ["every row", "all rows", "in each", "each table", "both tables"]
+strong_phrases = ["sum of", "is the sum", "always equal", "adds up"]
+[types.identity.entities]
+equation = 3.0
+
+[types.agreement]
+words = ["agree", "agreement", "disagree", "differ", "difference", "mismatch", "match", "consistent", "both", "table",
+         "total", "reconcile", "compare", "same", "discrepancy", "versus", "against", "diverge"]
+strong = ["agree", "disagree", "mismatch", "reconcile", "discrepancy", "diverge", "disagreement", "agreement"]
+phrases = ["both tables", "the two", "two tables", "each other", "which dates", "on which"]
+strong_phrases = ["do the", "line up", "add up", "agree with"]
+[types.agreement.entities]
+fine_table = 0.5
+years = -1.0
+
+[types.group_total_change]
+words = ["total", "growth", "change", "percentage", "percent", "increase", "decrease", "decline", "rise", "year",
+         "annual", "yearly", "compared", "relative", "between", "fall", "grow", "drop", "pct", "versus"]
+strong = ["growth", "percentage", "percent", "increase", "decrease", "decline", "annual", "yearly"]
+phrases = ["percentage change", "year over", "per year", "from year", "each year", "by year"]
+strong_phrases = ["change in", "grew by", "year to"]
+[types.group_total_change.entities]
+two_years = 2.0
+years = 1.0
+row_position = -2.5
+column_value = -2.5
+
+[types.conditional_stats]
+words = ["row", "where", "count", "mean", "average", "many", "equal", "have", "with", "entries", "records", "whose"]
+strong = ["whose"]
+phrases = ["how many", "rows where", "rows with", "records with", "average of", "mean of"]
+strong_phrases = ["is equal", "equal to", "falls in", "labelled as"]
+[types.conditional_stats.entities]
+codes = 4.0
+flags = -1.0
+self_code = -2.5
+named_code = -2.0
+
+[types.mean_by_flag]
+words = ["mean", "average", "flag", "flagged", "each", "value", "compare", "differ", "whether", "versus", "per",
+         "split", "separately", "group"]
+strong = ["mean", "average", "separately"]
+phrases = ["each value", "per value", "by flag", "both values", "per flag", "when flag", "flag is", "flag set"]
+strong_phrases = ["for each", "split by", "broken down", "set to"]
+[types.mean_by_flag.entities]
+flags = 2.0
+extreme = -2.5
+dates = -1.0
+codes = -2.5
+
+[types.argmax_group_mean_by_flag]
+words = ["label", "which", "highest", "mean", "average", "each", "flag", "value", "group", "largest", "greatest",
+         "per", "member", "top"]
+strong = ["label", "group", "member", "highest", "largest", "greatest"]
+phrases = ["which label", "label with", "each flag", "per flag", "which group", "highest mean", "largest mean"]
+strong_phrases = ["has the", "gives the", "for each"]
+[types.argmax_group_mean_by_flag.entities]
+flag_extreme = 2.0
+no_extreme = -3.0
+extreme = 1.0
+subkey_word = 1.0
+fine_table = 0.5
+codes = -2.5
+
+[types.month_max]
+words = ["month", "largest", "greatest", "highest", "most", "total", "calendar", "busiest", "peak", "maximum"]
+strong = ["month", "months", "monthly"]
+phrases = ["which month", "month with", "what month", "month had", "month has"]
+strong_phrases = ["in which", "during which"]
+[types.month_max.entities]
+years = 1.5
+extreme = 0.5
+
+[types.extreme_date]
+words = ["date", "day", "which", "when", "highest", "lowest", "maximum", "minimum", "peak", "component", "share",
+         "largest", "smallest", "most", "fewest", "record", "row", "reading", "contribute", "made"]
+strong = ["share", "component", "contribute", "contribution", "breakdown"]
+phrases = ["which date", "which day", "what day", "what date", "on which", "date with", "day with", "day on", "date on"]
+strong_phrases = ["made up", "consist of", "how much", "broken down"]
+[types.extreme_date.entities]
+extreme = 1.5
+measures = 0.5
+years = -0.5
+
+[types.two_denominators]
+words = ["denominator", "zero", "divide", "divided", "recorded", "flagged", "absent", "treated", "counting", "either",
+         "versus", "ways", "mean", "average", "present", "count", "all", "only"]
+strong = ["denominator", "denominators", "flagged"]
+phrases = ["as zero", "two ways", "as 0", "counted as", "treat absent", "treating absent", "only recorded", "only the"]
+strong_phrases = ["two means", "both means", "two averages", "two denominators", "both averages", "as zero",
+                  "every date"]
+[types.two_denominators.entities]
+flags = 1.5
+extreme = -2.0
+codes = -2.5
+
+[types.mean_vs_padded]
+words = ["padded", "pad", "zero", "label", "all", "recorded", "coarse", "differ", "versus", "mean", "average", "every",
+         "missing", "absent", "filled", "fill", "daily", "padding", "insert", "divide", "divided"]
+strong = ["padded", "pad", "padding", "filled"]
+phrases = ["as zero", "all labels", "every label", "with zero", "padded with", "zero for", "zeros for"]
+strong_phrases = ["recorded labels", "all slots", "the coarse", "coarse value"]
+needs_with_codes = ["dates", "date_ranges", "labels"]
+[types.mean_vs_padded.entities]
+fine_table = 1.0
+subkey_word = 0.5
+dates = 0.5
+flags = -2.0
+
+[types.weighted_budget]
+words = ["budget", "cost", "price", "rate", "amount", "total", "allowance", "allocate", "charge", "fee", "pay",
+         "payment", "spend", "required", "qualifying", "needed", "each", "per", "currency", "worth", "bill"]
+strong = ["budget", "cost", "price", "allowance", "allocate", "charge", "fee", "payment", "spend", "billed"]
+phrases = ["per unit", "flat amount", "flat fee", "each date", "for each", "total cost"]
+strong_phrases = ["in total", "how much"]
+[types.weighted_budget.entities]
+coefficients = 3.0
+flat_per_date = 2.0
+date_ranges = 1.0
+
+[types.doc_conversion]
+words = ["convert", "conversion", "undo", "reverse", "invert", "original", "rule", "stated", "normalised",
+         "normalized", "scaled", "scaling", "division", "divide", "multiply", "multiplied", "factor", "divisor", "unit",
+         "celsius", "fahrenheit", "kelvin", "degree", "document", "stored", "raw", "real", "actual", "back", "each"]
+strong = ["convert", "conversion", "undo", "invert", "normalised", "normalized", "scaled", "divisor", "celsius",
+          "fahrenheit", "kelvin", "reverse"]
+phrases = ["turned back", "stated rule", "each document", "original unit", "original value", "stored value",
+           "real value", "actual value"]
+strong_phrases = ["divided by", "multiplied by", "converted back", "turn back"]
+[types.doc_conversion.entities]
+row_position = 2.5
+column_value = 3.0
+
+[types.docs_only]
+words = ["legend", "document", "say", "state", "mean", "meaning", "need", "needed", "information", "available", "can",
+         "cannot", "determine", "explain", "define", "definition", "description", "describe", "why", "reason",
+         "whether", "possible", "documentation", "guidance", "provide", "allow", "tell", "establish", "proof", "prove", "conclude", "infer", "limit", "evidence",
+         "call", "called", "label", "name"]
+strong = ["legend", "documentation", "documents", "document", "documented", "describe", "described", "explain", "tell",
+          "prove", "establish", "conclude", "infer", "proof", "evidence"]
+phrases = ["what does", "does the", "can the", "can we", "what information", "need to", "what is", "how is",
+           "still need"]
+strong_phrases = ["what do", "according to", "say about", "tell us", "data cannot", "not shown", "not show"]
+[types.docs_only.entities]
+none = 1.5
+named_code = 3.0
+dates = -1.0
+codes = -1.0
+stated_counts = -2.0
